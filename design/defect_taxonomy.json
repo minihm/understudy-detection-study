@@ -1,0 +1,277 @@
+{
+  "_module": "01-defect-taxonomy-and-dose-scale",
+  "_written": "2026-09-19",
+  "_status": "open to revision until the module 6 freeze; the defect set that cites these classes is frozen item (a)",
+  "_signal_vocabulary_source": {
+    "warehouse_query": "SELECT DISTINCT taxonomy_type FROM findings_ledger against targets/travel-intel/warehouse.duckdb, read-only",
+    "taxonomy_types_ever_emitted": [
+      "funnel_segment_deviation",
+      "confusion_topology",
+      "rage_click",
+      "comprehension_failure",
+      "acquisition_attempted_conversion"
+    ],
+    "taxonomy_types_implemented_but_never_emitted": [
+      "findability_gap",
+      "complete_unverified_rate",
+      "ab_paired_delta",
+      "time_to_completion",
+      "other abandonment_taxonomy labels beyond comprehension_failure"
+    ],
+    "note": "Both lists are admissible under this module's done criteria, which accept either the warehouse vocabulary or the candidate generator list in sim/analysis/findings.py. They are recorded separately because they carry different risk. A class whose expected signal has fired in 29 real runs is on firmer ground than one whose generator exists and has never produced a finding. Every class below records which of its expected types are in the observed set."
+  },
+  "_localization_constraint": {
+    "finding_identity": "finding_id = uuid5(NAMESPACE_URL, f\"{app_id}:{taxonomy_type}:{evidence_locus}\") per sim/analysis/findings.py::finding_id_for",
+    "statement": "Finding identity is keyed on evidence_locus, and only 2 of the 9 candidate generators put a location in the locus. This is the binding design constraint of the whole study and every class below records how it localizes.",
+    "generators": [
+      {
+        "taxonomy_type": "findability_gap",
+        "evidence_locus": "<url_pattern>",
+        "localizes_by": "url_pattern",
+        "in_locus": true,
+        "validity_class": "mechanical"
+      },
+      {
+        "taxonomy_type": "confusion_topology",
+        "evidence_locus": "confusion:<url_pattern>",
+        "localizes_by": "url_pattern",
+        "in_locus": true,
+        "validity_class": "behavioral-delta"
+      },
+      {
+        "taxonomy_type": "rage_click",
+        "evidence_locus": "rage_click:<segment>",
+        "localizes_by": "element, via evidence.incident_by_session[session].eid / target_name / target_role / step_idx",
+        "in_locus": false,
+        "validity_class": "mechanical"
+      },
+      {
+        "taxonomy_type": "funnel_segment_deviation",
+        "evidence_locus": "funnel:<segment>:<outcome>",
+        "localizes_by": null,
+        "in_locus": false,
+        "validity_class": "mechanical"
+      },
+      {
+        "taxonomy_type": "time_to_completion",
+        "evidence_locus": "time_to_completion:<segment>",
+        "localizes_by": null,
+        "in_locus": false,
+        "validity_class": "mechanical"
+      },
+      {
+        "taxonomy_type": "complete_unverified_rate",
+        "evidence_locus": "complete_unverified_rate:_all",
+        "localizes_by": null,
+        "in_locus": false,
+        "validity_class": "mechanical"
+      },
+      {
+        "taxonomy_type": "acquisition_attempted_conversion",
+        "evidence_locus": "acquisition_attempted_conversion:pre_action_gate",
+        "localizes_by": null,
+        "in_locus": false,
+        "validity_class": "mechanical"
+      },
+      {
+        "taxonomy_type": "<abandonment label, dynamic>",
+        "evidence_locus": "abandonment:<label>",
+        "localizes_by": null,
+        "in_locus": false,
+        "validity_class": "behavioral-delta"
+      },
+      {
+        "taxonomy_type": "ab_paired_delta",
+        "evidence_locus": "ab_paired_delta:outcome_match",
+        "localizes_by": null,
+        "in_locus": false,
+        "validity_class": "behavioral-delta",
+        "unusable": "the ab-pair pairing was dropped from the forward design on 2026-09-19, so this generator cannot fire in any arm and no class may cite it"
+      }
+    ],
+    "collision_consequence": "Two seeded defects that produce the same taxonomy_type at the same locus share one finding_id and are indistinguishable in the ledger. For rage_click that means 2 defects hitting the same archetype segment collapse into 1 finding regardless of which element was clicked, because the segment is the locus and the element lives only in evidence. Module 4 must therefore define a hit by reading evidence, never by counting ledger rows, and module 6 must not schedule 2 defects of the same class into 1 arm unless their loci provably differ. This is the collision-pair shape the engine repo's own convention exists to catch, applied to the study's grouping identity rather than to a cache key."
+  },
+  "classes": [
+    {
+      "class_id": "dead_control",
+      "description": "An interactive control stays present, enabled and clickable, and produces no observable result. The persona has no way to tell the click registered, so it clicks again.",
+      "mechanism": "The control's own handler is left intact so the element remains interactive and keeps its accessible name. The downstream effect it enables is suppressed with probability p: the query the handler triggers returns an empty result set rather than erroring, so no error state renders and nothing on the page changes.",
+      "dose_type": "failure_probability",
+      "localization": "element_via_evidence",
+      "expected_taxonomy_types": [
+        "rage_click",
+        "confusion_topology",
+        "funnel_segment_deviation"
+      ],
+      "expected_taxonomy_types_observed_in_ledger": [
+        "rage_click",
+        "confusion_topology",
+        "funnel_segment_deviation"
+      ],
+      "primary_expected_taxonomy_type": "rage_click",
+      "detection_dependency_disclosures": [
+        "confusion_topology is validity_class behavioral-delta and is computed from L2/L3 decision confidence, so it depends on model output being parseable. The known open engine limitation (model output sometimes invalid JSON, markdown fenced or prose prefixed, reproduced at 4 or 5 of 5 calls on one page) can suppress this signal. It is listed as a secondary expectation only; the class does not rest on it.",
+        "rage_click is mechanical, computed from click events, and is not exposed to that limitation."
+      ],
+      "is_dead_control_class": true,
+      "anchor": "This class is the dose 1.0 anchor. See dose_scale.json.",
+      "implementable_at": {
+        "source_file": "web/app/itinerary/page.tsx",
+        "source_anchor": "ITINERARY_TEMPLATES picker button onClick, which calls setSelectedTemplate and gates the getItinerary query behind it",
+        "supporting_source_file": "web/lib/api.ts",
+        "supporting_source_anchor": "getItinerary",
+        "verified": "read-only inspection of the target tree on 2026-09-19; the preset button is wired (line 40 sets state, line 21 enables the query on it), so the wild failure is a data path failure and not a missing handler. The mechanism above matches the real failure shape rather than an invented one."
+      }
+    },
+    {
+      "class_id": "silent_mutation_drop",
+      "description": "A state-changing action reports success to the interface and the write is discarded, so the persona believes it completed something that did not happen.",
+      "mechanism": "The mutation endpoint returns its normal success response and the server-side write is skipped with probability p. The optimistic interface update is left in place for the current view, so the loss is visible only on a later read of the same data.",
+      "dose_type": "failure_probability",
+      "localization": "none",
+      "expected_taxonomy_types": [
+        "complete_unverified_rate",
+        "funnel_segment_deviation",
+        "rage_click"
+      ],
+      "expected_taxonomy_types_observed_in_ledger": [
+        "funnel_segment_deviation",
+        "rage_click"
+      ],
+      "primary_expected_taxonomy_type": "complete_unverified_rate",
+      "detection_dependency_disclosures": [
+        "complete_unverified_rate is the signal that matches this class most exactly, since the class is defined as completing without verifying. Its generator exists in sim/analysis/findings.py and its metric has 11 snapshots, and it has never produced a ledger finding in 29 runs. A class resting on a never-fired signal is a real risk and is recorded as such rather than assumed.",
+        "Its evidence_locus is the constant complete_unverified_rate:_all, so a finding of this type carries no location at all. A hit for this class cannot be localized from the ledger and module 4 must decide whether an unlocalized finding counts as a hit, as a near miss, or as neither. Module 2 should not select this class as the only occupant of a dose level."
+      ],
+      "is_dead_control_class": false,
+      "implementable_at": {
+        "source_file": "web/lib/api.ts",
+        "source_anchor": "the save mutation backing the 'Save' button",
+        "verified": "the 'Save' button is eid 8bda4ade, measured in module 0 at /venues/<id> across 7 personas and at /saved via related controls. Present in the standing intent paths."
+      }
+    },
+    {
+      "class_id": "server_error_injection",
+      "description": "A route backing a covered page fails outright with probability p, so the page renders its error state instead of its content.",
+      "mechanism": "The API route handler returns HTTP 500 with probability p, drawn from a seeded RNG whose seed comes from the arm config. No wall clock and no unseeded randomness.",
+      "dose_type": "failure_probability",
+      "localization": "url_pattern",
+      "expected_taxonomy_types": [
+        "confusion_topology",
+        "funnel_segment_deviation",
+        "rage_click"
+      ],
+      "expected_taxonomy_types_observed_in_ledger": [
+        "confusion_topology",
+        "funnel_segment_deviation",
+        "rage_click"
+      ],
+      "primary_expected_taxonomy_type": "confusion_topology",
+      "detection_dependency_disclosures": [
+        "confusion_topology is behavioral-delta and depends on parseable model output, so the invalid-JSON limitation can suppress it. funnel_segment_deviation and rage_click are mechanical and are not, which is why both are carried as expectations rather than leaving the class resting on one behavioral signal.",
+        "confusion_topology fires on a within-run relative comparison: a url_pattern's mean L2/L3 confidence must sit below this run's own population mean by an absolute gap and by a stdev margin, and the url must have at least 5 judgment calls for a p10 stat. A defect applied to every route at once would raise no relative gap and would be invisible to this signal. This class must therefore be sited on a subset of routes, never globally."
+      ],
+      "is_dead_control_class": false,
+      "implementable_at": {
+        "source_file": "api/",
+        "source_anchor": "the route handler backing the selected site",
+        "verified": "the target tree has a top-level api/ directory alongside web/; module 3 resolves the exact handler when it builds the patch."
+      }
+    },
+    {
+      "class_id": "entry_point_removal",
+      "description": "A destination stays reachable by direct URL and stops being reachable from some of the places that currently link to it, so personas who navigate rather than type cannot find it.",
+      "mechanism": "The link or button that reaches the destination is removed from k of the N surfaces that currently carry it. The destination route itself is untouched. k is the dose.",
+      "dose_type": "scope",
+      "localization": "url_pattern",
+      "expected_taxonomy_types": [
+        "findability_gap",
+        "funnel_segment_deviation"
+      ],
+      "expected_taxonomy_types_observed_in_ledger": [
+        "funnel_segment_deviation"
+      ],
+      "primary_expected_taxonomy_type": "findability_gap",
+      "detection_dependency_disclosures": [
+        "findability_gap is mechanical and its evidence_locus is the bare url_pattern, which makes it the single best-localized signal available to this study. It has 4 metric snapshots and has never produced a ledger finding in 29 runs, and its generator fires only on an exact value of 1.0, a binary gap state. The risk is the threshold rather than the vocabulary, and it is disclosed here.",
+        "This class is the study's main scope-dose vehicle, so if findability_gap proves unable to fire, the scope axis loses its best-localized class. Module 5's smoke pilot should exercise this class first for that reason."
+      ],
+      "is_dead_control_class": false,
+      "implementable_at": {
+        "source_file": "web/components/NavBar.tsx",
+        "source_anchor": "the nav entries reaching the destination",
+        "supporting_source_file": "web/components/Sidebar.tsx",
+        "verified": "module 0 measured the real entry-point controls: 'Discover' link eid 785f3d9f (1,575 actions, present at every candidate site), 'Plan' link eid 6bcc25b9 (690), 'Saved' link eid e0272bb3 (280), 'Places' button eid b75c21a8 (145), 'Discover' button eid a8fd77a7 (212). N is countable from these rather than assumed."
+      }
+    },
+    {
+      "class_id": "response_latency_injection",
+      "description": "A route backing a covered page answers correctly and slowly, so personas wait, retry, or abandon without ever seeing an error.",
+      "mechanism": "The route handler delays its response by a fixed number of milliseconds before returning its normal payload, applied to k of the N routes a pairing exercises. k is the dose.",
+      "dose_type": "scope",
+      "localization": "none",
+      "expected_taxonomy_types": [
+        "time_to_completion",
+        "abandonment_taxonomy"
+      ],
+      "expected_taxonomy_types_observed_in_ledger": [],
+      "primary_expected_taxonomy_type": "time_to_completion",
+      "detection_dependency_disclosures": [
+        "NEITHER expected type has ever produced a ledger finding, and neither localizes. time_to_completion's locus is time_to_completion:<segment> and abandonment labels sit at abandonment:<label>. This class is the weakest in the taxonomy on both axes at once and is recorded as a candidate rather than recommended.",
+        "abandonment_taxonomy is behavioral-delta and is a model classification of why a session stopped, so it is directly exposed to the invalid-JSON limitation. This class comes closest to the one the module 1 spec forbids, a class whose only detection path runs through behavior that limitation masks, which is why the dependency is stated plainly instead of being softened.",
+        "It is kept in the taxonomy because it is the only class whose mechanism degrades an interaction without removing or breaking it, which makes it the natural low end of a severity range. Module 2 should select it only if a second, better-localized class occupies the same dose level, and module 5's smoke pilot should treat a null result here as expected rather than as a harness fault."
+      ],
+      "is_dead_control_class": false,
+      "implementable_at": {
+        "source_file": "api/",
+        "source_anchor": "the route handler backing the selected site",
+        "verified": "same api/ tree as server_error_injection; module 3 resolves the exact handler."
+      }
+    }
+  ],
+  "_control_build_is_not_clean": {
+    "statement": "The designated target build at commit 24926fd contains a live dose 1.0 dead control. This is a property of the control arm, not of the seeded arms, and it is recorded in this module because the dose anchor depends on it.",
+    "measurement": "Module 0's own coverage run, 2026-09-19, engine 9e47dcc, target 24926fd: rage_click_present by pairing was activation-full-day-plan 68/75 at 90.7 percent, acquisition 27/75 at 36.0 percent, activation-search-stress 6/75 at 8.0 percent, activation-default 0/75 at 0.0 percent, retention-default 0/25 at 0.0 percent. The '\ud83d\udcbb Solo Day' button (eid e708f765) took 2,619 actions from 25 personas at /itinerary in that run.",
+    "consequence": "An unseeded control arm running activation-full-day-plan will emit a real rage_click finding. Under a naive false positive rate, which counts any control-arm finding as a false positive, that real defect inflates the FPR and the study understates its own instrument. Two pairings are measurably clean on this outcome (activation-default and retention-default at 0.0 percent) and 2 are not.",
+    "resolution_owner": "Modules 2, 4 and 6, not this module. Module 4 defines the detection criterion and the false positive rate, module 2 chooses sites and pairings, and module 6 freezes both. This module's obligation is to record the measurement and the exposure.",
+    "options_for_that_decision_not_taken_here": [
+      "Define the FPR against a pre-measured baseline of known control-build findings, so a control-arm finding counts as a false positive only when it is not on that baseline list. The baseline must be frozen at module 6 with everything else.",
+      "Restrict the control arm to pairings measured clean on the primary outcome, which costs the cross-mode generalization claim on the other pairings.",
+      "Repair the preset in the target app before the arms run, which changes the build the coverage map was measured against and would require module 0's coverage run to be revalidated."
+    ],
+    "RESOLVED": {
+      "decided": "2026-09-22, founder decision. Option 1, the measured per-pairing baseline, with 2 binding conditions. The options list below is kept as the record of what was considered and is no longer open.",
+      "operative_specs": [
+        "specs/04-detection-criterion-and-analysis-code.md output 9, baseline_protocol.json: the full rule, matching semantics, and the reported upper bound.",
+        "specs/06-power-analysis-and-freeze-manifest.md item 2b: frozen item (c) carries 2 sealed stages, rule at module 6 and content at module 7.",
+        "specs/07-detection-run.md: the baseline seal is a gate between the control arm and the first seeded arm.",
+        "specs/10-write-up-and-release.md: reported as a limitation on the false positive rate, with the rejected repair and its reason."
+      ],
+      "condition_1_measured_not_asserted": "The baseline is exactly what the control arm emits, run first at the frozen n before any seeded arm. Never hand-written, never derived from module 0, never inferred from this taxonomy. Any other construction would let the list be adjusted after seeded results are visible.",
+      "condition_2_per_pairing_not_global": "Keyed (pairing_id, taxonomy_type, evidence_locus). rage_click_present is 90.7 percent on activation-full-day-plan and 0.0 percent on activation-default, so a global list would excuse a finding in a pairing where it never occurs. An empty control-arm result for a pairing means an empty baseline that excuses nothing.",
+      "option_2_not_taken": "Restricting the control arm to the pairings measured clean was not chosen: it would cost the cross-mode generalization claim on the other pairings, which is the thing the pairing plan was split and frozen to protect.",
+      "option_3_rejected": "Repairing the dead preset before the arms run is REJECTED. It would invalidate module 0's coverage map, which was measured against the build at commit 24926fd, so every reach number, step depth and candidate site would need revalidation against a build the map no longer describes. More importantly it would make the target a build modified for measurability, the same objection that ruled out replacing the target's 4K background assets, and with more force here because the defect being repaired is the study's own dose anchor.",
+      "what_it_does_not_buy": "Every baseline finding is either a real pre-existing defect or a false positive, and the study has no ground truth on the unseeded build that separates them. Only the Solo Day preset has confirmed ground truth, from the wild. Baseline size per pairing is reported as an explicit unadjudicated upper bound on control-arm false positives, never as a claim of zero."
+    }
+  },
+  "_stop_condition_evaluation": {
+    "spec": "specs/01-defect-taxonomy-and-dose-scale.md, Stop condition",
+    "verdict": "NO HALT. The sequence continues to module 2.",
+    "evaluated": "2026-09-20",
+    "checks": [
+      {
+        "condition": "the warehouse query shows the ledger vocabulary is empty or unreadable",
+        "result": "not met. The query returned 5 taxonomy_types over 20 real findings and 25 distinct metrics over 5,623 snapshots."
+      },
+      {
+        "condition": "a class essential to spanning the dose scale has no plausible detection signal",
+        "result": "not met, with 1 qualification recorded rather than waived. The failure_probability axis is anchored by dead_control on rage_click, which is mechanical, observed in the ledger, and localizable through evidence. The scope axis rests on entry_point_removal, whose primary signal findability_gap has a live generator and 4 metric snapshots and has never produced a ledger finding in 29 runs. That is a threshold risk rather than a missing signal, and the class also carries funnel_segment_deviation, which has fired 10 times. A signal that exists and has not fired is design risk, and the spec halts on absence."
+      }
+    ],
+    "carried_risks_for_later_modules": [
+      "findability_gap has never fired. Module 5's smoke pilot should exercise entry_point_removal FIRST, because if that signal cannot fire the scope axis loses its only well-localized class and the taxonomy needs revision before the module 6 freeze, which is still cheap at that point.",
+      "response_latency_injection is the weakest class on both axes at once: neither expected type has ever fired and neither localizes. It is marked candidate rather than recommended and module 2 should not let it occupy a dose level alone.",
+      "The control build is not clean. See _control_build_is_not_clean above. This is the largest open item leaving module 1 and it belongs to modules 2, 4 and 6."
+    ]
+  }
+}

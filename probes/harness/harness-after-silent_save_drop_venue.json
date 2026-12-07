@@ -1,0 +1,18 @@
+{
+  "target_base_url": "http://localhost:3000",
+  "graph_version": "harness-after-silent_save_drop_venue",
+  "state_graph_db_path": "probes/harness/harness-after-silent_save_drop_venue.duckdb",
+  "roles": {
+    "guest": {
+      "entry_path": "/"
+    }
+  },
+  "max_actions": 400,
+  "saturation_window": 50,
+  "egress_allowlist": [
+    "localhost",
+    "127.0.0.1",
+    "api.mapbox.com"
+  ],
+  "max_wall_ms": 1200000
+}

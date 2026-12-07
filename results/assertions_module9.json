@@ -1,0 +1,15 @@
+{
+  "results": [
+    {
+      "id": "REC-6",
+      "result": "PASS",
+      "assert": "Resampling survival share computed 2 ways: from the arm-level comparison, and recomputed per finding from its presence across resampling arms. The 2 agree exactly.",
+      "owner_on_fail": "module 4",
+      "detail": {
+        "arm_level_survivals": 6,
+        "per_finding_survivals": 6,
+        "tests": 9
+      }
+    }
+  ]
+}

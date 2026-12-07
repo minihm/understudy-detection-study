@@ -1,0 +1,21 @@
+{
+  "baseline_hits": [
+    "dead_control_home_chip_05",
+    "dead_control_home_chip_10",
+    "entry_removal_saved_total"
+  ],
+  "tests": 9,
+  "survived_arm_level": 6,
+  "survived_per_finding": 6,
+  "survival_share": 0.6666666666666666,
+  "by_family": {
+    "jitter_reseed": {
+      "survived": 4,
+      "tests": 6
+    },
+    "perturbed_mix": {
+      "survived": 2,
+      "tests": 3
+    }
+  }
+}

@@ -1,0 +1,254 @@
+{
+  "graph_version": "harness-baseline",
+  "nodes": [
+    "/",
+    "/import",
+    "/itinerary",
+    "/saved",
+    "/session"
+  ],
+  "edges": [
+    [
+      "43f1fccf4a32",
+      "43f1fccf4a32",
+      "click:Import"
+    ],
+    [
+      "43f1fccf4a32",
+      "43f1fccf4a32",
+      "submit:Choose file"
+    ],
+    [
+      "43f1fccf4a32",
+      "64026141159e",
+      "click:Saved"
+    ],
+    [
+      "43f1fccf4a32",
+      "967824c67d8a",
+      "click:Trip"
+    ],
+    [
+      "43f1fccf4a32",
+      "a7c57a53d68c",
+      "click:Plan"
+    ],
+    [
+      "43f1fccf4a32",
+      "dc979c968f5f",
+      "click:Discover"
+    ],
+    [
+      "64026141159e",
+      "43f1fccf4a32",
+      "click:Import"
+    ],
+    [
+      "64026141159e",
+      "64026141159e",
+      "click:Saved"
+    ],
+    [
+      "64026141159e",
+      "64026141159e",
+      "submit:Been"
+    ],
+    [
+      "64026141159e",
+      "64026141159e",
+      "submit:Liked"
+    ],
+    [
+      "64026141159e",
+      "64026141159e",
+      "submit:Saved (0)"
+    ],
+    [
+      "64026141159e",
+      "967824c67d8a",
+      "click:Trip"
+    ],
+    [
+      "64026141159e",
+      "a7c57a53d68c",
+      "click:Plan"
+    ],
+    [
+      "64026141159e",
+      "dc979c968f5f",
+      "click:Discover"
+    ],
+    [
+      "967824c67d8a",
+      "967824c67d8a",
+      "submit:Back"
+    ],
+    [
+      "967824c67d8a",
+      "967824c67d8a",
+      "submit:Reload"
+    ],
+    [
+      "a7c57a53d68c",
+      "43f1fccf4a32",
+      "click:Import"
+    ],
+    [
+      "a7c57a53d68c",
+      "64026141159e",
+      "click:Saved"
+    ],
+    [
+      "a7c57a53d68c",
+      "967824c67d8a",
+      "click:Trip"
+    ],
+    [
+      "a7c57a53d68c",
+      "a7c57a53d68c",
+      "click:Plan"
+    ],
+    [
+      "a7c57a53d68c",
+      "a7c57a53d68c",
+      "submit:\u2614 Rainy Day"
+    ],
+    [
+      "a7c57a53d68c",
+      "a7c57a53d68c",
+      "submit:\ud83c\udf19 Date Night"
+    ],
+    [
+      "a7c57a53d68c",
+      "a7c57a53d68c",
+      "submit:\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67 Family Day"
+    ],
+    [
+      "a7c57a53d68c",
+      "a7c57a53d68c",
+      "submit:\ud83d\udcbb Solo Day"
+    ],
+    [
+      "a7c57a53d68c",
+      "a7c57a53d68c",
+      "submit:\ud83d\uddfa\ufe0f Tourist Day"
+    ],
+    [
+      "a7c57a53d68c",
+      "a7c57a53d68c",
+      "submit:\ud83e\udd1d Coworker Hang"
+    ],
+    [
+      "a7c57a53d68c",
+      "dc979c968f5f",
+      "click:Discover"
+    ],
+    [
+      "dc979c968f5f",
+      "43f1fccf4a32",
+      "click:Import"
+    ],
+    [
+      "dc979c968f5f",
+      "64026141159e",
+      "click:Saved"
+    ],
+    [
+      "dc979c968f5f",
+      "967824c67d8a",
+      "click:Trip"
+    ],
+    [
+      "dc979c968f5f",
+      "a7c57a53d68c",
+      "click:Plan"
+    ],
+    [
+      "dc979c968f5f",
+      "dc979c968f5f",
+      "click:Discover"
+    ],
+    [
+      "dc979c968f5f",
+      "dc979c968f5f",
+      "submit:"
+    ],
+    [
+      "dc979c968f5f",
+      "dc979c968f5f",
+      "submit:Activities"
+    ],
+    [
+      "dc979c968f5f",
+      "dc979c968f5f",
+      "submit:Activities today"
+    ],
+    [
+      "dc979c968f5f",
+      "dc979c968f5f",
+      "submit:After-work drinks"
+    ],
+    [
+      "dc979c968f5f",
+      "dc979c968f5f",
+      "submit:All"
+    ],
+    [
+      "dc979c968f5f",
+      "dc979c968f5f",
+      "submit:Coffee & work"
+    ],
+    [
+      "dc979c968f5f",
+      "dc979c968f5f",
+      "submit:Date tonight"
+    ],
+    [
+      "dc979c968f5f",
+      "dc979c968f5f",
+      "submit:Dinner out"
+    ],
+    [
+      "dc979c968f5f",
+      "dc979c968f5f",
+      "submit:Discover"
+    ],
+    [
+      "dc979c968f5f",
+      "dc979c968f5f",
+      "submit:Family outing"
+    ],
+    [
+      "dc979c968f5f",
+      "dc979c968f5f",
+      "submit:For You"
+    ],
+    [
+      "dc979c968f5f",
+      "dc979c968f5f",
+      "submit:Outdoor & parks"
+    ],
+    [
+      "dc979c968f5f",
+      "dc979c968f5f",
+      "submit:Places"
+    ],
+    [
+      "dc979c968f5f",
+      "dc979c968f5f",
+      "submit:Rainy day"
+    ],
+    [
+      "dc979c968f5f",
+      "dc979c968f5f",
+      "submit:Solo afternoon"
+    ],
+    [
+      "dc979c968f5f",
+      "dc979c968f5f",
+      "submit:Tourist day"
+    ]
+  ],
+  "truncated": false,
+  "self_loops_unverified": 32
+}

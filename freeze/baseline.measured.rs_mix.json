@@ -1,0 +1,36 @@
+{
+  "_what": "sealed control baseline, population rs_mix; shape pinned by freeze/amendments/2026-10-06-amendment-1.json item 1",
+  "_committed_form": "structure and hashes only: evidence_locus is committed as its sha256 (utf-8), evidence as the sha256 of its canonical JSON (sort_keys, no whitespace); full payloads untracked at runs/<arm_id>/baseline_evidence.json",
+  "population": "rs_mix",
+  "arm_id": "control__rs_mix",
+  "written_utc": "2026-10-09T09:48:07+00:00",
+  "baseline": [
+    {
+      "pairing_id": "activation-default",
+      "taxonomy_type": "findability_gap",
+      "evidence_locus_sha256": "d919c1d665fecae4d10337437a5fa4f28d32ac21fe601c80fd10baa6ebcc88d9",
+      "locus_display": "/itinerary",
+      "finding_id": "73862810-e1b2-5581-a0cb-01ceaa9c731a",
+      "evidence_sha256": "b3aba7e139b500a48a53ef68b2b78984c11e0af2c1fdd0ac2eadf6eb6bfb6a1b",
+      "run_id": "0b972941-e908-4641-967b-42916fcd6494"
+    },
+    {
+      "pairing_id": "activation-default",
+      "taxonomy_type": "findability_gap",
+      "evidence_locus_sha256": "854347c626343c87827d757ea736e84edb45e48b3290ea6e1b68c28316fe6b35",
+      "locus_display": "/session",
+      "finding_id": "ea06ddca-fad6-546d-bea3-887155a77081",
+      "evidence_sha256": "c2a4b6b8c08b7df8b486aaa2f30d6a2ef268ef7fadc4285afb139a73f886efe9",
+      "run_id": "0b972941-e908-4641-967b-42916fcd6494"
+    }
+  ],
+  "pairings_with_no_findings": [],
+  "per_pairing": {
+    "activation-default": {
+      "run_id": "0b972941-e908-4641-967b-42916fcd6494",
+      "n_ledger_rows": 2,
+      "n_rows": 2,
+      "n_excluded_not_target": 0
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "_module": "04, output 9",
+  "_status": "Stage 1 of frozen item (c). Frozen at module 6 with NO baseline content in it.",
+  "key": [
+    "pairing_id",
+    "taxonomy_type",
+    "evidence_locus"
+  ],
+  "condition_1_measured_not_asserted": "The baseline is exactly what the control arm emits when run FIRST, at the frozen n, before any seeded arm. Never hand-written, never derived from module 0, never inferred from the taxonomy.",
+  "condition_2_per_pairing_not_global": "Keyed per pairing. rage_click_present is 90.7 percent on activation-full-day-plan and 0.0 on activation-default; a global list would excuse a finding in a pairing where it never occurs. A pairing with an empty control result has an EMPTY baseline and excuses nothing.",
+  "two_stage_freeze": {
+    "stage_1_module_6": "this file, the RULE, frozen with no content.",
+    "stage_2_module_7": "freeze/baseline.measured.json, the CONTENT, written from the control arm's real output and sealed by sha256 BEFORE the first seeded arm starts."
+  },
+  "matching_semantics": "Evaluated on EVIDENCE, and evidence takes precedence over identity in both directions. A seeded-arm finding whose evidence implicates a seeded defect is a HIT even if its key triple appears in the baseline.",
+  "why": "finding_id is uuid5 over the locus and rage_click's locus is archetype-scoped, so a baseline rage_click and a seeded one in the same segment share one id while describing clicks on different elements. Identity matching would score the seeded defect a MISS whenever the control arm emitted a rage_click in that segment: a systematic suppression of TRUE positives on the primary outcome and the anchor class.",
+  "refuse_at_load": "detect.py refuses to classify any seeded arm when the sealed baseline file is absent or its sha256 does not match the sealing record. An empty-baseline default would score every pre-existing finding as a false positive.",
+  "what_it_does_not_buy": "Every baseline finding is either a real pre-existing defect or a false positive of the instrument, and this study has no ground truth on the unseeded build that separates them. baseline_size_by_pairing is reported as an explicit unadjudicated UPPER BOUND, with the 1 member that has confirmed ground truth named: the Solo Day preset, found in the wild before this study existed.",
+  "option_3_rejected": "Repairing the dead preset was rejected. It would invalidate module 0's coverage map, measured against commit 24926fd, and would make the target a build modified for measurability, the same objection that ruled out replacing the 4K background assets, with more force because the defect is the study's own dose anchor."
+}

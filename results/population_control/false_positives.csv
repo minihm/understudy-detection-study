@@ -1,0 +1,10 @@
+arm_id,pairing_id,finding_id,taxonomy_type,evidence_locus,normalized_locus
+dead_control_home_chip_05@retention-default,retention-default,73862810-e1b2-5581-a0cb-01ceaa9c731a,findability_gap,/itinerary,/itinerary
+dead_control_home_chip_05@retention-default,retention-default,f4dc3d71-f5dd-5558-86e0-e11823787c95,confusion_topology,confusion:/saved,/saved
+dead_control_home_chip_10@activation-default,activation-default,73862810-e1b2-5581-a0cb-01ceaa9c731a,findability_gap,/itinerary,/itinerary
+dead_control_home_chip_10@retention-default,retention-default,1da22eeb-24ff-537c-a656-8130f3190d2e,findability_gap,/saved,/saved
+dead_control_home_chip_10@retention-default,retention-default,73862810-e1b2-5581-a0cb-01ceaa9c731a,findability_gap,/itinerary,/itinerary
+entry_removal_saved_partial@activation-default,activation-default,2093812c-94b9-503f-aa16-34d2a6c00ff7,rage_click,rage_click:confident_power_user,
+entry_removal_saved_partial@activation-default,activation-default,5c84fc93-1317-580a-a3b4-c2fb790bfb37,rage_click,rage_click:first_time_novice,
+entry_removal_saved_partial@retention-default,retention-default,2093812c-94b9-503f-aa16-34d2a6c00ff7,rage_click,rage_click:confident_power_user,
+entry_removal_saved_total@retention-default,retention-default,5c84fc93-1317-580a-a3b4-c2fb790bfb37,rage_click,rage_click:first_time_novice,

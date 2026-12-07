@@ -1,0 +1,15 @@
+piece,id,layer,name,found_commit,found_utc,close_utc,days_from_close,when
+1,p1-e1,engine,"25 dead sessions reported partial, the status a healthy run gets",9e47dcc,2026-09-18T00:59:54+00:00,2026-10-09T18:40:06+00:00,-21.74,during the study
+1,p1-e2,engine,findability_gap reported no gaps on a 1-node graph,cf68b2a,2026-09-23T02:12:44+00:00,2026-10-09T18:40:06+00:00,-16.69,during the study
+1,p1-e3,engine,a crawl truncated by the wall budget printed a clean result,591f985,2026-09-25T21:58:39+00:00,2026-10-09T18:40:06+00:00,-13.86,during the study
+1,p1-s1,study,the done-criteria checker printed MODULE 4 COMPLETE over a missing refusal,48107c6,2026-10-02T03:11:02+00:00,2026-10-09T18:40:06+00:00,-7.65,during the study
+1,p1-s2,study,module 4 passed its done criteria while its code could not read the engine's output,ce83a3a,2026-10-02T04:26:45+00:00,2026-10-09T18:40:06+00:00,-7.59,during the study
+1,p1-a1,analysis,a signal firing on nobody-arrived read as detection,5a2577c,2026-10-10T02:43:15+00:00,2026-10-09T18:40:06+00:00,0.34,after the study passed its own checks
+1,p1-a2,analysis,a per-session denominator that is really per-archetype,5a2577c,2026-10-10T02:43:15+00:00,2026-10-09T18:40:06+00:00,0.34,after the study passed its own checks
+1,p1-a3,analysis,"a frozen reach rule unapplied, with nothing reporting it",5a2577c,2026-10-10T02:43:15+00:00,2026-10-09T18:40:06+00:00,0.34,after the study passed its own checks
+1,p1-a4,analysis,a large share of the study's own API cost uncounted,00d91c4,2026-10-09T05:52:44+00:00,2026-10-09T18:40:06+00:00,-0.53,during the study
+2,p2-e1,engine,the judge's failure path returned a passing quality score,c1e7d51,2026-09-24T04:20:14+00:00,2026-09-28T16:38:12+00:00,-4.51,during the study
+2,p2-e2,engine,the harness pass rule treated an unscored query as a pass (latent),c1e7d51,2026-09-24T04:20:14+00:00,2026-09-28T16:38:12+00:00,-4.51,during the study
+2,p2-s1,study,"missing extract files skipped, so the variants came out identical",1050969,2026-09-26T06:34:33+00:00,2026-09-28T16:38:12+00:00,-2.42,during the study
+2,p2-s2,study,the events fix dropped empty-id records,49c675c,2026-09-28T03:17:39+00:00,2026-09-28T16:38:12+00:00,-0.56,during the study
+2,p2-s3,study,a secondary figure equalled the primary for all 8 arms,977aa25,2026-09-28T16:38:12+00:00,2026-09-28T16:38:12+00:00,0.00,during the study

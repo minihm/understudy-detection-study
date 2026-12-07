@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 180" width="740" height="180" role="img" aria-labelledby="t d">
+<title id="t">When each instance was found, relative to its study's close</title><desc id="d">Strip chart of 14 instances with committed sources, by days from the study passing its own checks. 3 were found after, all in the synthetic-user study, by an outside audit.</desc>
+<style>
+  .ink { fill: var(--ink, #1d1c1a); }
+  .muted { fill: var(--ink-muted, #55524c); }
+  .accent { fill: var(--accent, #8e3041); }
+  .linefill { fill: var(--line, #dfddd7); }
+  .nofill { fill: none; }
+  .stroke-ink { stroke: var(--ink, #1d1c1a); }
+  .stroke-muted { stroke: var(--ink-muted, #55524c); }
+  .stroke-line { stroke: var(--line, #dfddd7); }
+  .stroke-accent { stroke: var(--accent, #8e3041); }
+  .grid { stroke: var(--line, #dfddd7); stroke-width: 1; }
+  .axis { stroke: var(--ink-muted, #55524c); stroke-width: 1; }
+  text { font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace); font-size: 12px; }
+  .tick { font-size: 11px; }
+  .value { font-size: 11px; }
+</style>
+<line class="grid" x1="305.4" y1="24" x2="305.4" y2="136"/>
+<text class="tick muted" x="305.4" y="152" text-anchor="middle">-20</text>
+<line class="grid" x1="399.6" y1="24" x2="399.6" y2="136"/>
+<text class="tick muted" x="399.6" y="152" text-anchor="middle">-15</text>
+<line class="grid" x1="493.8" y1="24" x2="493.8" y2="136"/>
+<text class="tick muted" x="493.8" y="152" text-anchor="middle">-10</text>
+<line class="grid" x1="588.1" y1="24" x2="588.1" y2="124.2"/>
+<text class="tick muted" x="588.1" y="152" text-anchor="middle">-5</text>
+<line class="grid" x1="682.3" y1="24" x2="682.3" y2="136"/>
+<text class="tick muted" x="682.3" y="152" text-anchor="middle">0</text>
+<text class="tick muted" x="475.0" y="170" text-anchor="middle">days from the study passing its own checks</text>
+<line class="axis" x1="682.3" y1="18" x2="682.3" y2="140" stroke-dasharray="4 3"/>
+<text class="ink" x="216" y="54" text-anchor="end">retrieval engine</text>
+<text class="ink" x="216" y="114" text-anchor="end">synthetic-user platform</text>
+<circle class="ink" cx="272.6" cy="110" r="5.0"><title>1 instance(s) found 21.7 days before the close: p1-e1</title></circle>
+<circle class="ink" cx="367.8" cy="110" r="5.0"><title>1 instance(s) found 16.7 days before the close: p1-e2</title></circle>
+<circle class="ink" cx="421.1" cy="110" r="5.0"><title>1 instance(s) found 13.9 days before the close: p1-e3</title></circle>
+<circle class="ink" cx="538.7" cy="110" r="6.5"><title>2 instance(s) found 7.6 days before the close: p1-s1, p1-s2</title></circle>
+<text class="value muted" x="538.7" y="98.5" text-anchor="middle">2</text>
+<circle class="ink" cx="672.3" cy="110" r="5.0"><title>1 instance(s) found 0.5 days before the close: p1-a4</title></circle>
+<circle class="accent" cx="688.7" cy="110" r="8.0"><title>3 instance(s) found 0.3 days after the close: p1-a1, p1-a2, p1-a3</title></circle>
+<text class="value muted" x="688.7" y="97.0" text-anchor="middle">3</text>
+<circle class="ink" cx="597.3" cy="50" r="6.5"><title>2 instance(s) found 4.5 days before the close: p2-e1, p2-e2</title></circle>
+<text class="value muted" x="597.3" y="38.5" text-anchor="middle">2</text>
+<circle class="ink" cx="636.7" cy="50" r="5.0"><title>1 instance(s) found 2.4 days before the close: p2-s1</title></circle>
+<circle class="ink" cx="671.8" cy="50" r="5.0"><title>1 instance(s) found 0.6 days before the close: p2-s2</title></circle>
+<circle class="ink" cx="682.3" cy="50" r="5.0"><title>1 instance(s) found 0.0 days before the close: p2-s3</title></circle>
+<text class="value muted" x="676.3" y="136" text-anchor="end">3 found by the audit</text>
+</svg>

@@ -1,0 +1,39 @@
+diff --git a/web/lib/api.ts b/web/lib/api.ts
+index 1bd07fe..82d4a95 100644
+--- a/web/lib/api.ts
++++ b/web/lib/api.ts
+@@ -13,6 +13,21 @@ import type {
+ // Default to /api which Next.js proxies to port 8765 — works for mobile too
+ const BASE = process.env.NEXT_PUBLIC_API_URL ?? '/api'
+ 
++
++// --- seeded defect oracle (study harness, spec-change: seeded detection study) -------
++// Deterministic by construction: a 32-bit LCG over an integer seed supplied at BUILD
++// time via NEXT_PUBLIC_SIM_STUDY_DEFECT_SEED, advanced once per qualifying interaction.
++// No Math.random and no clock read, so two runs of one arm with one seed produce the
++// same failure pattern, which is what the study's determinism requirement means.
++let __simDefectCounter = 0
++function __simShouldFail(p: number): boolean {
++  const seed = Number(process.env.NEXT_PUBLIC_SIM_STUDY_DEFECT_SEED ?? '0') | 0
++  let x = (seed + (__simDefectCounter++) * 2654435761) | 0
++  x ^= x << 13; x ^= x >>> 17; x ^= x << 5
++  return ((x >>> 0) % 1000) / 1000 < p
++}
++// ------------------------------------------------------------------------------------
++
+ async function get<T>(path: string, params?: Record<string, string | number | boolean | undefined>): Promise<T> {
+   let url = BASE + path
+   if (params) {
+@@ -187,6 +202,12 @@ export const removeVenueState = (userId: string, venueId: string) =>
+   del<{ ok: boolean }>(`/user/${userId}/venues/${venueId}`)
+ 
+ export const getUserVenueStates = async (userId: string, state?: VenueStateType): Promise<UserVenueState[]> => {
++  // SEEDED DEFECT server_error_saved_route, dose 1.0. Behavioral location is /saved,
++  // which renders its error state instead of its content. Injected at this call rather
++  // than in the FastAPI service the /api/* rewrite proxies to: that is a separate
++  // process needing its own restart, and an arm that has to restart 2 services is an
++  // arm that will eventually be built wrong. Same observable failure, one rebuild.
++  if (__simShouldFail(1.0)) throw new Error('API /user/{id}/venues \u2192 500')
+   const resp = await get<{ venues: UserVenueState[] }>(`/user/${userId}/venues`, { state })
+   return resp.venues ?? []
+ }

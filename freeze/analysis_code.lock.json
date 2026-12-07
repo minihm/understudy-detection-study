@@ -1,0 +1,25 @@
+{
+  "_module": "06, freeze output 12 (added 2026-10-04): the analysis code lock",
+  "_rule": "sha256 of every analysis/*.py, analysis/*.json and harness/patches/*.patch; module 9 recomputes and refuses on any mismatch. Supersedes output 5's file list.",
+  "_excluded": "analysis/__pycache__ (untracked), analysis/fixture/ (test fixture, not run against study data), harness/patches/dropped/ (dropped defects)",
+  "files": {
+    "analysis/baseline_protocol.json": "b090894ecbc2f2b66ccd40c9bd295a8f6aa92c247354193e3af40b1ce7e313b1",
+    "analysis/check_done_criteria.py": "90cf93b8615a6214ea31fc04c9bbf4eab571aec89fe48b678c0b053755f187c7",
+    "analysis/check_engine_join.py": "00bbcdbb62b09377a5aa3fbc7c480a8f96a973e66addeba4a88a727eb7eb95c9",
+    "analysis/clustered.py": "9ff2b244f812757ca8849f47c94d405f6a89717e837e30761069c7279a6d976a",
+    "analysis/detect.py": "5bef7132928f3cb4a6680b573b6c35a3531f8ea464b236b832d250ae89aed760",
+    "analysis/export_schema.json": "9887f834d3c56d0377d99e43f2e0c9119d4e4d25a95e275e2ebbaf1587231554",
+    "analysis/export_study_table.py": "548eb0500b437b808546c4a2da1c495916087ee5c92436a85720aa680390089f",
+    "analysis/load_engine.py": "ee6328bd4f88725b5b144fc76c17299e216aeaa334f61a7bab2559c5ed7bfdce",
+    "analysis/matching_table.json": "9770e95318e85e42201b3be9cb0b3b3ef064b8455aad4a1383cdcdce36b17c23",
+    "analysis/metrics_registry.json": "4b83d998347325fb6cbd3363e66dc8f6cb4da5c312e3f028b078307d3bef34a0",
+    "analysis/normalize.py": "47ceb671b78843327ed6e3977436e12d7a1558dd4202c6e42d3027fd54b2c864",
+    "analysis/power.py": "602420b7fa90e6d2b479ca0781da2cb79a44f7bc797bfb6386623b3ec3946bc0",
+    "analysis/reach.py": "27469f569de0876a5b5193c87008139436feee35903773194b3816478ce6da9b",
+    "harness/patches/dead_control_home_chip_05.patch": "297f7c4815e3966159cdd5fe4d096cf105b83b7af4a52e6240d2b8717fc1be80",
+    "harness/patches/dead_control_home_chip_10.patch": "8982fd4a8b70a4f202bf584ad6e07e4cb4350a6d18e369880d4c07ef3324145e",
+    "harness/patches/entry_removal_saved_partial.patch": "e1cb5c6ee767bcaf23bb5140608e31709d4fbd9f30df263292901e11b6763168",
+    "harness/patches/entry_removal_saved_total.patch": "50ab5f4c5f7b8ecf51288e809e1bb11d583590f2c9043f566ffe36c252c4d06e",
+    "harness/patches/server_error_saved_route.patch": "6c66aaddf2dc4e705168dffb0120ba40a183f8f333dff8e407d3e7c20c043b96"
+  }
+}

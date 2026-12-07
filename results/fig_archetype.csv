@@ -1,0 +1,17 @@
+archetype,population,detected,n_sessions,in_population
+confident_power_user,control,1,7,1
+confident_power_user,rs_reseed_1,7,7,1
+confident_power_user,rs_reseed_2,6,7,1
+confident_power_user,rs_mix,,,0
+first_time_novice,control,3,6,1
+first_time_novice,rs_reseed_1,6,6,1
+first_time_novice,rs_reseed_2,6,6,1
+first_time_novice,rs_mix,5,6,1
+low_tech_literacy_user,control,5,6,1
+low_tech_literacy_user,rs_reseed_1,5,6,1
+low_tech_literacy_user,rs_reseed_2,6,6,1
+low_tech_literacy_user,rs_mix,6,6,1
+skeptical_evaluator,control,,,0
+skeptical_evaluator,rs_reseed_1,,,0
+skeptical_evaluator,rs_reseed_2,,,0
+skeptical_evaluator,rs_mix,7,7,1

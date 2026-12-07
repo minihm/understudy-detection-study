@@ -1,0 +1,115 @@
+{
+  "_module": "10",
+  "_written": "2026-10-09T18:39:58+00:00",
+  "verify_report_figures": {
+    "exit_code": 0,
+    "last_line": "VERIFY PASS",
+    "n_entries": 130,
+    "run_against": "report/study.md and report/article.md as shipped"
+  },
+  "figures_declined": [
+    {
+      "figure": "0.270, 0.329, 1.2x and 3.5x (completion-family heterogeneity)",
+      "disposition": "dropped",
+      "why": "in no file (dry read 10 #19); the report keeps the 2 sourced figures, 0.319 and 0.090"
+    },
+    {
+      "figure": "background video figures (about 3 GB per navigation, 99.9 percent video, 1.69 GB pool, 20 of 936 requests 404) and per-step latency (about 7000 and 20000 ms)",
+      "disposition": "dropped",
+      "why": "not recomputable from a committed results/freeze/probes file in this pass"
+    },
+    {
+      "figure": "invalid-JSON rate (4 or 5 of 5 calls on 1 page)",
+      "disposition": "restated as something other than a figure",
+      "why": "no committed source; the limitation is stated without the count"
+    },
+    {
+      "figure": "spend of the 2 discarded module 7 runs",
+      "disposition": "restated as something other than a figure",
+      "why": "held only in runs/run_log.json; the report says they are excluded from the spend figures"
+    },
+    {
+      "figure": "Solo Day baseline sentence",
+      "disposition": "dropped",
+      "why": "conditional on the sealed baseline (dry read 10 #17); the module 7 baseline is 2 findability_gap loci per pairing, neither a preset"
+    },
+    {
+      "figure": "report/figures/ screenshot figures",
+      "disposition": "dropped",
+      "why": "none produced; the figure policy's eligibility rule could not be applied (dry read 10 #18)"
+    },
+    {
+      "figure": "module 7's app-side model spend",
+      "disposition": "restated as something other than a figure",
+      "why": "module 7's persona searches were not counted; billing puts them at about module 8's, stated without a figure"
+    }
+  ],
+  "render_verified": {
+    "value": true,
+    "how": "structural check: every image link resolves to an existing chart, every table has a constant column count, sections present",
+    "sections": [
+      "The question and the decision it informs",
+      "Pre-registration",
+      "Design",
+      "Results, axis 1: detection",
+      "Results, axis 2: resampling survival",
+      "Limitations",
+      "What was decided",
+      "Spend",
+      "Sources"
+    ],
+    "images": [
+      "../results/charts/tpr_by_dose.png",
+      "../results/charts/power_curve.png",
+      "../results/charts/fpr_control.png",
+      "../results/charts/resampling_survival.png"
+    ]
+  },
+  "register_pass": {
+    "value": true,
+    "em_dash_count": 0,
+    "not_x_but_y": 0,
+    "how": "grep for the em dash and 'not ... but' constructions, a US-spelling grep, and a read-through"
+  },
+  "what_was_decided_present": {
+    "value": true,
+    "by": "Min, 2026-10-11, entered verbatim (replaces the earlier verbatim section of be40446)",
+    "figures_registered": [
+      "qual_caught",
+      "qual_total",
+      "n_failed"
+    ],
+    "non_figure_phrases": [
+      "on 2 instrument conditions (a decision count)",
+      "all 4 populations",
+      "Escalation 001",
+      "the intermittent 1-node crawl"
+    ]
+  },
+  "release": {
+    "performed": false,
+    "why": "known blocker on public release (freeze amendment 1 item 9; MANIFEST.json amendments[0].public_release_blocker): history holds a real venue name and 19 run configs cloned from the engine's real target config. The remote stays private. Preferred path at release: (b) release as is after a redaction review of all reachable history; (a) only if the review finds something that cannot be redacted.",
+    "exclusion_checks_not_run": "the .env, duckdb, storage, screenshot and third-party-content scans run at release time, over the release set and all reachable history",
+    "cross_repo_citations": "see RELEASE_HANDOFF.md, Additions 2026-10-11; decided once for both pieces with the site"
+  },
+  "all_items_true": false,
+  "_all_items_true_why": "release not performed by decision; every other item is true",
+  "audit": {
+    "record": "docs/audits/2026-10-09-fable-writeup-audit.md",
+    "findings": 16,
+    "applied": "all 16, founder instruction 2026-10-10",
+    "sources_of_new_figures": "results/f1_qualified_verdicts.csv, per_archetype_detection.csv, chip_click_behavior.csv, covariates_by_arm.csv"
+  },
+  "article": {
+    "path": "report/article.md",
+    "figures": [
+      "results/charts/article_archetypes.png",
+      "results/charts/article_timeline.png"
+    ],
+    "figures_registered": [
+      "fig_archetype",
+      "fig_timeline"
+    ],
+    "visually_verified": true
+  }
+}

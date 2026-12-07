@@ -1,0 +1,104 @@
+[
+  {
+    "pairing_id": "acquisition",
+    "source_config": "run.json",
+    "mode": "acquisition",
+    "intent_library_path": "(engine ACQUISITION_INTENTS)",
+    "n": 25,
+    "sessions_per_persona": 3,
+    "seed": 42,
+    "session_limits": {
+      "max_steps": 40,
+      "max_wall_ms": 60000,
+      "max_cost_usd": 0.3
+    },
+    "has_ab_block": false,
+    "persona_memory_db_path": null,
+    "config_path": "probes/coverage-run/run-coverage-acquisition.json"
+  },
+  {
+    "pairing_id": "activation-default",
+    "source_config": "run-activation.json",
+    "mode": "activation",
+    "intent_library_path": "targets/travel-intel/intents.json",
+    "n": 25,
+    "sessions_per_persona": 3,
+    "seed": 42,
+    "session_limits": {
+      "max_steps": 80,
+      "max_wall_ms": 180000,
+      "max_cost_usd": 0.5
+    },
+    "has_ab_block": false,
+    "persona_memory_db_path": null,
+    "config_path": "probes/coverage-run/run-coverage-activation-default.json"
+  },
+  {
+    "pairing_id": "retention-default",
+    "source_config": "run-retention.json",
+    "mode": "retention",
+    "intent_library_path": "targets/travel-intel/intents.json",
+    "n": 25,
+    "sessions_per_persona": 1,
+    "seed": 42,
+    "session_limits": {
+      "max_steps": 80,
+      "max_wall_ms": 180000,
+      "max_cost_usd": 0.5
+    },
+    "has_ab_block": false,
+    "persona_memory_db_path": "probes/coverage-run/persona_memory-coverage.duckdb",
+    "config_path": "probes/coverage-run/run-coverage-retention-default.json"
+  },
+  {
+    "pairing_id": "activation-full-day-plan",
+    "source_config": "run-full-day-plan.json",
+    "mode": "activation",
+    "intent_library_path": "targets/travel-intel/intents-full-day-plan.json",
+    "n": 25,
+    "sessions_per_persona": 3,
+    "seed": 42,
+    "session_limits": {
+      "max_steps": 55,
+      "max_wall_ms": 120000,
+      "max_cost_usd": 0.6
+    },
+    "has_ab_block": false,
+    "persona_memory_db_path": null,
+    "config_path": "probes/coverage-run/run-coverage-activation-full-day-plan.json"
+  },
+  {
+    "pairing_id": "activation-search-stress",
+    "source_config": "run-search-stress-test.json",
+    "mode": "activation",
+    "intent_library_path": "targets/travel-intel/intents-search-stress-test.json",
+    "n": 25,
+    "sessions_per_persona": 3,
+    "seed": 42,
+    "session_limits": {
+      "max_steps": 40,
+      "max_wall_ms": 120000,
+      "max_cost_usd": 0.3
+    },
+    "has_ab_block": false,
+    "persona_memory_db_path": null,
+    "config_path": "probes/coverage-run/run-coverage-activation-search-stress.json"
+  },
+  {
+    "pairing_id": "ab-pair",
+    "source_config": "run-ab-pair.json",
+    "mode": "ab_pair",
+    "intent_library_path": "targets/travel-intel/intents-ab-pair.json",
+    "n": 25,
+    "sessions_per_persona": 3,
+    "seed": 42,
+    "session_limits": {
+      "max_steps": 80,
+      "max_wall_ms": 180000,
+      "max_cost_usd": 0.5
+    },
+    "has_ab_block": true,
+    "persona_memory_db_path": null,
+    "config_path": "probes/coverage-run/run-coverage-ab-pair.json"
+  }
+]

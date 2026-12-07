@@ -1,0 +1,22 @@
+{
+  "definition": "spread of the complete_verified rate computed per run and per persona over the same attributed historical sessions; population standard deviation in both cases, identical filter and outcome definition on both sides, differing only in the grouping key",
+  "outcome": "complete_verified",
+  "is_study_outcome": false,
+  "note": "historical design-evidence measurement, not a study outcome, and not a reinstatement of complete_verified as the ICC vehicle or as a study metric; consumed by no part of the detection criterion",
+  "run_level_spread_stdev": 0.31936460354898444,
+  "persona_level_spread_stdev": 0.0898629430203911,
+  "n_runs": 32,
+  "n_personas": 125,
+  "n_sessions_attributed": 905,
+  "run_rate_min": 0.0,
+  "run_rate_max": 0.84,
+  "persona_rate_min": 0.0,
+  "persona_rate_max": 0.3125,
+  "n_runs_at_exactly_zero": 21,
+  "expected_from_2026_09_diagnosis": {
+    "run_level_spread_stdev": 0.319,
+    "persona_level_spread_stdev": 0.09
+  },
+  "finding": "between-run heterogeneity dominates persona-level variation, which is why the design compares arms within 1 build state and computes arm contrasts within persona rather than pooling across runs",
+  "reproduces_diagnosis": true
+}

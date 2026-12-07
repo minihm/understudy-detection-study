@@ -1,0 +1,112 @@
+# Module 5: Assertion stage (formerly: smoke pilot)
+
+> **Converted from an execution check to an ASSERTION STAGE on 2026-09-28, founder decision.** This module as first written verified that the chain executed. That is a weaker thing than it looks, and both of this portfolio's studies have now demonstrated why on different systems. Piece two's equivalent stage verified that its analysis executed; it passed, and the analysis then produced a full, plausible results table built on collided venue names, truncated identifiers, and events counted as venues. When that stage was rewritten as assertions and rerun against data that already existed, it found 5 defects in one pass, 2 of which the build phase had never found. This study's module 3 hit the same shape from the other side: 3 separate ways a defect patch could apply, verify, and revert byte-identically while never reaching the simulated user at all.
+>
+> **Execution is not evidence.** An exit code of 0 is produced by machinery that sits entirely upstream of the thing that could be wrong.
+>
+> Everything the original module did is kept: the discard rule, the small n, the scratch data, the enforced deletion, and the probe order. What is added is that the module now ASSERTS properties rather than observing completion, in the 4 classes below, plus a cost rehearsal that fires BEFORE the money is spent rather than during.
+
+> **Amended 2026-09-29, founder decision: the cost rehearsal and assertions CAL-6, CAL-7 and ID-1 moved to module 6.** The first cold execution of this spec halted before spending anything, because all 4 depend on values module 6 produces (frozen `max_steps`, frozen n, the budget ceiling, the arm plan, the frozen StateGraph). An assertion that cannot be evaluated is a FAIL, and module 6 proceeds only on a fully green module 5 checklist, so as written this module's checklist could never go green and the sequence was blocked by construction rather than by any result. Module 6 now runs the rehearsal and those 3 assertions as a pre-freeze step against the real values. This module keeps every assertion that can be evaluated without frozen inputs. Nothing was weakened or removed: each assertion is evaluated exactly once, in the module whose inputs it needs, and `design/assertions.json` records which.
+
+> **Amended 2026-10-01, founder decision on `docs/escalations/003-module-5-missing-patches-and-later-module-inputs.md`: 5 more assertions moved out, 1 precondition added.** The second cold execution of this spec halted before spending anything, for 2 reasons. Probe B's patch did not exist, because the 2026-09-29 dose restructure changed the defect set and not the patches. And 5 `module 5` assertions read inputs that only later modules produce: ID-5 (the frozen StateGraph, module 6), CAL-5 and REC-7 (the sealed baseline, module 7), DIFF-5 (sessions at every scope level, module 7), and REC-6 (the resampling arms, module 8). Each moved to the module that produces its input, as escalation 002 did for CAL-6, CAL-7 and ID-1. DIFF-5 moved rather than adding scope sessions to the pilot, because changing what the pilot runs changes what the pilot is. Module 5 now evaluates 17 assertions. New assertion ID-7 (every defect has a patch at its recorded dose, `tools/check_patches.py`) is a PRECONDITION of every module that applies patches, run before the first `apply`, not a line in this module's assertion pass.
+
+## Context for a fresh session
+
+The seeded detection study freezes its defect set, detection criterion, n per arm, analysis code, and stopping rule at module 6, then runs for real. Before that freeze, this module runs a smoke pilot that is explicitly not the study: 1 blatant defect, small n, scratch build, data discarded, and the discard rule enforced even if the pilot produces something that looks like a result. The pilot checks that injection lands, runs complete, the findings ledger emits something machine readable at the right location, and the export produces the designed analysis table. It validates plumbing; it produces no evidence.
+
+Repos and paths:
+
+- Engine repo (read-only): `<engine>`. The engine CLI is invoked from the engine repo root (for example `uv run sim run --config <abs path>`); invoking it is read-only execution provided every write path in the run config points into the study repo.
+- Study repo: `.`
+- Target app: `<sidestreet-app>`, served at `http://localhost:3000`, patched and reverted only via the module 3 harness at `harness/inject.py`.
+
+Engine run mechanics needed cold: `sim run --config <run.json>` executes a run; the run config's `storage_path`, `decision_cache_path`, and warehouse argument control where all run data is written, so a study-owned config directs every write into the study repo. `sim report --db <events.duckdb> --run-id <id> --warehouse <path> --state-graph-db <copy of probes/recrawl/stategraph-v5.duckdb under pilot/storage/> --graph-version travel-intel-v5 --role guest` derives metrics and upserts findings into the named warehouse. **`findability_gap` exists only when all 3 StateGraph arguments are passed (founder ruling, 2026-10-01).** Without `--state-graph-db` and `--graph-version`, `sim report` computes no `findability_gap` at all. `--role` defaults to `member`, and the travel-intel graph was crawled as `guest`, so under the default the graph has 0 known states for that role and the generator reports nothing. Both omissions produce a SILENT NULL, indistinguishable from "no gap", which is this study's own failure shape inside its own measurement command. The graph is passed as a COPY under the run's storage directory, so the original file is never opened by the engine. Engine credentials: the engine reads `ANTHROPIC_API_KEY` from the environment, so the run and the report are invoked with the engine repo's `.env` exported (`set -a; . ./.env; set +a`), as module 0's coverage runner did. The standing intent library lives at `<engine>/targets/travel-intel/intents.json` (plus 3 sibling intent files); the pilot uses it unchanged, with sha256 of each file recorded before and after.
+
+## Objective
+
+Verify the full chain (harness apply, engine run against the patched app with study-owned write paths, ledger emission, detection classification, export table) end to end on 2 defects at small n, run in the fixed order below, then discard all pilot data under an enforced discard rule.
+
+**Order, and why it is fixed (founder decision, 2026-09-22).** Probe A is an `entry_point_removal` defect and runs FIRST. Probe B is `dead_control_home_chip_10`, the blatant dose 1.0 level of the dead-control series, and runs second. The order is not arbitrary and may not be swapped for convenience: probe A is the one that can still change the design cheaply.
+
+**The pilot's character changes here, stated rather than smuggled.** This module was written as a plumbing check that produces no evidence. Probe A adds a second, narrower purpose: a SIGNAL-AVAILABILITY probe answering 1 binary question, whether `findability_gap` can fire at all. That is not a detection rate and not a study result, and it stays inside the discard rule because the only thing retained is a boolean in the checklist. Module 1 recorded the risk it answers: 4 expected signals have live generators in `sim/analysis/findings.py` and have never produced a ledger finding across 29 real runs, and `findability_gap` is one of them while being the sole well-localized signal the entire scope dose axis rests on.
+
+**The probe is built so a null is interpretable.** Probe A's defect is seeded at `total` scope (k equals N, every surface carrying the interaction), the strongest form the scope axis has. A null result at small n under a weaker dose would be ambiguous between a dead generator and insufficient sessions; a null under maximum scope is informative about the generator. The checklist records `probe_a_scope_level` so this condition is checkable rather than assumed, and `findability_gap` is required to have a real chance to fire: if no persona reached the affected surfaces at all, the probe is inconclusive rather than negative, and is rerun after the reach problem is fixed instead of being read as a dead signal. **Read on the AFFECTED SURFACES, never on `reach.py`'s `reached_site` for the destination** (founder ruling, 2026-10-01): at total scope every entry point is removed, so `reached_site` is 0 by construction (spec 06, output 6), and read that way probe A would be inconclusive every time whatever the generator did.
+
+## Inputs
+
+- `design/defect_set.candidate.json`: 2 defects. Probe A is an `entry_point_removal` defect at `total` scope, at a site passing module 2's coverage floor. Probe B is `dead_control_home_chip_10`, the dose 1.0 level of the dead-control dose-response series (the blatant one). Named explicitly rather than described, because after the 2026-09-29 restructure there are 3 dead_control defects differing only in dose and 'the dose 1.0 dead control' no longer identifies one by description alone. Each probe is applied, run, classified and reverted independently; they are never seeded into 1 build at the same time, since 2 simultaneous defects would make an unexplained finding ambiguous between them.
+- `harness/` (module 3).
+- `analysis/` (module 4).
+- A pilot run config written by this module at `pilot/run-pilot.json`, cloned from the historical source config of a pairing listed in the pilot defect's own `pairings` array (pairing table and source configs in spec 00; a bare clone of `run.json` is acquisition mode and cannot reach a site whose pairing is anything else, and binding an intent file to an acquisition-mode config raises ValueError in the engine). Modifications to the clone: absolute `storage_path` and `decision_cache_path` under `pilot/storage/`, `n` set to 10 or fewer, `sessions_per_persona` set to 1 (the pilot mirrors the arms, which run without replication per module 6's frozen decision; only module 0's coverage run replicates), the standard seed field set, the retention pairing's `persona_memory_db_path` redirected under `pilot/storage/` if that pairing is used, `unlatch_cache_guards` set to `true` (top-level `RunConfig` field, engine spec-change 107, commit `b7bc7e8`; default `false` is the latched pre-107 cache regime, roughly 4x the per-step cost, and the arms opt in, so the pilot mirrors them), and everything else unchanged.
+
+## Outputs
+
+All under `pilot/`. `run-pilot.json`, `pilot_checklist.json` and `DISCARD.log` contain no run data and are TRACKED (module 6 reads the checklist); everything else under `pilot/` is gitignored run data and is deleted by the discard rule.
+
+1. `pilot_checklist.json`: boolean pass/fail per check, with ids only and no measured values beyond booleans and counts of files produced. Checks, recorded per probe where they are per probe: `harness_apply_verified`, `run_all_sessions_terminated` (replaced `run_completed` on 2026-10-01; see the run-pass criterion below; the budget-limited count is recorded beside it as a count), `ledger_emitted_machine_readable_finding_at_location` (detect.py classifies the pilot defect as hit or near miss), `export_table_shape_matches_schema`, `harness_revert_verified`, `engine_repo_untouched` (git status porcelain identical before and after), `intent_library_sha256_unchanged`, and `arms_loaded_by_load_engine` (added 2026-10-01: `analysis/load_engine.py` builds the probe's `arms.json` from its own events db and its own warehouse, 1 per probe, with every finding's locus reproducing its `finding_id`), `classified_with_explicit_empty_baseline` (added 2026-10-01: `detect.py` runs with `--empty-baseline-pilot` and its `classification_provenance.json` reads `explicit_empty_pilot`; the pilot has no sealed baseline and must say so rather than default to none, spec 04). Probe A additionally records `findability_gap_fired` (boolean), `probe_a_scope_level` (must read `total`), `probe_a_reached_site` (boolean; false makes the probe inconclusive rather than negative) and `probe_a_taxonomy_types_emitted` (the list of taxonomy_type values the ledger actually emitted, ids only, no values). That last field exists because a `findability_gap` null accompanied by a `funnel_segment_deviation` hit is a different situation from a null with no findings at all, and the stop condition below distinguishes them.
+**Run-pass criterion (founder ruling, 2026-10-01, replacing `run_summary` status `completed`):** a run passes when EVERY expected session terminated, meaning `COUNT(DISTINCT session_id)` of `session_terminal` events in the run's own events db equals the configured session total, with budget-limited terminations (outcome `budget_abandon`, for any of `max_steps`, `max_wall_ms` or `max_cost_usd`) counted as terminated. The engine reports `partial` whenever ANY session ends `budget_abandon`, so `completed` is reachable only when no session hits any budget, which real runs cannot meet: module 5's probe A had 9 of 10 sessions reach the 180 s wall clock, consistent with module 0's measurements. The budget-limited share is recorded per (arm, pairing) as a COVARIATE (`n_sessions_budget_limited`, `budget_limited_share`, and the count per budget reason), because an arm that hits its limits more often than another differs from it as an arm rather than by noise.
+
+The pilot records target data volume before and after each probe, exactly as spec 07 describes for arms (`tools/target_data_volume.py`). Counts only, kept in the checklist as counts.
+
+2. `DISCARD.log`: the enforced discard record. Lists every pilot data path deleted (`pilot/storage/`, the pilot warehouse, any pilot rows, `detection_outcomes.csv` and export output produced from pilot data), the deletion command used, and a post-deletion directory listing proving `pilot/` contains only `run-pilot.json`, `pilot_checklist.json`, and `DISCARD.log` afterward.
+
+## Done criteria
+
+- Every check in `pilot_checklist.json` is true.
+- `DISCARD.log` exists and its post-deletion listing shows no events db, no warehouse file, no screenshots, no CSVs under `pilot/`. Discard happens regardless of what the pilot showed; a pilot result that looks interesting is discarded identically.
+- Target app tree is byte-identical to its recorded clean commit after the pilot (harness `verify` output captured in the checklist).
+- The engine repo shows no modification: `git -C <engine> status --porcelain` identical before and after the module.
+
+## Assertion classes
+
+Every assertion is checkable, is written before the pilot runs, and produces a named pass or fail line in `pilot_checklist.json`. An assertion that cannot be evaluated is a FAIL, never a skip: "could not check" and "checked, fine" are the exact pair this study's standing claim says a system must never encode identically. Assertions run against pilot data and are then discarded with it; only the boolean survives.
+
+### Class 1, IDENTITY
+
+Every identifier in an outcome record resolves to exactly one thing, and no two entries in a set share one. This is the class that catches collided names and truncated identifiers.
+
+### Class 2, DIFFERENTIAL
+
+Every seeded arm's defect changes what the SERIALIZER sees relative to control, on at least one concrete case, and every dose level differs from the one below it. This is the class module 3's dual-nav no-op would have failed: the patch applied, the tree reverted, and nothing the personas could see had changed.
+
+### Class 3, CALIBRATION
+
+Every threshold is evaluated at the parameters it was calibrated at. A threshold calibrated at one n, one cluster size, or one sample-size gate and then applied at another is a silent error that produces plausible numbers.
+
+### Class 4, RECONCILIATION
+
+Every headline quantity is computed two independent ways and the two must agree. Every finding in both studies so far came from two numbers refusing to reconcile, and in every case so far that happened by accident, after money had been spent. This class is the deliberate version of that accident, run at pilot scale.
+
+The concrete assertion list for this study is `design/assertions.json`, written before the pilot and reviewed by the founder. The list is a frozen input to this module in the same sense the defect set is frozen at module 6: assertions may be ADDED after a pilot run, and an assertion may never be weakened or removed to make a pilot pass. Each assertion carries `evaluated_in`. This module evaluates every assertion whose `evaluated_in` is `module 5`: 18 of the 29 (REC-4 was split into REC-4a and REC-4b on 2026-10-03). The other 11 read inputs that do not exist yet, or are preconditions, and are evaluated under the same FAIL-if-unevaluable rule where those inputs are produced: CAL-6, CAL-7, ID-1, ID-5 and DIFF-6 in module 6's pre-freeze step; CAL-5, REC-7 and DIFF-5 in module 7; REC-6 in module 8; and ID-7 and ID-8 as preconditions before any patch is applied. `pilot_checklist.json` records an assertion line for every `module 5` assertion and none for the other 11, so "not evaluated here" is visible from the file rather than indistinguishable from "passed". It records ID-7's precondition result separately, as `precondition_id7_patches_match_records`, because the pilot applies patches.
+
+**Precondition, before the first `apply` (added 2026-10-01): `python3 tools/check_patches.py` exits 0.** A non-zero exit halts before any patch is applied and goes back to module 3. It is evaluable at any time and reads only the defect set and the patch files. A failing assertion halts and goes back to the module that owns the thing it asserts about.
+
+## Cost rehearsal: moved to module 6
+
+**Moved on 2026-09-29, founder decision, after this module's first cold execution halted on it** (`docs/escalations/002-module-5-rehearsal-needs-module-6-outputs.md`). The rehearsal as written here needed 3 values that only module 6 produces: the frozen `max_steps`, the frozen n per (arm, pairing), and the budget ceiling. It could not evaluate its own halt condition before they existed. It now runs in module 6 as a pre-freeze step, after the power analysis sets those values and before the freeze commit. The full text, unchanged in substance, is in `specs/06-power-analysis-and-freeze-manifest.md`, section "Pre-freeze step". The sequencing principle is unchanged: the rehearsal still halts before any arm is paid for, because the freeze and the arms both come after it.
+
+This module runs no cost rehearsal and writes no `cost_rehearsal.json`. Its own engine spend (the 2 probes at n of 10 or fewer) is still checked with `tools/check_budget.py`, both halves, `--engine-usd` measured from `run_summary` and `--project=<transcript dir>` for every directory this module's sessions ran in.
+
+## Permitted downstream changes
+
+- Module 6 proceeds only on a fully green checklist.
+- The pilot may be repeated after fixing harness or config plumbing issues (each attempt overwrites the checklist; each attempt's data is discarded the same way).
+- A pilot observation that suggests the module 4 definitions are wrong is a valid finding: it halts the sequence (see stop condition) and goes back to design, where module 4 is revised before anything proceeds. The revision happens in module 4, on design grounds, after the halt.
+
+## Forbidden changes
+
+- The smoke pilot may not alter the hit, near miss, or miss definitions set in module 4, regardless of what the pilot observes, even if the observed result suggests the definitions are wrong. A pilot discovering the definitions need to change goes back to design before module 4 is revised; it never becomes a silent in-pilot edit.
+- No retention of pilot run data in any form: no copies, no derived aggregates beyond the booleans in the checklist, no screenshots kept.
+- No increase of pilot `n` to make the pilot informative; the pilot validates plumbing at small n and is not a study.
+- No writes of any kind inside `<engine>`; no edits to the intent library; no edits to the candidate defect set from inside this module.
+- Standing constraints for every study module: runs no test suite, makes no commits to the engine repo, writes no spec-change notes, and modifies no engine code. The definition of done in the engine repo's CLAUDE.md governs engine development and does not apply to study modules.
+
+## Stop condition
+
+Halt the sequence and return to design if any checklist item is false after a plumbing-fix retry, or if the pilot's classification outcome indicates the module 4 definitions themselves are wrong (for example, the ledger emits a clearly relevant finding that the matching table cannot classify as hit or near miss).
+
+**Explicit stop condition on the scope axis (founder decision, 2026-09-22).** Halt if probe A shows `findability_gap_fired` false while `probe_a_scope_level` is `total` and `probe_a_reached_site` is true, that is, a maximum-scope entry-point removal on a surface personas demonstrably reached produced no `findability_gap` finding. That combination means the scope dose axis has no well-localized detection signal, because `findability_gap` is the only one it has: the axis's other class, `response_latency_injection`, was recorded in module 1 as unlocalized on both of its expected types with neither ever having fired.
+
+On that halt the defect set changes BEFORE the freeze, not after, and this is the entire reason the probe runs first. The available responses, none of which may be taken silently inside this module: drop the scope axis and run the study on failure probability alone, with the write-up stating that the instrument has no localized scope signal; find a different scope-dose class with a signal that does fire; or, if the cause is a threshold rather than a missing capability, treat it as an engine finding under a spec-change note in the engine repo, which is engine work and not a study module's to perform. Whichever is chosen, module 1's taxonomy and module 2's defect set are revised in their own modules first, and the sequence resumes from there.
+
+A `findability_gap` null WITH other taxonomy types emitted for the same defect is still this halt, not a pass. The scope axis needs a localized signal, and a `funnel_segment_deviation` hit does not supply one, since its locus is `funnel:<segment>:<outcome>` and carries no location at all. Record which check failed in `pilot_checklist.json`, discard the data as always, and stop. The sequence resumes only after the responsible upstream module is revised.

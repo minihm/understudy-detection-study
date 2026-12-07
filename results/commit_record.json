@@ -1,0 +1,71 @@
+{
+ "_what": "The full hash and committer time of every commit the report's figures read, copied from the private development repositories (understudy-detection-study-dev, the engine, and sidestreet-ablation-study-dev), which are available on request.",
+ "commits": {
+  "sidestreet-ablation-study": {
+   "1050969": {
+    "hash": "10509697f5b2c68d9c892404ed6dd26902dd2a79",
+    "committer_time": "2026-09-25T23:34:33-07:00"
+   },
+   "49c675c": {
+    "hash": "49c675c133f13b6945e947d0fd19103ccb49e7d0",
+    "committer_time": "2026-09-27T20:17:39-07:00"
+   },
+   "977aa25": {
+    "hash": "977aa2520814c449340397d9a49d943116f4c9c7",
+    "committer_time": "2026-09-28T09:38:12-07:00"
+   },
+   "c1e7d51": {
+    "hash": "c1e7d516ff9e5e4ed7e9fb6d012621b2b13e63d7",
+    "committer_time": "2026-09-23T21:20:14-07:00"
+   }
+  },
+  "understudy": {
+   "591f985": {
+    "hash": "591f985810994e85f1b2a054c7c61f13ee2790f9",
+    "committer_time": "2026-09-25T14:58:39-07:00"
+   },
+   "9e47dcc": {
+    "hash": "9e47dcca836cba00a16e98751a9f5644fd0686a6",
+    "committer_time": "2026-09-17T17:59:54-07:00"
+   }
+  },
+  "understudy-detection-study": {
+   "00d91c4": {
+    "hash": "00d91c4b1bfdcbd8139a3a3082482ce9bd82ba1d",
+    "committer_time": "2026-10-08T22:52:44-07:00"
+   },
+   "0cc392433bb471d577b6feaa5fa79d0200091eaa": {
+    "hash": "0cc392433bb471d577b6feaa5fa79d0200091eaa",
+    "committer_time": "2026-10-05T19:40:44-07:00"
+   },
+   "10ab52e": {
+    "hash": "10ab52e1409136c3ee0b331df8f342c5f85ee321",
+    "committer_time": "2026-09-18T17:53:30-07:00"
+   },
+   "2d7a14d": {
+    "hash": "2d7a14d776651fdffbc6ba8fae6d1e3d565e6fcf",
+    "committer_time": "2026-10-09T11:40:06-07:00"
+   },
+   "48107c6": {
+    "hash": "48107c6b37fe4c7bc1bbb6c85eb2b5b5de136704",
+    "committer_time": "2026-10-01T20:11:02-07:00"
+   },
+   "52852e9": {
+    "hash": "52852e9d76ec4848716b0db73939861ba75e3d76",
+    "committer_time": "2026-10-08T21:46:46-07:00"
+   },
+   "5a2577c": {
+    "hash": "5a2577cfe13624f9720454aff7d8a6b580c684ff",
+    "committer_time": "2026-10-09T19:43:15-07:00"
+   },
+   "ce83a3a": {
+    "hash": "ce83a3a2b4d2526abdab19976082aa15b34207a1",
+    "committer_time": "2026-10-01T21:26:45-07:00"
+   },
+   "cf68b2a": {
+    "hash": "cf68b2a95b893b4d4e1eb8fe092621a8c0c5afdb",
+    "committer_time": "2026-09-22T19:12:44-07:00"
+   }
+  }
+ }
+}

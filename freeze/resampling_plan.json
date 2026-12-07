@@ -1,0 +1,90 @@
+{
+  "_module": "06, freeze output 8, the resampling plan (axis 2), fixed with the freeze",
+  "_governing": "spec 06 2026-10-04 block; rulings on escalations 005 (Part B) and 006",
+  "pairing": "activation-default for every resampling arm and every resampled control",
+  "n": 19,
+  "population_n": 19,
+  "sessions_per_persona": 1,
+  "families": {
+    "jitter_reseed": {
+      "arms": [
+        "rs_reseed_1",
+        "rs_reseed_2"
+      ],
+      "run_seeds": {
+        "rs_reseed_1": 4201,
+        "rs_reseed_2": 4202
+      },
+      "archetype_ids": [
+        "confident_power_user",
+        "first_time_novice",
+        "low_tech_literacy_user"
+      ],
+      "differs_from_module_7_config_in": [
+        "seed",
+        "storage paths"
+      ]
+    },
+    "perturbed_mix": {
+      "arms": [
+        "rs_mix"
+      ],
+      "run_seed": 42,
+      "archetype_ids": [
+        "skeptical_evaluator",
+        "first_time_novice",
+        "low_tech_literacy_user"
+      ],
+      "replaces": {
+        "confident_power_user": "skeptical_evaluator"
+      },
+      "why": "same viewport, input and network as the archetype it replaces (1440x900, mouse) and close literacy (0.7-0.9 against 0.8-1.0), so the perturbation is disposition, not device or capability (ruling on escalation 006, item 1)",
+      "run_seed_note": "42, so this arm varies the mix only and the reseed arms vary the seed only. No ruling names this value; chosen in module 6 and reported to the founder before the freeze. Spec 08's 'additionally' wording could be read as the mix arm also taking a reseed value.",
+      "differs_from_module_7_config_in": [
+        "population.archetype_ids",
+        "storage paths"
+      ]
+    }
+  },
+  "build_seed": {
+    "rule": "each resampling arm reuses its defect's module 7 build seed, isolating population resampling from defect-draw resampling",
+    "values": {
+      "dead_control_home_chip_05": 1006,
+      "dead_control_home_chip_10": 1007,
+      "server_error_saved_route": 1001,
+      "entry_removal_saved_total": 1003,
+      "entry_removal_saved_partial": 1004
+    }
+  },
+  "arms": [
+    "dead_control_home_chip_05__rs_reseed_1",
+    "dead_control_home_chip_05__rs_reseed_2",
+    "dead_control_home_chip_05__rs_mix",
+    "dead_control_home_chip_10__rs_reseed_1",
+    "dead_control_home_chip_10__rs_reseed_2",
+    "dead_control_home_chip_10__rs_mix",
+    "server_error_saved_route__rs_reseed_1",
+    "server_error_saved_route__rs_reseed_2",
+    "server_error_saved_route__rs_mix",
+    "entry_removal_saved_total__rs_reseed_1",
+    "entry_removal_saved_total__rs_reseed_2",
+    "entry_removal_saved_total__rs_mix",
+    "entry_removal_saved_partial__rs_reseed_1",
+    "entry_removal_saved_partial__rs_reseed_2",
+    "entry_removal_saved_partial__rs_mix"
+  ],
+  "resampled_controls": {
+    "arms": {
+      "control__rs_reseed_1": 4201,
+      "control__rs_reseed_2": 4202,
+      "control__rs_mix": 42
+    },
+    "rule": "1 control per resampling population at activation-default, n 19, run FIRST in its population and its findings sealed as that population's baseline (sha256) before any seeded arm of the population, the same gate module 7 uses (ruling on escalation 006, item 2)"
+  },
+  "sessions": {
+    "seeded": 285,
+    "controls": 57,
+    "total": 342
+  },
+  "frozen": "no added or dropped seeds, no adjusted mix, no extra arms after the freeze"
+}

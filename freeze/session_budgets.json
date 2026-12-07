@@ -1,0 +1,212 @@
+{
+  "_module": "06, freeze output 6, session budgets (part of frozen item (c))",
+  "_governing": "spec 06, 2026-10-04 amendment block (rulings on escalations 005 and 006)",
+  "one_budget_for_every_arm": {
+    "max_steps": 82,
+    "max_wall_ms": 1200000,
+    "max_cost_usd": 0.5,
+    "unlatch_cache_guards": true,
+    "applies_to": "control, every seeded arm and every resampling arm, in both pairings; byte-identical"
+  },
+  "margin_rule": "max_steps >= max(p90_step_depth over the defect's pairings) + 10, absolute",
+  "per_defect": [
+    {
+      "defect_id": "dead_control_home_chip_05",
+      "pairings": [
+        "activation-default",
+        "retention-default"
+      ],
+      "p90_step_depth_by_pairing": {
+        "activation-default": 70.0,
+        "retention-default": 68.0
+      },
+      "max_p90": 70.0,
+      "margin": 10,
+      "required_min_max_steps": 80.0,
+      "max_steps": 82,
+      "max_wall_ms": 1200000,
+      "max_cost_usd": 0.5,
+      "headroom_steps": 2.0,
+      "series_lock": 82,
+      "completion_family_outcome_retained": {
+        "activation-default": true,
+        "retention-default": false
+      }
+    },
+    {
+      "defect_id": "dead_control_home_chip_10",
+      "pairings": [
+        "activation-default",
+        "retention-default"
+      ],
+      "p90_step_depth_by_pairing": {
+        "activation-default": 70.0,
+        "retention-default": 68.0
+      },
+      "max_p90": 70.0,
+      "margin": 10,
+      "required_min_max_steps": 80.0,
+      "max_steps": 82,
+      "max_wall_ms": 1200000,
+      "max_cost_usd": 0.5,
+      "headroom_steps": 2.0,
+      "series_lock": 82,
+      "completion_family_outcome_retained": {
+        "activation-default": true,
+        "retention-default": false
+      }
+    },
+    {
+      "defect_id": "server_error_saved_route",
+      "pairings": [
+        "activation-default",
+        "retention-default"
+      ],
+      "p90_step_depth_by_pairing": {
+        "activation-default": 72.0,
+        "retention-default": 69.0
+      },
+      "max_p90": 72.0,
+      "margin": 10,
+      "required_min_max_steps": 82.0,
+      "max_steps": 82,
+      "max_wall_ms": 1200000,
+      "max_cost_usd": 0.5,
+      "headroom_steps": 0.0,
+      "series_lock": null,
+      "completion_family_outcome_retained": {
+        "activation-default": true,
+        "retention-default": false
+      }
+    },
+    {
+      "defect_id": "entry_removal_saved_total",
+      "pairings": [
+        "activation-default",
+        "retention-default"
+      ],
+      "p90_step_depth_by_pairing": {
+        "activation-default": 72.0,
+        "retention-default": 69.0
+      },
+      "max_p90": 72.0,
+      "margin": 10,
+      "required_min_max_steps": 82.0,
+      "max_steps": 82,
+      "max_wall_ms": 1200000,
+      "max_cost_usd": 0.5,
+      "headroom_steps": 0.0,
+      "series_lock": null,
+      "completion_family_outcome_retained": {
+        "activation-default": true,
+        "retention-default": false
+      }
+    },
+    {
+      "defect_id": "entry_removal_saved_partial",
+      "pairings": [
+        "activation-default",
+        "retention-default"
+      ],
+      "p90_step_depth_by_pairing": {
+        "activation-default": 72.0,
+        "retention-default": 69.0
+      },
+      "max_p90": 72.0,
+      "margin": 10,
+      "required_min_max_steps": 82.0,
+      "max_steps": 82,
+      "max_wall_ms": 1200000,
+      "max_cost_usd": 0.5,
+      "headroom_steps": 0.0,
+      "series_lock": null,
+      "completion_family_outcome_retained": {
+        "activation-default": true,
+        "retention-default": false
+      }
+    }
+  ],
+  "operating_condition": {
+    "rule": "pairings run ONE AT A TIME: at most 1 (arm, pairing) run on the machine at once, at the config's own concurrency (5). FROZEN operating condition, not advice (founder ruling 2026-10-05).",
+    "why": "step rate depends on machine load, and the wall clock is part of the budget. In the cost rehearsal, 2 pairings in parallel took the load average to 122 on 8 cores and about 14 s per step (13,646 to 14,408 ms), against 1,570 to 5,167 ms per step run one at a time. At 14 s per step the 1,200,000 ms clock allows about 84 steps against a cap of 82, so a parallel arm would be measured under a near-binding clock that its control or its resampling arms might not share: a budget difference presenting as a detection difference.",
+    "applies_to": "modules 7 and 8, every arm including the controls"
+  },
+  "series_lock": {
+    "defects": [
+      "dead_control_home_chip_05",
+      "dead_control_home_chip_10"
+    ],
+    "max_steps_locked": 82,
+    "why": "step cap is a lever on rage_click exposure; the 2 levels must share it (escalation 005, A6 moved it 80 to 82 so 1 control per pairing matches every defect)"
+  },
+  "wall_clock_check": {
+    "measured_ms_per_step_module_0": {
+      "activation-default": {
+        "median": 4910,
+        "p90": 12560,
+        "max": 22574
+      },
+      "retention-default": {
+        "median": 4446,
+        "p90": 7396,
+        "max": 11326
+      }
+    },
+    "_source": "module 0 events.duckdb per pairing, (max ts - min ts) / max step_idx per session, read-only, 2026-10-04",
+    "steps_affordable_at_p90_rate": {
+      "activation-default": 95,
+      "retention-default": 162
+    },
+    "covers_max_steps": true
+  },
+  "completion_decision": {
+    "_rule": "caps and completion are ONE decision (founder ruling 2026-10-03, review-gate condition 1). Set together here.",
+    "near_zero_threshold": "1 percent at a comparable budget (ruling on escalation 004, item 5); stated in power_analysis.md before applying it",
+    "per_pairing": {
+      "activation-default": {
+        "module_0_completion_rate": 0.28,
+        "module_0_completions": "21 of 75",
+        "module_0_budget": {
+          "max_steps": 80,
+          "max_wall_ms": 2400000
+        },
+        "frozen_budget": {
+          "max_steps": 82,
+          "max_wall_ms": 1200000
+        },
+        "comparable": "steps 82 against 80; wall 1,200,000 covers 82 steps at module 0's p90 step rate",
+        "rehearsal_at_frozen_budgets": {
+          "completions": "1 of 18",
+          "rate": 0.0556,
+          "control": "1 of 3"
+        },
+        "retained": true
+      },
+      "retention-default": {
+        "module_0_completion_rate": 0.36,
+        "module_0_completions": "9 of 25",
+        "module_0_budget": {
+          "max_steps": 80,
+          "max_wall_ms": 2400000
+        },
+        "frozen_budget": {
+          "max_steps": 82,
+          "max_wall_ms": 1200000
+        },
+        "comparable": "steps 82 against 80; wall 1,200,000 covers 82 steps at module 0's p90 step rate",
+        "rehearsal_at_frozen_budgets": {
+          "completions": "0 of 18",
+          "rate": 0.0,
+          "control": "0 of 3"
+        },
+        "retained": false
+      }
+    },
+    "ruling_2026_10_05": "Founder ruling on the module 6 pre-freeze report: completion is DROPPED for retention-default and RETAINED for activation-default. The 1 percent threshold was stated before it was applied, which makes it binding, and the rehearsal's 0 of 18 at the frozen budgets is below it on its face. Module 0's 9 of 25 came from a different budget and a 3-sessions-per-persona structure; the rehearsal is the measurement at the frozen budgets. An outcome that cannot clear its own threshold at the frozen n is one the arms cannot interpret either. Both rates are recorded above. docs/rulings/2026-10-05-module-6-prefreeze-report.md",
+    "dropped_pairings": {
+      "retention-default": "0 of 18 at the frozen budgets in the cost rehearsal, below the 1 percent threshold (ruling 2026-10-05); module 0 measured 9 of 25 at 80 steps and 2,400,000 ms",
+      "activation-full-day-plan": "0 of 75 at 1,650,000 ms; the pairing left the study with entry_removal_plan_single (escalation 005, A4)"
+    },
+    "rehearsal_confirmation": "freeze/cost_rehearsal.json records completions per (arm, pairing) at the frozen budgets; 3 sessions per unit cannot resolve 1 percent, so it confirms the budget is not binding (sessions end by completion or abandonment, not by the clock), not the rate"
+  }
+}

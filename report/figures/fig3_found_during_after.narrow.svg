@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 227" width="320" height="227" role="img" aria-labelledby="fig3-narrow-t fig3-narrow-d">
+<title id="fig3-narrow-t">When each instance was found, relative to its study's close</title>
+<desc id="fig3-narrow-d">Strip chart of 14 instances with committed sources, by days from the study passing its own checks. 3 were found after, all in the synthetic-user study, by an outside audit.</desc>
+<style>
+text{font-size:13px}
+text{font-family:var(--font-mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace)}
+.ink{fill:var(--ink,#1d1c1a)}
+.muted{fill:var(--ink-muted,#55524c)}
+.acc{fill:var(--accent,#8e3041)}
+.fill-line{fill:var(--line,#dfddd7)}
+.s-ink{stroke:var(--ink,#1d1c1a)}
+.s-muted{stroke:var(--ink-muted,#55524c)}
+.s-line{stroke:var(--line,#dfddd7)}
+.s-acc{stroke:var(--accent,#8e3041)}
+</style>
+<text x="8.0" y="18.0" class="ink">retrieval engine</text>
+<line x1="60.3" y1="35.0" x2="60.3" y2="61.0" class="s-line" stroke-width="1"/>
+<line x1="115.7" y1="35.0" x2="115.7" y2="61.0" class="s-line" stroke-width="1"/>
+<line x1="171.1" y1="35.0" x2="171.1" y2="61.0" class="s-line" stroke-width="1"/>
+<line x1="226.5" y1="35.0" x2="226.5" y2="61.0" class="s-line" stroke-width="1"/>
+<line x1="281.8" y1="32.0" x2="281.8" y2="64.0" class="s-muted" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="8.0" y="82.0" class="ink">synthetic-user platform</text>
+<line x1="60.3" y1="99.0" x2="60.3" y2="125.0" class="s-line" stroke-width="1"/>
+<line x1="115.7" y1="99.0" x2="115.7" y2="125.0" class="s-line" stroke-width="1"/>
+<line x1="171.1" y1="99.0" x2="171.1" y2="125.0" class="s-line" stroke-width="1"/>
+<line x1="226.5" y1="99.0" x2="226.5" y2="125.0" class="s-line" stroke-width="1"/>
+<line x1="281.8" y1="96.0" x2="281.8" y2="128.0" class="s-muted" stroke-width="1" stroke-dasharray="4 3"/>
+<circle cx="41.0" cy="112" r="5.0" class="ink"><title>1 instance(s) found 21.7 days before the close: p1-e1</title></circle>
+<circle cx="97.0" cy="112" r="5.0" class="ink"><title>1 instance(s) found 16.7 days before the close: p1-e2</title></circle>
+<circle cx="128.3" cy="112" r="5.0" class="ink"><title>1 instance(s) found 13.9 days before the close: p1-e3</title></circle>
+<circle cx="197.4" cy="112" r="6.5" class="ink"><title>2 instance(s) found 7.6 days before the close: p1-s1, p1-s2</title></circle>
+<text x="197.4" y="100.5" class="muted" text-anchor="middle">2</text>
+<circle cx="276.0" cy="112" r="5.0" class="ink"><title>1 instance(s) found 0.5 days before the close: p1-a4</title></circle>
+<circle cx="285.6" cy="112" r="8.0" class="acc" data-emphasis="3 instances an outside audit found"><title>3 instance(s) found 0.3 days after the close: p1-a1, p1-a2, p1-a3</title></circle>
+<text x="296.6" y="116.5" class="muted">3</text>
+<circle cx="231.9" cy="48" r="6.5" class="ink"><title>2 instance(s) found 4.5 days before the close: p2-e1, p2-e2</title></circle>
+<text x="231.9" y="36.5" class="muted" text-anchor="middle">2</text>
+<circle cx="255.0" cy="48" r="5.0" class="ink"><title>1 instance(s) found 2.4 days before the close: p2-s1</title></circle>
+<circle cx="275.6" cy="48" r="5.0" class="ink"><title>1 instance(s) found 0.6 days before the close: p2-s2</title></circle>
+<circle cx="281.8" cy="48" r="5.0" class="ink"><title>1 instance(s) found 0.0 days before the close: p2-s3</title></circle>
+<text x="275.8" y="142.0" class="muted" text-anchor="end">3 found by the audit</text>
+<line x1="60.3" y1="154.0" x2="60.3" y2="160.0" class="s-line" stroke-width="1"/>
+<line x1="115.7" y1="154.0" x2="115.7" y2="160.0" class="s-line" stroke-width="1"/>
+<line x1="171.1" y1="154.0" x2="171.1" y2="160.0" class="s-line" stroke-width="1"/>
+<line x1="226.5" y1="154.0" x2="226.5" y2="160.0" class="s-line" stroke-width="1"/>
+<line x1="281.8" y1="154.0" x2="281.8" y2="160.0" class="s-line" stroke-width="1"/>
+<text x="60.3" y="178.0" class="muted" text-anchor="middle">-20</text>
+<text x="115.7" y="178.0" class="muted" text-anchor="middle">-15</text>
+<text x="171.1" y="178.0" class="muted" text-anchor="middle">-10</text>
+<text x="226.5" y="178.0" class="muted" text-anchor="middle">-5</text>
+<text x="281.8" y="178.0" class="muted" text-anchor="middle">0</text>
+<text x="160.0" y="198.0" class="muted" text-anchor="middle">days from the study passing its own</text>
+<text x="160.0" y="215.0" class="muted" text-anchor="middle">checks</text>
+</svg>

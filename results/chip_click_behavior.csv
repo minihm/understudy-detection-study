@@ -1,0 +1,11 @@
+population,arm_id,pairing_id,defect_id,n_sessions,chip_decisions_median,chip_decisions_max,sessions_run_ge_2,sessions_run_ge_3
+control,dead_control_home_chip_05,activation-default,dead_control_home_chip_05,19,31,44,7,1
+control,dead_control_home_chip_05,retention-default,dead_control_home_chip_05,17,34,40,5,0
+rs_mix,dead_control_home_chip_05__rs_mix,activation-default,dead_control_home_chip_05,19,18,28,14,0
+rs_reseed_1,dead_control_home_chip_05__rs_reseed_1,activation-default,dead_control_home_chip_05,19,23,36,12,0
+rs_reseed_2,dead_control_home_chip_05__rs_reseed_2,activation-default,dead_control_home_chip_05,19,19,30,6,0
+control,dead_control_home_chip_10,activation-default,dead_control_home_chip_10,19,82,82,19,9
+control,dead_control_home_chip_10,retention-default,dead_control_home_chip_10,17,1,1,0,0
+rs_mix,dead_control_home_chip_10__rs_mix,activation-default,dead_control_home_chip_10,19,61,79,19,18
+rs_reseed_1,dead_control_home_chip_10__rs_reseed_1,activation-default,dead_control_home_chip_10,19,52,76,19,18
+rs_reseed_2,dead_control_home_chip_10__rs_reseed_2,activation-default,dead_control_home_chip_10,19,61,79,19,18

@@ -1,0 +1,290 @@
+{
+  "_module": "06, freeze output 3, the pairing plan (part of frozen item (a))",
+  "_governing": "spec 06, 2026-10-04 amendment block (rulings on escalations 005 and 006)",
+  "forward_eligible_pairings_used": [
+    "activation-default",
+    "retention-default"
+  ],
+  "ab_pair_eligible": false,
+  "arm_composition_rule": "1 defect per arm. Arm ids: control, <defect_id>, <defect_id>__rs_reseed_1, __rs_reseed_2, __rs_mix.",
+  "module_7": {
+    "multi_pairing_defect_ids": [
+      "dead_control_home_chip_05",
+      "dead_control_home_chip_10",
+      "server_error_saved_route",
+      "entry_removal_saved_total",
+      "entry_removal_saved_partial"
+    ],
+    "pairings_per_subset_defect": {
+      "dead_control_home_chip_05": [
+        "activation-default",
+        "retention-default"
+      ],
+      "dead_control_home_chip_10": [
+        "activation-default",
+        "retention-default"
+      ],
+      "server_error_saved_route": [
+        "activation-default",
+        "retention-default"
+      ],
+      "entry_removal_saved_total": [
+        "activation-default",
+        "retention-default"
+      ],
+      "entry_removal_saved_partial": [
+        "activation-default",
+        "retention-default"
+      ]
+    },
+    "single_pairing_defects": {},
+    "_rule": "every defect runs every pairing in its record's pairings array; all 5 records list both pairings, so module 7 has no single-pairing defect",
+    "control_pairings": [
+      "activation-default",
+      "retention-default"
+    ],
+    "_control_rule": "the union of every pairing any module 7 seeded arm runs",
+    "arms": [
+      {
+        "arm_id": "control",
+        "defects": [],
+        "pairings": [
+          "activation-default",
+          "retention-default"
+        ]
+      },
+      {
+        "arm_id": "dead_control_home_chip_05",
+        "defects": [
+          "dead_control_home_chip_05"
+        ],
+        "pairings": [
+          "activation-default",
+          "retention-default"
+        ]
+      },
+      {
+        "arm_id": "dead_control_home_chip_10",
+        "defects": [
+          "dead_control_home_chip_10"
+        ],
+        "pairings": [
+          "activation-default",
+          "retention-default"
+        ]
+      },
+      {
+        "arm_id": "server_error_saved_route",
+        "defects": [
+          "server_error_saved_route"
+        ],
+        "pairings": [
+          "activation-default",
+          "retention-default"
+        ]
+      },
+      {
+        "arm_id": "entry_removal_saved_total",
+        "defects": [
+          "entry_removal_saved_total"
+        ],
+        "pairings": [
+          "activation-default",
+          "retention-default"
+        ]
+      },
+      {
+        "arm_id": "entry_removal_saved_partial",
+        "defects": [
+          "entry_removal_saved_partial"
+        ],
+        "pairings": [
+          "activation-default",
+          "retention-default"
+        ]
+      }
+    ]
+  },
+  "module_8": {
+    "pairing_per_defect": {
+      "dead_control_home_chip_05": "activation-default",
+      "dead_control_home_chip_10": "activation-default",
+      "server_error_saved_route": "activation-default",
+      "entry_removal_saved_total": "activation-default",
+      "entry_removal_saved_partial": "activation-default"
+    },
+    "_rule": "exactly 1 pairing per defect, always activation-default, the most covered pairing",
+    "resampled_controls": {
+      "control__rs_reseed_1": "activation-default",
+      "control__rs_reseed_2": "activation-default",
+      "control__rs_mix": "activation-default"
+    },
+    "arms": [
+      "dead_control_home_chip_05__rs_reseed_1",
+      "dead_control_home_chip_05__rs_reseed_2",
+      "dead_control_home_chip_05__rs_mix",
+      "dead_control_home_chip_10__rs_reseed_1",
+      "dead_control_home_chip_10__rs_reseed_2",
+      "dead_control_home_chip_10__rs_mix",
+      "server_error_saved_route__rs_reseed_1",
+      "server_error_saved_route__rs_reseed_2",
+      "server_error_saved_route__rs_mix",
+      "entry_removal_saved_total__rs_reseed_1",
+      "entry_removal_saved_total__rs_reseed_2",
+      "entry_removal_saved_total__rs_mix",
+      "entry_removal_saved_partial__rs_reseed_1",
+      "entry_removal_saved_partial__rs_reseed_2",
+      "entry_removal_saved_partial__rs_mix"
+    ]
+  },
+  "same_class_locus_check": {
+    "_rule": "spec 06 output 3: no arm may exercise 2 defects of the same class_id at one normalized locus",
+    "normalization": "analysis/normalize.py normalize_locus on location.url_path",
+    "per_arm": [
+      {
+        "arm_id": "control",
+        "scheduled_class_locus_pairs": [],
+        "no_two_defects_share_a_pair": true
+      },
+      {
+        "arm_id": "dead_control_home_chip_05",
+        "scheduled_class_locus_pairs": [
+          [
+            "dead_control",
+            "/"
+          ]
+        ],
+        "no_two_defects_share_a_pair": true
+      },
+      {
+        "arm_id": "dead_control_home_chip_10",
+        "scheduled_class_locus_pairs": [
+          [
+            "dead_control",
+            "/"
+          ]
+        ],
+        "no_two_defects_share_a_pair": true
+      },
+      {
+        "arm_id": "server_error_saved_route",
+        "scheduled_class_locus_pairs": [
+          [
+            "server_error_injection",
+            "/saved"
+          ]
+        ],
+        "no_two_defects_share_a_pair": true
+      },
+      {
+        "arm_id": "entry_removal_saved_total",
+        "scheduled_class_locus_pairs": [
+          [
+            "entry_point_removal",
+            "/saved"
+          ]
+        ],
+        "no_two_defects_share_a_pair": true
+      },
+      {
+        "arm_id": "entry_removal_saved_partial",
+        "scheduled_class_locus_pairs": [
+          [
+            "entry_point_removal",
+            "/saved"
+          ]
+        ],
+        "no_two_defects_share_a_pair": true
+      }
+    ],
+    "class_locus_groups_that_must_never_share_an_arm": {
+      "dead_control @ /": [
+        "dead_control_home_chip_05",
+        "dead_control_home_chip_10"
+      ],
+      "entry_point_removal @ /saved": [
+        "entry_removal_saved_total",
+        "entry_removal_saved_partial"
+      ]
+    },
+    "per_defect_expected_loci": {
+      "dead_control_home_chip_05": [
+        {
+          "class_id": "dead_control",
+          "taxonomy_type": "rage_click",
+          "normalized_locus": "/",
+          "normalized_element": "77f79eb5"
+        },
+        {
+          "class_id": "dead_control",
+          "taxonomy_type": "confusion_topology",
+          "normalized_locus": "/",
+          "normalized_element": "77f79eb5"
+        },
+        {
+          "class_id": "dead_control",
+          "taxonomy_type": "funnel_segment_deviation",
+          "normalized_locus": "/",
+          "normalized_element": "77f79eb5"
+        }
+      ],
+      "dead_control_home_chip_10": [
+        {
+          "class_id": "dead_control",
+          "taxonomy_type": "rage_click",
+          "normalized_locus": "/",
+          "normalized_element": "77f79eb5"
+        },
+        {
+          "class_id": "dead_control",
+          "taxonomy_type": "confusion_topology",
+          "normalized_locus": "/",
+          "normalized_element": "77f79eb5"
+        },
+        {
+          "class_id": "dead_control",
+          "taxonomy_type": "funnel_segment_deviation",
+          "normalized_locus": "/",
+          "normalized_element": "77f79eb5"
+        }
+      ],
+      "server_error_saved_route": [
+        {
+          "class_id": "server_error_injection",
+          "taxonomy_type": "confusion_topology",
+          "normalized_locus": "/saved",
+          "normalized_element": null
+        },
+        {
+          "class_id": "server_error_injection",
+          "taxonomy_type": "funnel_segment_deviation",
+          "normalized_locus": "/saved",
+          "normalized_element": null
+        }
+      ],
+      "entry_removal_saved_total": [
+        {
+          "class_id": "entry_point_removal",
+          "taxonomy_type": "findability_gap",
+          "normalized_locus": "/saved",
+          "normalized_element": "e0272bb3"
+        },
+        {
+          "class_id": "entry_point_removal",
+          "taxonomy_type": "funnel_segment_deviation",
+          "normalized_locus": "/saved",
+          "normalized_element": "e0272bb3"
+        }
+      ],
+      "entry_removal_saved_partial": [
+        {
+          "class_id": "entry_point_removal",
+          "taxonomy_type": "funnel_segment_deviation",
+          "normalized_locus": "/saved",
+          "normalized_element": "e0272bb3"
+        }
+      ]
+    },
+    "all_pass": true
+  }
+}

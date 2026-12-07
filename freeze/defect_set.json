@@ -1,0 +1,467 @@
+{
+  "_module": "06, freeze output 1, frozen item (a)",
+  "_written": "2026-09-22",
+  "_status": "FROZEN at the module 6 freeze commit. Promoted whole from design/defect_set.candidate.json (sha256 below), content unchanged, so every key tools read (including _predicted_detection_ceiling) is present as written.",
+  "_stop_condition_evaluation": {
+    "spec": "specs/02-injection-site-selection.md, Stop condition",
+    "verdict": "The module 2 stop condition did NOT fire. The halt above is a separate, earlier finding.",
+    "check_1": "'fewer than 6 sites pass the coverage floor across at least 2 distinct url_paths' -- not met. 47 (url_path, element) sites pass both floors, spanning 4 distinct url_paths. A site is (url_path, element) per site_selection_log.csv's own columns.",
+    "check_2": "'the coverage map is so concentrated that the dose arms cannot be assigned without reusing 1 page for more than half the defect set' -- not met. Sites per page are / 34, /saved 6, /itinerary 5, /venues/<id> 2, and the 3 selections sit on 3 different pages."
+  },
+  "_selection_criteria_used": [
+    "Coverage floor, per the spec: url_path n_personas >= 5 and n_archetypes >= 2 within 1 forward-eligible pairing, and n_personas >= 3 on the element where an element is targeted. Never summed across pairings.",
+    "Class fit, per the spec. This rejected the 'Solo Day' button outright: a dead_control defect cannot be injected into a control that is already dead, and a finding there could not be attributed to the seeded defect.",
+    "Dose-scale spanning, per the spec.",
+    "Power-matched dose assignment, a criterion this module ADDS and discloses rather than adopting silently: the lowest dose goes on the best-covered site and the highest dose on the thinnest, because a low dose on a thin site produces a null that cannot be distinguished from low power. It orders equally admissible sites and never admits a site that failed the floor.",
+    "Ceiling-effect avoidance, also ADDED and disclosed: a rage_click-expected defect is not sited where the unseeded baseline rage_click rate is already 90.7 percent, because a saturated outcome has no headroom for a contrast. This is a measurement-validity criterion rather than a judgment about where detection is likely to succeed, which the spec forbids. It is what rejects all of /itinerary."
+  ],
+  "defects": [
+    {
+      "_comment": "DOSE-RESPONSE SERIES, level 0.5. One of 3 defects that are IDENTICAL in class, site, element and expected signal, differing ONLY in dose. That is what makes this axis a dose-response: any difference in detection across the 3 is attributable to dose because nothing else varies. The previous set had 1 dose per class per site, so class, site, signal and step cap all moved with dose and none could be separated.\nmax_steps is LOCKED at 80 for all 3 levels and may not be set per defect within this series. Step cap is a lever on measured true positive rate through click exposure, so varying it alongside dose would reintroduce the same confound in another form. 80 is the deepest p90 across this site's 2 eligible pairings (70) plus the 10-step margin.\nElement resolved from module 0 decision events as 'Coffee & work' [button], 1,272 actions across 25 personas in activation-default. The url / clears the url floor in all 5 forward-eligible pairings, but this ELEMENT clears the element floor in only 2, so the series runs under activation-default and retention-default and under no other.",
+      "defect_id": "dead_control_home_chip_05",
+      "class_id": "dead_control",
+      "location": {
+        "url_path": "/",
+        "element": "77f79eb5",
+        "source_file": "web/app/page.tsx",
+        "source_anchor": "the 'Coffee & work' intent chip handler, rendered via components/IntentChip.tsx"
+      },
+      "dose": {
+        "dose_type": "failure_probability",
+        "value": 0.5
+      },
+      "seed_slot": 6,
+      "expected_taxonomy_types": [
+        "rage_click",
+        "confusion_topology",
+        "funnel_segment_deviation"
+      ],
+      "coverage_evidence": [
+        {
+          "pairing_id": "activation-default",
+          "n_personas": 25,
+          "n_archetypes": 3,
+          "n_visits": 5049,
+          "median_step_depth": 36.0,
+          "p90_step_depth": 70.0
+        },
+        {
+          "pairing_id": "retention-default",
+          "n_personas": 25,
+          "n_archetypes": 3,
+          "n_visits": 1513,
+          "median_step_depth": 33.0,
+          "p90_step_depth": 68.0
+        }
+      ],
+      "pairings": [
+        "activation-default",
+        "retention-default"
+      ],
+      "dose_response_series": "failure_probability",
+      "max_steps_locked": 82,
+      "same_site_group": "home_chip_series"
+    },
+    {
+      "_comment": "DOSE-RESPONSE SERIES, level 1.0. One of 3 defects that are IDENTICAL in class, site, element and expected signal, differing ONLY in dose. That is what makes this axis a dose-response: any difference in detection across the 3 is attributable to dose because nothing else varies. The previous set had 1 dose per class per site, so class, site, signal and step cap all moved with dose and none could be separated.\nmax_steps is LOCKED at 80 for all 3 levels and may not be set per defect within this series. Step cap is a lever on measured true positive rate through click exposure, so varying it alongside dose would reintroduce the same confound in another form. 80 is the deepest p90 across this site's 2 eligible pairings (70) plus the 10-step margin.\nElement resolved from module 0 decision events as 'Coffee & work' [button], 1,272 actions across 25 personas in activation-default. The url / clears the url floor in all 5 forward-eligible pairings, but this ELEMENT clears the element floor in only 2, so the series runs under activation-default and retention-default and under no other.",
+      "defect_id": "dead_control_home_chip_10",
+      "class_id": "dead_control",
+      "location": {
+        "url_path": "/",
+        "element": "77f79eb5",
+        "source_file": "web/app/page.tsx",
+        "source_anchor": "the 'Coffee & work' intent chip handler, rendered via components/IntentChip.tsx"
+      },
+      "dose": {
+        "dose_type": "failure_probability",
+        "value": 1.0
+      },
+      "seed_slot": 7,
+      "expected_taxonomy_types": [
+        "rage_click",
+        "confusion_topology",
+        "funnel_segment_deviation"
+      ],
+      "coverage_evidence": [
+        {
+          "pairing_id": "activation-default",
+          "n_personas": 25,
+          "n_archetypes": 3,
+          "n_visits": 5049,
+          "median_step_depth": 36.0,
+          "p90_step_depth": 70.0
+        },
+        {
+          "pairing_id": "retention-default",
+          "n_personas": 25,
+          "n_archetypes": 3,
+          "n_visits": 1513,
+          "median_step_depth": 33.0,
+          "p90_step_depth": 68.0
+        }
+      ],
+      "pairings": [
+        "activation-default",
+        "retention-default"
+      ],
+      "dose_response_series": "failure_probability",
+      "max_steps_locked": 82,
+      "same_site_group": "home_chip_series"
+    },
+    {
+      "_comment": "SINGLE-DOSE DETECTION CASE at 1.00, moved from 0.50. It is not part of any dose-response and is not compared across doses to anything. At 1.00 it asks the one question it can answer honestly: is this class of defect detectable at all, at full dose, at this site. Route-level, so `element` is the sentinel (route) and the module 2 element floor does not apply. Both eligible pairings measured 0.0 percent unseeded rage_click, so the contrast is not read against a saturated outcome. [2026-10-04, founder ruling on escalation 005, A2: rage_click REMOVED from expected_taxonomy_types. It cannot score at any route-level site: analysis/detect.py scores a route-level rage_click only through evidence.url_patterns, and the engine's rage_click evidence (sim/analysis/findings.py, incident_by_session) carries eid, step_idx and target_name, never a url. No verdict changes; the record no longer claims a signal that cannot score. Recorded in spec 10 beside the 7-of-9-generators finding.]",
+      "defect_id": "server_error_saved_route",
+      "class_id": "server_error_injection",
+      "location": {
+        "url_path": "/saved",
+        "element": "(route)",
+        "source_file": "api/",
+        "source_anchor": "the route handler backing /saved; module 3 resolves the exact handler"
+      },
+      "dose": {
+        "dose_type": "failure_probability",
+        "value": 1.0
+      },
+      "seed_slot": 1,
+      "expected_taxonomy_types": [
+        "confusion_topology",
+        "funnel_segment_deviation"
+      ],
+      "coverage_evidence": [
+        {
+          "pairing_id": "activation-default",
+          "n_personas": 25,
+          "n_archetypes": 3,
+          "n_visits": 282,
+          "median_step_depth": 46.0,
+          "p90_step_depth": 72.0
+        },
+        {
+          "pairing_id": "retention-default",
+          "n_personas": 23,
+          "n_archetypes": 3,
+          "n_visits": 85,
+          "median_step_depth": 36.0,
+          "p90_step_depth": 69.0
+        }
+      ],
+      "pairings": [
+        "activation-default",
+        "retention-default"
+      ],
+      "single_dose_case": true
+    },
+    {
+      "_comment": "MODULE 5 PROBE A. The only defect in the set whose primary signal localizes AND can actually fire: /saved is a known state in the cartographer's travel-intel-v5 graph, so removing every nav entry to it makes it unvisited and findability_gap reports a gap at /saved. N is 5, the observable surfaces on which the control EXISTS: the nav bar is rendered once in the root layout, so its entries appear on every page. Module 2 first recorded N as 3 by counting where personas were seen clicking it, which understates a shared control; corrected in module 3. Runs first in the pilot, because if findability_gap still cannot fire the scope axis has no localized signal and the defect set changes before the freeze. [module 3 correction: k/n was 3/3, now 5/5.] [UNCHANGED in the 2026-09-29 restructure: this axis varies only k at one class and one site for 2 of its 3 levels, which is the model the failure-probability axis has now been rebuilt to follow.] [2026-10-01 recount FROM THE CRAWL (assertion DIFF-6, tools/count_scope_surfaces.py; founder ruling): k/n was 5/5, now 4/4. The clean crawl carries the entry's click edge on 4 nodes (/, /saved, /itinerary, /import); /session renders no nav to a guest. The patch was unchanged: k is measured on a crawl of the patched build.]",
+      "defect_id": "entry_removal_saved_total",
+      "class_id": "entry_point_removal",
+      "location": {
+        "url_path": "/saved",
+        "element": "e0272bb3",
+        "source_file": "web/components/NavBar.tsx",
+        "source_anchor": "the 'Saved' nav entry, removed from all 3 surfaces that carry it"
+      },
+      "dose": {
+        "dose_type": "scope",
+        "level_id": "total",
+        "k": 4,
+        "n": 4
+      },
+      "seed_slot": 3,
+      "expected_taxonomy_types": [
+        "findability_gap",
+        "funnel_segment_deviation"
+      ],
+      "coverage_evidence": [
+        {
+          "pairing_id": "activation-default",
+          "n_personas": 25,
+          "n_archetypes": 3,
+          "n_visits": 282,
+          "median_step_depth": 46.0,
+          "p90_step_depth": 72.0
+        },
+        {
+          "pairing_id": "retention-default",
+          "n_personas": 23,
+          "n_archetypes": 3,
+          "n_visits": 85,
+          "median_step_depth": 36.0,
+          "p90_step_depth": 69.0
+        }
+      ],
+      "pairings": [
+        "activation-default",
+        "retention-default"
+      ],
+      "same_site_group": "saved_nav_entry_scope"
+    },
+    {
+      "_comment": "Same site and control as the total-scope defect deliberately, so the scope dose-response is measured WITHIN a site rather than confounded across sites. findability_gap is NOT expected here and its absence is the correct result, not a miss: the destination is still reachable from 1 surface, so it stays visited and the gap value stays 0.0. That is why the axis's dose-response has to be read on a continuous outcome (module 4's reached_site) with findability_gap as the binary confirmation at total scope. At the corrected N of 5, ceil(5/2) is 3, which the ORIGINAL dose_scale rule (N >= 4) already allowed, so the relaxation made on 2026-09-25 was unnecessary and has been withdrawn. [module 3 correction: k/n was 2/3, now 3/5.] [UNCHANGED in the 2026-09-29 restructure: this axis varies only k at one class and one site for 2 of its 3 levels, which is the model the failure-probability axis has now been rebuilt to follow.] [2026-10-01 recount FROM THE CRAWL (assertion DIFF-6, tools/count_scope_surfaces.py; founder ruling): k/n was 3/5, now 2/4. The clean crawl carries the entry's click edge on 4 nodes (/, /saved, /itinerary, /import); /session renders no nav to a guest. The patch was unchanged: k is measured on a crawl of the patched build.]",
+      "defect_id": "entry_removal_saved_partial",
+      "class_id": "entry_point_removal",
+      "location": {
+        "url_path": "/saved",
+        "element": "e0272bb3",
+        "source_file": "web/components/NavBar.tsx",
+        "source_anchor": "the 'Saved' nav entry, removed from 2 of the 3 surfaces that carry it"
+      },
+      "dose": {
+        "dose_type": "scope",
+        "level_id": "partial",
+        "k": 2,
+        "n": 4
+      },
+      "seed_slot": 4,
+      "expected_taxonomy_types": [
+        "funnel_segment_deviation"
+      ],
+      "coverage_evidence": [
+        {
+          "pairing_id": "activation-default",
+          "n_personas": 25,
+          "n_archetypes": 3,
+          "n_visits": 282,
+          "median_step_depth": 46.0,
+          "p90_step_depth": 72.0
+        },
+        {
+          "pairing_id": "retention-default",
+          "n_personas": 23,
+          "n_archetypes": 3,
+          "n_visits": 85,
+          "median_step_depth": 36.0,
+          "p90_step_depth": 69.0
+        }
+      ],
+      "pairings": [
+        "activation-default",
+        "retention-default"
+      ],
+      "same_site_group": "saved_nav_entry_scope"
+    }
+  ],
+  "_halt_resolved": {
+    "was": "Module 2 halted 2026-09-22 on the scope dose axis: findability_gap could not fire because the travel-intel StateGraph had 1 node.",
+    "resolved": "2026-09-25 by engine spec-change 109, via option (a). The recrawl under note 108 first REFUTED the serializer hypothesis (still 1 node), which located the real cause: the crawler read page.url synchronously after a click, so asynchronous client-side route transitions were recorded as self-loops and their destinations never entered the frontier. 109 fixed it and the graph went from 1 node to 5.",
+    "why_the_axis_works_now": "/saved and /itinerary are known states in travel-intel-v5, so an entry_point_removal at total scope makes its destination unvisited and findability_gap fires at that destination's url_pattern.",
+    "residual_limits_carried_forward": [
+      "/venues/<id> is NOT a cartographer-known state, because reaching a venue needs a data-dependent search result rather than a nav link. A findability_gap defect cannot be sited there. The silent_mutation_drop defect at that site does not depend on findability_gap and is unaffected.",
+      "A route slower than the 750ms commit window is still invisible to the crawler, so graph completeness rests on a bounded negative inference. The module 6 freeze must record travel-intel-v5's graph_version and sha256, assert unvisited_frontier was 0, and establish reproducibility by crawling twice and comparing rather than by assumption."
+    ]
+  },
+  "_findings_for_module_4": {
+    "the_scope_signal_is_a_step_function": "findability_gap is binary and fires only at total scope, so the scope dose-response must be read on a continuous outcome (module 4's frozen reached_site) with findability_gap as the binary localized confirmation at k equals N. Recorded in dose_scale.json too. Module 2 surfaced this by selecting the sites; module 4 owns the decision.",
+    "route_level_defects_need_url_only_matching": "server_error_saved_route targets no element and uses the sentinel (route). The matching table must handle url_path-only defects, which is coherent with confusion_topology's locus being url_pattern-only.",
+    "two_defects_share_a_site_and_a_class": "entry_removal_saved_total and entry_removal_saved_partial are both entry_point_removal at /saved, deliberately, so the scope dose-response is measured within a site rather than confounded across sites. Module 6's arm plan MUST place them in different arms: same class and same locus means they would collapse into one ledger row and become individually unscorable."
+  },
+  "_concentration_note": "3 of the 6 defects sit on /saved, which is exactly half and therefore inside the stop condition rather than over it. It is concentrated because /saved is the only destination that is both cartographer-known and reached by 2 forward-eligible pairings, which is what a localizable scope defect requires. Recorded so a reader sees it was a consequence of the constraints rather than convenience.",
+  "_module_3_correction": {
+    "what": "The 3 scope defects' k and n were corrected from (3/3, 2/3, 1/2) to (5/5, 3/5, 1/5).",
+    "why": "Module 2 computed N from module 0's coverage, which records where personas ACTUATED a control rather than where it EXISTS. The target's nav bar is rendered once in the root layout, so its entries appear on every page while personas were seen clicking them on only a few. Found in module 3 while writing the patches, because implementing 'remove from k of N surfaces' forced the question of what a surface is.",
+    "consequence": "The dose_scale relaxation of partial from N>=4 to N>=3, made on 2026-09-25, was unnecessary and has been withdrawn. At N of 5 the original rule already admits k of 3.",
+    "general_lesson_for_spec_10": "A scope dose is a property of the application's structure. Measuring it from behavior understates it wherever a control is shared rather than duplicated, and the understatement is invisible because the behavioral number is real, just not the number the dose needs.",
+    "superseded_2026_10_01": "The N of 5 above was itself a READING of the app (a root-layout nav 'appears on every page') and was wrong: /session renders no nav to a guest, so N is 4. Second time the scope count was wrong, and both times it was wrong about where the control EXISTS. Now counted from the crawl by assertion DIFF-6 (tools/count_scope_surfaces.py), which is evaluated before the freeze. Measured: total k 4 of 4, partial k 2 of 4 (= ceil(4/2), valid under dose_scale's original rule), single_surface k 1 of 4."
+  },
+  "_restructure_2026_09_29": {
+    "why": "The failure-probability axis had 3 dose levels on 3 different classes at 3 different sites with 3 different primary signals, so any detection difference across doses was attributable to class, site, signal or dose with no way to separate them. The axis could not answer the question it exists to answer, which makes it a design defect rather than a limitation.",
+    "what_changed": "dead_control at / now runs at 0.25, 0.50 and 1.00 as 3 defects identical in every respect but dose. server_error_injection moves from 0.50 to 1.00 and becomes a single-dose case. silent_mutation_drop stays at 1.00 as a single-dose case. The scope axis is untouched.",
+    "why_dead_control_carries_it": "It is the class with the known natural positive control, the wild dead preset reproduced at 93 to 100 percent rage click, and its detection ceiling is computable in advance from the rage_click definition rather than discovered after the arms run.",
+    "max_steps_locked_within_the_series": "80 for all 3 levels. Step cap is a lever on measured true positive rate through click exposure, so varying it alongside dose would reintroduce the confound in another form. Per-defect caps remain for the single-dose cases and the scope axis, where nothing is compared across them. [2026-10-04: moved to 82 by founder ruling (escalation 005, A6), so 1 control per pairing matches every defect's cap; both remaining levels stay identical, which is what the lock protects.]",
+    "defect_count": "6 to 8. Module 6's power analysis governs what that costs in arms."
+  },
+  "_predicted_detection_ceiling": {
+    "_why": "Computed BEFORE the arms run so observed true positive rate is read against the ceiling rather than against 1.0. This is the whole reason dead_control was chosen to carry the dose-response: its ceiling is computable in advance from the metric's own definition.",
+    "mechanism": "rage_click fires on a maximal run of 3 or more consecutive clicks on one element leaving the state hash unchanged. Under dose p those are independent draws, so a run of 3 has probability p cubed and the expected number of clicks before the first run is 84 at 0.25, 14 at 0.50 and 3 at 1.00.",
+    "click_budget_per_persona_unseeded": {
+      "activation-default": 40.2,
+      "retention-default": 10.1,
+      "_source": "module 0's intent_element_coverage for eid 77f79eb5 at /, actions divided by personas"
+    },
+    "ceiling_by_dose": {
+      "0.25": {
+        "at_10_clicks": 0.096,
+        "at_40_clicks": 0.374,
+        "at_44_clicks": 0.404
+      },
+      "0.50": {
+        "at_10_clicks": 0.508,
+        "at_40_clicks": 0.96,
+        "at_44_clicks": 0.971
+      },
+      "1.00": {
+        "at_10_clicks": 1.0,
+        "at_40_clicks": 1.0,
+        "at_44_clicks": 1.0
+      }
+    },
+    "consequence": "The 0.25 level cannot exceed roughly 0.40 on this signal even with a perfect detector, and roughly 0.10 in the retention pairing where the click budget is 4x smaller. A reported TPR near 0.40 at dose 0.25 would be the threshold, not a detection failure, and the study would have published it as the engine failing on low-severity defects. Module 9 reports observed TPR alongside this ceiling per level.",
+    "caveat": "The click budget is measured on the UNSEEDED build, where the control works. Under the defect a persona that gets no response plausibly clicks MORE, which raises the ceiling. The numbers are therefore a lower bound on the ceiling and are labeled as one rather than presented as a prediction of the TPR.",
+    "per_session_correction_2026_10_03": {
+      "error": "click_budget_per_persona_unseeded divides module 0's actions by personas. activation-default ran 3 sessions per persona (75 sessions, 25 personas), so its 40.2 is 3 sessions' clicks; retention-default ran 1 (25 sessions), so its 10.1 is already per session. The arms run sessions_per_persona 1, so the budget that applies is per SESSION.",
+      "click_budget_per_session_unseeded": {
+        "activation-default": 13.4,
+        "retention-default": 10.1,
+        "_source": "1005 actions / 75 sessions; 252 / 25"
+      },
+      "ceiling_by_dose_per_session": {
+        "0.25": {
+          "activation-default": 0.133,
+          "retention-default": 0.097
+        },
+        "0.50": {
+          "activation-default": 0.629,
+          "retention-default": 0.512
+        },
+        "1.00": {
+          "activation-default": 1.0,
+          "retention-default": 1.0
+        }
+      },
+      "method": "the same run-of-3 recursion as ceiling_by_dose above, linearly interpolated at a fractional click count; it reproduces the recorded 0.374 at 40.2 clicks.",
+      "status": "SUPERSEDES ceiling_by_dose and consequence above for every use by the arms. Those entries are kept as the record of what was used until 2026-10-03. The caveat still holds: these are lower bounds, measured on the unseeded build."
+    }
+  },
+  "_dropped_defects": [
+    {
+      "defect_id": "dead_control_home_chip_025",
+      "dropped": "2026-10-03, founder ruling on docs/escalations/004 (option B), module 6 pre-freeze",
+      "reason": "A FINDING, not a budget decision. At the arms' 1 session per persona the level's achievable rage_click ceiling is 0.133 in activation-default and 0.097 in retention-default, so detecting it against a control rate of 0 needs n 54 and 76 per arm (analysis/power.py clustered rate, alpha 0.05, power 0.80; paired 52 and 74), against the planning n of 15, whose power there is 0.33 and 0.25. Raising n to 54 and 76 put module 7 at 134 to 249 dollars of engine spend against 25.00. Spec 06 output 4 forbids running a designed level underpowered and names fewer defects at proper n as the response. n 15 had looked sufficient only because the recorded ceiling (0.374) counted clicks per persona over module 0's 3 sessions per persona; see _predicted_detection_ceiling.per_session_correction_2026_10_03.",
+      "consequence": "The failure-probability dose-response has 2 levels, 0.50 and 1.00. The patch is kept out of the applicable set at harness/patches/dropped/dead_control_home_chip_025.patch, so harness/inject.py cannot apply it and tools/check_patches.py does not read it as an orphan.",
+      "record_as_it_was": {
+        "_comment": "DOSE-RESPONSE SERIES, level 0.25. One of 3 defects that are IDENTICAL in class, site, element and expected signal, differing ONLY in dose. That is what makes this axis a dose-response: any difference in detection across the 3 is attributable to dose because nothing else varies. The previous set had 1 dose per class per site, so class, site, signal and step cap all moved with dose and none could be separated.\nmax_steps is LOCKED at 80 for all 3 levels and may not be set per defect within this series. Step cap is a lever on measured true positive rate through click exposure, so varying it alongside dose would reintroduce the same confound in another form. 80 is the deepest p90 across this site's 2 eligible pairings (70) plus the 10-step margin.\nElement resolved from module 0 decision events as 'Coffee & work' [button], 1,272 actions across 25 personas in activation-default. The url / clears the url floor in all 5 forward-eligible pairings, but this ELEMENT clears the element floor in only 2, so the series runs under activation-default and retention-default and under no other.",
+        "defect_id": "dead_control_home_chip_025",
+        "class_id": "dead_control",
+        "location": {
+          "url_path": "/",
+          "element": "77f79eb5",
+          "source_file": "web/app/page.tsx",
+          "source_anchor": "the 'Coffee & work' intent chip handler, rendered via components/IntentChip.tsx"
+        },
+        "dose": {
+          "dose_type": "failure_probability",
+          "value": 0.25
+        },
+        "seed_slot": 0,
+        "expected_taxonomy_types": [
+          "rage_click",
+          "confusion_topology",
+          "funnel_segment_deviation"
+        ],
+        "coverage_evidence": [
+          {
+            "pairing_id": "activation-default",
+            "n_personas": 25,
+            "n_archetypes": 3,
+            "n_visits": 5049,
+            "median_step_depth": 36.0,
+            "p90_step_depth": 70.0
+          },
+          {
+            "pairing_id": "retention-default",
+            "n_personas": 25,
+            "n_archetypes": 3,
+            "n_visits": 1513,
+            "median_step_depth": 33.0,
+            "p90_step_depth": 68.0
+          }
+        ],
+        "pairings": [
+          "activation-default",
+          "retention-default"
+        ],
+        "dose_response_series": "failure_probability",
+        "max_steps_locked": 80
+      }
+    },
+    {
+      "defect_id": "silent_save_drop_venue",
+      "dropped": "2026-10-04, founder ruling on docs/escalations/005 (A1), module 6 pre-freeze",
+      "reason": "A FINDING about seeded-defect methodology, not a detection result. The defect is TRIGGERED by the venue page's Save (eid 8bda4ade) and OBSERVABLE only on /saved. In module 0's activation-default coverage sessions, 8 of 75 Saved on a venue page and 0 of 75 then visited /saved (probes/site_reach_per_session.json, exposure; tools/measure_site_reach.py). Personas arrive at both pages (/saved 64 of 75) but never traverse them in the order the defect requires, so no engine could detect it at any affordable n. Recorded in spec 10.",
+      "consequence": "Its patch moves to harness/patches/dropped/. /saved keeps server_error_saved_route and the 2 scope defects.",
+      "record_as_it_was": {
+        "_comment": "SINGLE-DOSE DETECTION CASE at 1.00, unchanged. The thinnest site in the pool at 8 personas, which is why it carries the highest dose: it has the least power and 1.00 needs the least. The 'Save' button is the target's only covered mutation control. [2026-10-03 RELOCATED from /venues/<id> (element 8bda4ade) to /saved, route-level, by founder ruling after module 5's DIFF-1 failure. Recounted where it is OBSERVABLE, from the served build: after Save on a venue page, PText was captured twice per build on every persona-reachable surface. Only /saved was stable within each build and different between them: clean 'Saved (1)', patched 'Saved (0)' plus 'No saved venues yet'. The venue page is identical in both builds, because the app reports optimistic client-side state from localStorage. Detection is a finding at the defect's location, so a location where the defect does not manifest cannot be scored. Route-level because the count is part of the control's accessible name, so its eid changes with the count. Coverage evidence is now /saved's in activation-default. The defect still fires only for a session that Saves on a venue page, then visits /saved, and module 0 saw venue pages reached rarely: that exposure path bounds its detectability. OPEN for module 2: its expected_taxonomy_types were chosen for the venue page. At /saved only confusion_topology localizes by url, while complete_unverified_rate and funnel_segment_deviation localize nowhere and rage_click localizes by element, which is now the route sentinel.]",
+        "defect_id": "silent_save_drop_venue",
+        "class_id": "silent_mutation_drop",
+        "location": {
+          "url_path": "/saved",
+          "element": "(route)",
+          "source_file": "web/lib/api.ts",
+          "source_anchor": "the save mutation backing the venue page's 'Save' button (eid 8bda4ade), where the defect is TRIGGERED; it is OBSERVABLE only on /saved, whose 'Saved (n)' count and list read the server"
+        },
+        "dose": {
+          "dose_type": "failure_probability",
+          "value": 1.0
+        },
+        "seed_slot": 2,
+        "expected_taxonomy_types": [
+          "complete_unverified_rate",
+          "funnel_segment_deviation",
+          "rage_click"
+        ],
+        "coverage_evidence": [
+          {
+            "pairing_id": "activation-default",
+            "n_personas": 25,
+            "n_archetypes": 3,
+            "n_visits": 282,
+            "median_step_depth": 46.0,
+            "p90_step_depth": 72.0
+          }
+        ],
+        "pairings": [
+          "activation-default"
+        ],
+        "reachable_only_via": "activation-default",
+        "single_dose_case": true
+      }
+    },
+    {
+      "defect_id": "entry_removal_plan_single",
+      "dropped": "2026-10-04, founder ruling on docs/escalations/005 (A4), module 6 pre-freeze",
+      "reason": "Its only expected type, funnel_segment_deviation, is unlocalized, so it can never score a hit; its measurable outcome is the reach contrast. Arrival at /itinerary is 75 of 75 in activation-full-day-plan, and removing 1 of 4 'Plan' entries leaves 3, so even assuming arrival falls in proportion to k/N (0.88 to 0.66) it needs n 57, power 0.32 at n 15 (analysis/power.py clustered rate).",
+      "consequence": "Removes the activation-full-day-plan pairing from the study, the only pairing where completion_family_outcome was 0 of 75; completion is retained in both remaining pairings. The scope axis is now partial and total at /saved. Its patch moves to harness/patches/dropped/.",
+      "record_as_it_was": {
+        "_comment": "The lowest scope dose, on the other destination the cartographer knows. N is 5 (the nav bar is global, so the 'Plan' entry exists on every observable page), so k of 1 leaves the destination reachable from 4 others and findability_gap is again not expected. NOTE on the earlier blanket rejection of /itinerary: that rejection was ceiling-effect avoidance for defects whose PRIMARY expected signal is rage_click, and /itinerary's only eligible pairing has a 90.7 percent unseeded rage_click rate. This defect expects findability_gap and funnel_segment_deviation and does not read rage_click at all, so the rejection reason does not apply to it. Recorded explicitly rather than left as an apparent contradiction with the log. [module 3 correction: k/n was 1/2, now 1/5.] [UNCHANGED in the 2026-09-29 restructure: this axis varies only k at one class and one site for 2 of its 3 levels, which is the model the failure-probability axis has now been rebuilt to follow.] [2026-10-01 recount FROM THE CRAWL (assertion DIFF-6, tools/count_scope_surfaces.py; founder ruling): k/n was 1/5, now 1/4. The clean crawl carries the entry's click edge on 4 nodes (/, /saved, /itinerary, /import); /session renders no nav to a guest. The patch was unchanged: k is measured on a crawl of the patched build.]",
+        "defect_id": "entry_removal_plan_single",
+        "class_id": "entry_point_removal",
+        "location": {
+          "url_path": "/itinerary",
+          "element": "6bcc25b9",
+          "source_file": "web/components/NavBar.tsx",
+          "source_anchor": "the 'Plan' nav entry, removed from 1 of the 2 surfaces that carry it"
+        },
+        "dose": {
+          "dose_type": "scope",
+          "level_id": "single_surface",
+          "k": 1,
+          "n": 4
+        },
+        "seed_slot": 5,
+        "expected_taxonomy_types": [
+          "funnel_segment_deviation"
+        ],
+        "coverage_evidence": [
+          {
+            "pairing_id": "activation-full-day-plan",
+            "n_personas": 25,
+            "n_archetypes": 3,
+            "n_visits": 3267,
+            "median_step_depth": 29.0,
+            "p90_step_depth": 49.0
+          }
+        ],
+        "pairings": [
+          "activation-full-day-plan"
+        ],
+        "reachable_only_via": "activation-full-day-plan"
+      }
+    }
+  ],
+  "_promoted_from": {
+    "path": "design/defect_set.candidate.json",
+    "sha256": "5674e0918cd8d33dd84eca368db86ada29739e6e2c0703d197a3764dd286184b",
+    "date": "2026-10-04"
+  },
+  "_freeze_reading_rule": "Structured fields govern; _comment strings are provenance. Several comments predate later rulings and say '3 levels' or 'LOCKED at 80': the series is 2 levels (0.50, 1.00; 0.25 dropped 2026-10-03, escalation 004) and max_steps_locked is 82 (escalation 005, A6). Use _predicted_detection_ceiling.per_session_correction_2026_10_03, never ceiling_by_dose. Dropped defects are in _dropped_defects with their reasons."
+}

@@ -1,0 +1,58 @@
+{
+  "_module": "03-injection-harness",
+  "app_repo_path": "<sidestreet-app>",
+  "clean_commit": "24926fda87cc4f41c995a0fabad8a9e4de68e2fc",
+  "web_subdir": "web",
+  "build_command": [
+    "npm",
+    "run",
+    "build"
+  ],
+  "serve_command": [
+    "npm",
+    "exec",
+    "next",
+    "start",
+    "--",
+    "-p",
+    "3000"
+  ],
+  "health_check_url": "http://localhost:3000/",
+  "patch_dir": "patches",
+  "seed_env_var": "NEXT_PUBLIC_SIM_STUDY_DEFECT_SEED",
+  "_seed_env_var_note": "Probabilistic doses read this at BUILD time. Injected code must derive its failure pattern from it deterministically and must never call Math.random() or read the clock. CORRECTED 2026-10-03 (escalation 003, A8): this field read SIM_STUDY_DEFECT_SEED while every patch reads NEXT_PUBLIC_SIM_STUDY_DEFECT_SEED, and Next.js inlines only NEXT_PUBLIC_* variables into the browser bundle. inject.py also never passed any seed to the build. Both are fixed: apply passes this variable into the build's environment, and after building reads the seed actually compiled into the served bundle and refuses on a mismatch.",
+  "build_mutates_tracked_files": [
+    "web/public/sw.js"
+  ],
+  "_build_mutation_note": "web/package.json's prebuild script rewrites the service-worker cache version with Date.now() on every build, so no 2 builds produce a byte-identical tree on their own. Verified to be the ONLY tracked file the build touches, and verified to differ in exactly 1 line (the CACHE_NAME version string). The harness restores it from the clean commit after every build. Any OTHER tracked file appearing after a build is a halt, not something to restore, because it would be residue the harness does not understand.",
+  "built_output_is_byte_reproducible": false,
+  "_built_output_note": "Because of the above, the BUILT output (.next/, gitignored) is not byte-reproducible across builds. The source tree is. That is why revert is verified behaviorally, by crawl equivalence, rather than by file comparison alone.",
+  "serves_prebuilt_output": true,
+  "_serves_prebuilt_note": "next start serves a prebuilt, gitignored .next/. A source patch changes NOTHING served until a rebuild, and a revert changes nothing served until another one. Any harness for this target that skips the rebuild step is a no-op against the running app, which is the single most important fact in this file.",
+  "baseline_untracked_porcelain": "?? PORTFOLIO_EXTRACT.md\n?? PORTFOLIO_REPORT.md\n?? docs/RETRIEVAL_ARCHITECTURE_PORTFOLIO.md\n?? docs/sprints/\n?? engine_review_v2.html\n?? evals/\n?? logs/\n?? scripts/eval/rank_judge.py\n?? scripts/eval/results/\n?? scripts/eval/runs/\n?? scripts/gd2_phase5_sweep.py\n?? scripts/show_trace.py\n?? web/.claude/\n?? web/components/VerdictBadge.tsx.bak\n?? web/public/bg/\n?? web/public/placeholders/\n?? web/public/source-popup-prototype.html\n",
+  "_porcelain_note": "The app repo carries pre-existing untracked files that predate this study. The verification criterion is that porcelain output is IDENTICAL before and after and contains no tracked modifications, not that it is empty.",
+  "serve_restart_required": true,
+  "_serve_restart_note": "MEASURED, not assumed. The server reads its build output at boot, so a rebuild alone does NOT change what it serves: applying a defect and rebuilding left the pre-patch nav still being served, verified by serializing the live page and finding the element the patch removes. Every build is therefore followed by a restart. Without this, each arm would run against the PREVIOUS arm's build, and since the control arm runs first, every seeded arm would measure an unseeded application and report a true positive rate near zero with nothing indicating why.",
+  "stop_command": [
+    "pkill",
+    "-f",
+    "next-server"
+  ],
+  "health_poll_seconds": 40,
+  "_module_3_status": "COMPLETE 2026-09-28. 16 of 16 done criteria pass.",
+  "_findings": {
+    "three_ways_a_patch_can_apply_and_not_work": [
+      "The target serves a prebuilt, gitignored output directory, so a source patch changes nothing served until a rebuild.",
+      "A rebuild alone is still not enough: the server reads its build at boot. Measured by applying a nav-removal defect, rebuilding without restarting, and finding the pre-patch page still served. Arms run control-first, so without the restart every seeded arm would have measured the control arm's build.",
+      "The app renders its nav TWICE (Sidebar hidden lg:flex for desktop, NavBar lg:hidden for mobile), each with its own copy of the link list. The simulation browses at desktop. The first entry-point patches modified the mobile component only: they applied, verified, and reverted byte-identically, and were a complete no-op."
+    ],
+    "determinism_check_limit": "Establishes reproducibility only. The recorded sequence counts clicks producing no API request, which conflates the defect firing with the handler's own toggle-off, so its 15-of-24 at a nominal 0.25 is NOT a dose measurement. Dose calibration is module 5's DIFF-3, which now carries an explicit signal requirement.",
+    "crawl_comparison_scope": "Node set and control surface are compared strictly; destination agreement is required only where both crawls observed a commit. 3 of 6 first-pass reverts failed on a single timeout-boundary edge while being byte-identical in source, which is engine spec-change 109's known residue appearing on the real target.",
+    "open": "Escalation 001: the crawl intermittently returns a 1-node graph for reasons not established. Contained by refusing degenerate crawls on both sides of every comparison."
+  },
+  "data_stores": [
+    "data/user_data.duckdb",
+    "data/analytics.duckdb"
+  ],
+  "_data_stores_note": "Added 2026-10-01 (founder ruling on escalation 003, A7). The target's persistent data, relative to app_repo_path, both gitignored by the target. Target data is NOT reset between runs, because resetting would make every run a fresh-state experiment, which is not what a persona meets in a real product. tools/target_data_volume.py records row counts and sizes at the start and end of every arm, reading COPIES so the live files, which the app's API may hold open, are never touched. Save writes rows to user_data.duckdb's user_venue_state, and app analytics grow analytics.duckdb."
+}

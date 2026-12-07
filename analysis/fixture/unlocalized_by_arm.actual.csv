@@ -1,0 +1,10 @@
+arm_id,pairing_id,n_findings,n_unlocalized,unlocalized_by_type,n_excluded_not_target
+control,activation-default,2,0,{},0
+seed-baseline-collide,activation-default,2,0,{},0
+seed-distinct,activation-default,1,0,{},0
+seed-hit-evidence,activation-default,1,0,{},0
+seed-hit-locus,activation-default,1,0,{},0
+seed-miss,activation-default,1,1,"{""funnel_segment_deviation"": 1}",0
+seed-nm-elem,activation-default,1,0,{},0
+seed-nm-type,activation-default,1,0,{},0
+seed-venue-template,activation-default,1,0,{},0

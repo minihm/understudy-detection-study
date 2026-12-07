@@ -1,0 +1,60 @@
+{
+  "_what": "sealed control baseline, population control; shape pinned by freeze/amendments/2026-10-06-amendment-1.json item 1",
+  "_committed_form": "structure and hashes only: evidence_locus is committed as its sha256 (utf-8), evidence as the sha256 of its canonical JSON (sort_keys, no whitespace); full payloads untracked at runs/<arm_id>/baseline_evidence.json",
+  "population": "control",
+  "arm_id": "control",
+  "written_utc": "2026-10-08T23:48:51+00:00",
+  "baseline": [
+    {
+      "pairing_id": "activation-default",
+      "taxonomy_type": "findability_gap",
+      "evidence_locus_sha256": "0975c5239426d08fc917d5481c3e960f6121383f6413034d9bfdbb8a3a7a78e1",
+      "locus_display": "/import",
+      "finding_id": "4aa29b35-0070-50c0-8852-3e6c0d94a3d3",
+      "evidence_sha256": "5f6703e976dbac7e4310aaa6d3dbc8d695f73f5307b5a754b289a378a8e43184",
+      "run_id": "50d86de7-8e76-4348-a999-ce161ab30e99"
+    },
+    {
+      "pairing_id": "activation-default",
+      "taxonomy_type": "findability_gap",
+      "evidence_locus_sha256": "854347c626343c87827d757ea736e84edb45e48b3290ea6e1b68c28316fe6b35",
+      "locus_display": "/session",
+      "finding_id": "ea06ddca-fad6-546d-bea3-887155a77081",
+      "evidence_sha256": "c2a4b6b8c08b7df8b486aaa2f30d6a2ef268ef7fadc4285afb139a73f886efe9",
+      "run_id": "50d86de7-8e76-4348-a999-ce161ab30e99"
+    },
+    {
+      "pairing_id": "retention-default",
+      "taxonomy_type": "findability_gap",
+      "evidence_locus_sha256": "0975c5239426d08fc917d5481c3e960f6121383f6413034d9bfdbb8a3a7a78e1",
+      "locus_display": "/import",
+      "finding_id": "4aa29b35-0070-50c0-8852-3e6c0d94a3d3",
+      "evidence_sha256": "5f6703e976dbac7e4310aaa6d3dbc8d695f73f5307b5a754b289a378a8e43184",
+      "run_id": "afcdf5c0-6684-4380-9279-c923b8873ad9"
+    },
+    {
+      "pairing_id": "retention-default",
+      "taxonomy_type": "findability_gap",
+      "evidence_locus_sha256": "854347c626343c87827d757ea736e84edb45e48b3290ea6e1b68c28316fe6b35",
+      "locus_display": "/session",
+      "finding_id": "ea06ddca-fad6-546d-bea3-887155a77081",
+      "evidence_sha256": "c2a4b6b8c08b7df8b486aaa2f30d6a2ef268ef7fadc4285afb139a73f886efe9",
+      "run_id": "afcdf5c0-6684-4380-9279-c923b8873ad9"
+    }
+  ],
+  "pairings_with_no_findings": [],
+  "per_pairing": {
+    "activation-default": {
+      "run_id": "50d86de7-8e76-4348-a999-ce161ab30e99",
+      "n_ledger_rows": 2,
+      "n_rows": 2,
+      "n_excluded_not_target": 0
+    },
+    "retention-default": {
+      "run_id": "afcdf5c0-6684-4380-9279-c923b8873ad9",
+      "n_ledger_rows": 2,
+      "n_rows": 2,
+      "n_excluded_not_target": 0
+    }
+  }
+}

@@ -1,0 +1,190 @@
+# DISCARD.log — module 5, 3rd attempt (probe A only), 2026-10-02T03:43:33Z
+# Discard rule (spec 05): all pilot run data deleted regardless of result. Probe A's result (findability_gap fired at total scope) is discarded identically; only the booleans in pilot_checklist.json survive.
+
+## Paths deleted
+  pilot/storage
+  pilot/storage/probe-a
+  pilot/storage/probe-a/aggregates.json
+  pilot/storage/probe-a/analysis.json
+  pilot/storage/probe-a/arms
+  pilot/storage/probe-a/cache.duckdb
+  pilot/storage/probe-a/engine_after.txt
+  pilot/storage/probe-a/engine_before.txt
+  pilot/storage/probe-a/events.duckdb
+  pilot/storage/probe-a/intents_after.txt
+  pilot/storage/probe-a/intents_before.txt
+  pilot/storage/probe-a/out
+  pilot/storage/probe-a/progress.json
+  pilot/storage/probe-a/report.log
+  pilot/storage/probe-a/run.log
+  pilot/storage/probe-a/screenshots
+  pilot/storage/probe-a/stategraph-v5.duckdb
+  pilot/storage/probe-a/surfaces_clean.json
+  pilot/storage/probe-a/surfaces_patched.json
+  pilot/storage/probe-a/warehouse.duckdb
+  (pilot/storage total files: 448; includes events.duckdb, warehouse.duckdb, cache.duckdb, the stategraph-v5 copy, screenshots, arms.json, detection_outcomes.csv, false_positives.csv, export.csv, classification_provenance.json, aggregates.json, analysis.json, run and report logs)
+  /private/tmp/claude-501/-Users-minihm-Downloads-simulapp-detection-study/587de5f5-bc9d-4698-9afc-e4ae5c3d5b0a/scratchpad/probe_a.log (session-local runner log carrying per-session outcomes; outside the repo, deleted under the same rule)
+
+## Deletion commands
+  rm -rf pilot/storage
+  rm -f /private/tmp/claude-501/-Users-minihm-Downloads-simulapp-detection-study/587de5f5-bc9d-4698-9afc-e4ae5c3d5b0a/scratchpad/probe_a.log
+
+## Post-deletion listing of pilot/ (ls -la pilot/)
+  total 32
+  drwxr-xr-x   5 minihm  staff   160 Oct  1 20:43 .
+  drwxr-xr-x  16 minihm  staff   512 Oct  1 20:07 ..
+  -rw-r--r--   1 minihm  staff  1796 Oct  1 20:43 DISCARD.log
+  -rw-r--r--   1 minihm  staff  7333 Oct  1 20:43 pilot_checklist.json
+  -rw-r--r--   1 minihm  staff  3482 Oct  1 20:07 run-pilot.json
+
+## Post-deletion check: no events db, warehouse, screenshots or CSVs under pilot/
+  find pilot -name '*.duckdb' -o -name '*.png' -o -name '*.jpg' -o -name '*.csv' -o -name 'storage' | wc -l  ->  0
+
+# ---- probe B, 2026-10-02T04:53:57Z ----
+# Probe B's result (hit via rage_click) is discarded identically; only the booleans and counts in pilot_checklist.json survive.
+
+## Paths deleted
+  pilot/storage
+  pilot/storage/probe-b
+  pilot/storage/probe-b/aggregates.json
+  pilot/storage/probe-b/analysis.json
+  pilot/storage/probe-b/arms
+  pilot/storage/probe-b/cache.duckdb
+  pilot/storage/probe-b/chip_clean.json
+  pilot/storage/probe-b/chip_patched.json
+  pilot/storage/probe-b/engine_after.txt
+  pilot/storage/probe-b/engine_before.txt
+  pilot/storage/probe-b/events.duckdb
+  pilot/storage/probe-b/intents_after.txt
+  pilot/storage/probe-b/intents_before.txt
+  pilot/storage/probe-b/out
+  pilot/storage/probe-b/progress.json
+  pilot/storage/probe-b/report.log
+  pilot/storage/probe-b/run.log
+  pilot/storage/probe-b/screenshots
+  pilot/storage/probe-b/stategraph-v5.duckdb
+  pilot/storage/probe-b/warehouse.duckdb
+  (pilot/storage total files: 377; includes events.duckdb, warehouse.duckdb, cache.duckdb, the stategraph-v5 copy, screenshots, arms.json, pilot-probe-b.sessions.json, detection_outcomes.csv, false_positives.csv, export.csv, classification_provenance.json, aggregates.json, analysis.json, chip check outputs, run and report logs)
+  /private/tmp/claude-501/-Users-minihm-Downloads-simulapp-detection-study/587de5f5-bc9d-4698-9afc-e4ae5c3d5b0a/scratchpad/probe_b.log (session-local runner log; outside the repo, deleted under the same rule)
+
+## Deletion commands
+  rm -rf pilot/storage
+  rm -f /private/tmp/claude-501/-Users-minihm-Downloads-simulapp-detection-study/587de5f5-bc9d-4698-9afc-e4ae5c3d5b0a/scratchpad/probe_b.log
+
+## Post-deletion listing of pilot/ (ls -la pilot/)
+  total 40
+  drwxr-xr-x   5 minihm  staff   160 Oct  1 21:53 .
+  drwxr-xr-x  16 minihm  staff   512 Oct  1 20:07 ..
+  -rw-r--r--   1 minihm  staff  4001 Oct  1 21:53 DISCARD.log
+  -rw-r--r--   1 minihm  staff  9549 Oct  1 21:53 pilot_checklist.json
+  -rw-r--r--   1 minihm  staff  3717 Oct  1 21:38 run-pilot.json
+
+## Post-deletion check: no events db, warehouse, screenshots or CSVs under pilot/
+  find pilot -name '*.duckdb' -o -name '*.png' -o -name '*.jpg' -o -name '*.csv' -o -name '*.sessions.json' -o -name 'storage' | wc -l  ->  0
+
+# ---- both-probe attempt with the assertion pass, 2026-10-02T06:21:15Z ----
+# Probe A (findability_gap fired at /saved) and probe B (hit via rage_click) are discarded identically, together with the assertion pass's measured details. Only the booleans and counts in pilot_checklist.json survive.
+
+## Paths deleted
+  pilot/storage
+  pilot/storage/probe-a
+  pilot/storage/probe-a/aggregates.json
+  pilot/storage/probe-a/arms
+  pilot/storage/probe-a/cache.duckdb
+  pilot/storage/probe-a/events.duckdb
+  pilot/storage/probe-a/locator_counts.json
+  pilot/storage/probe-a/out
+  pilot/storage/probe-a/progress.json
+  pilot/storage/probe-a/report.log
+  pilot/storage/probe-a/run.json
+  pilot/storage/probe-a/run.log
+  pilot/storage/probe-a/screenshots
+  pilot/storage/probe-a/stategraph-v5.duckdb
+  pilot/storage/probe-a/target_data_volume.jsonl
+  pilot/storage/probe-a/warehouse.duckdb
+  pilot/storage/probe-b
+  pilot/storage/probe-b/aggregates.json
+  pilot/storage/probe-b/arms
+  pilot/storage/probe-b/cache.duckdb
+  pilot/storage/probe-b/events.duckdb
+  pilot/storage/probe-b/locator_counts.json
+  pilot/storage/probe-b/out
+  pilot/storage/probe-b/progress.json
+  pilot/storage/probe-b/report.log
+  pilot/storage/probe-b/run.json
+  pilot/storage/probe-b/run.log
+  pilot/storage/probe-b/screenshots
+  pilot/storage/probe-b/stategraph-v5.duckdb
+  pilot/storage/probe-b/target_data_volume.jsonl
+  pilot/storage/probe-b/warehouse.duckdb
+  (pilot/storage total files: 810; per probe: events.duckdb, warehouse.duckdb, cache.duckdb, run.json, the stategraph-v5 copy, screenshots, arms/arms.json, arms/<arm>.sessions.json, out/detection_outcomes.csv, out/false_positives.csv, out/export.csv, out/classification_provenance.json, aggregates.json, locator_counts.json, target_data_volume.jsonl, run and report logs)
+  /private/tmp/claude-501/-Users-minihm-Downloads-simulapp-detection-study/587de5f5-bc9d-4698-9afc-e4ae5c3d5b0a/scratchpad/ap/ (session-local: runner and build logs, gate and DIFF-1/DIFF-3 results, assertions.json with measured details, probe_facts.json; 17 files)
+
+## Deletion commands
+  rm -rf pilot/storage
+  rm -rf /private/tmp/claude-501/-Users-minihm-Downloads-simulapp-detection-study/587de5f5-bc9d-4698-9afc-e4ae5c3d5b0a/scratchpad/ap
+
+## Post-deletion listing of pilot/ (ls -la pilot/)
+  total 40
+  drwxr-xr-x   5 minihm  staff   160 Oct  1 23:21 .
+  drwxr-xr-x  16 minihm  staff   512 Oct  1 20:07 ..
+  -rw-r--r--   1 minihm  staff  6836 Oct  1 23:21 DISCARD.log
+  -rw-r--r--   1 minihm  staff  5500 Oct  1 23:20 pilot_checklist.json
+  -rw-r--r--   1 minihm  staff  3717 Oct  1 21:38 run-pilot.json
+
+## Post-deletion check: no events db, warehouse, screenshots, CSVs or session files under pilot/
+  find pilot -name '*.duckdb' -o -name '*.png' -o -name '*.jpg' -o -name '*.csv' -o -name '*.sessions.json' -o -name 'storage' | wc -l  ->  0
+
+# ---- post-fix attempt with the assertion pass, 2026-10-03T19:59:22Z ----
+# Both probes' data and the assertion pass's measured details are discarded identically. Only the booleans and counts in pilot_checklist.json survive.
+
+## Paths deleted
+  pilot/storage
+  pilot/storage/probe-a
+  pilot/storage/probe-a/aggregates.json
+  pilot/storage/probe-a/arms
+  pilot/storage/probe-a/cache.duckdb
+  pilot/storage/probe-a/events.duckdb
+  pilot/storage/probe-a/locator_counts.json
+  pilot/storage/probe-a/out
+  pilot/storage/probe-a/progress.json
+  pilot/storage/probe-a/report.log
+  pilot/storage/probe-a/run.json
+  pilot/storage/probe-a/run.log
+  pilot/storage/probe-a/screenshots
+  pilot/storage/probe-a/stategraph-v5.duckdb
+  pilot/storage/probe-a/target_data_volume.jsonl
+  pilot/storage/probe-a/warehouse.duckdb
+  pilot/storage/probe-b
+  pilot/storage/probe-b/aggregates.json
+  pilot/storage/probe-b/arms
+  pilot/storage/probe-b/cache.duckdb
+  pilot/storage/probe-b/events.duckdb
+  pilot/storage/probe-b/locator_counts.json
+  pilot/storage/probe-b/out
+  pilot/storage/probe-b/progress.json
+  pilot/storage/probe-b/report.log
+  pilot/storage/probe-b/run.json
+  pilot/storage/probe-b/run.log
+  pilot/storage/probe-b/screenshots
+  pilot/storage/probe-b/stategraph-v5.duckdb
+  pilot/storage/probe-b/target_data_volume.jsonl
+  pilot/storage/probe-b/warehouse.duckdb
+  (pilot/storage total files: 703; per probe: events.duckdb, warehouse.duckdb, cache.duckdb, run.json, the stategraph-v5 copy, screenshots, arms/, out/ (detection_outcomes, false_positives, unlocalized_by_arm, export, classification_provenance), aggregates.json, locator_counts.json, target_data_volume.jsonl, run and report logs)
+  /private/tmp/claude-501/-Users-minihm-Downloads-simulapp-detection-study/587de5f5-bc9d-4698-9afc-e4ae5c3d5b0a/scratchpad/ap/ (session-local: runner log, DIFF-1/DIFF-3/seedcheck/gate results, assertions.json with measured details, probe_facts.json; 16 files)
+  /private/tmp/claude-501/-Users-minihm-Downloads-simulapp-detection-study/587de5f5-bc9d-4698-9afc-e4ae5c3d5b0a/scratchpad/obs_*.json, /private/tmp/claude-501/-Users-minihm-Downloads-simulapp-detection-study/587de5f5-bc9d-4698-9afc-e4ae5c3d5b0a/scratchpad/diff1_silent.json, /private/tmp/claude-501/-Users-minihm-Downloads-simulapp-detection-study/587de5f5-bc9d-4698-9afc-e4ae5c3d5b0a/scratchpad/diff1-run1-checker-defect.json, /private/tmp/claude-501/-Users-minihm-Downloads-simulapp-detection-study/587de5f5-bc9d-4698-9afc-e4ae5c3d5b0a/scratchpad/gate_*.json, /private/tmp/claude-501/-Users-minihm-Downloads-simulapp-detection-study/587de5f5-bc9d-4698-9afc-e4ae5c3d5b0a/scratchpad/seedcheck.json (session-local build-check outputs)
+
+## Deletion commands
+  rm -rf pilot/storage
+  rm -rf /private/tmp/claude-501/-Users-minihm-Downloads-simulapp-detection-study/587de5f5-bc9d-4698-9afc-e4ae5c3d5b0a/scratchpad/ap /private/tmp/claude-501/-Users-minihm-Downloads-simulapp-detection-study/587de5f5-bc9d-4698-9afc-e4ae5c3d5b0a/scratchpad/obs_*.json /private/tmp/claude-501/-Users-minihm-Downloads-simulapp-detection-study/587de5f5-bc9d-4698-9afc-e4ae5c3d5b0a/scratchpad/diff1_silent.json /private/tmp/claude-501/-Users-minihm-Downloads-simulapp-detection-study/587de5f5-bc9d-4698-9afc-e4ae5c3d5b0a/scratchpad/diff1-run1-checker-defect.json /private/tmp/claude-501/-Users-minihm-Downloads-simulapp-detection-study/587de5f5-bc9d-4698-9afc-e4ae5c3d5b0a/scratchpad/gate_*.json /private/tmp/claude-501/-Users-minihm-Downloads-simulapp-detection-study/587de5f5-bc9d-4698-9afc-e4ae5c3d5b0a/scratchpad/seedcheck.json
+
+## Post-deletion listing of pilot/ (ls -la pilot/)
+  total 48
+  drwxr-xr-x   5 minihm  staff    160 Oct  3 12:59 .
+  drwxr-xr-x  16 minihm  staff    512 Oct  1 20:07 ..
+  -rw-r--r--   1 minihm  staff  10996 Oct  3 12:59 DISCARD.log
+  -rw-r--r--   1 minihm  staff   5241 Oct  3 12:59 pilot_checklist.json
+  -rw-r--r--   1 minihm  staff   3717 Oct  1 21:38 run-pilot.json
+
+## Post-deletion check: no events db, warehouse, screenshots, CSVs or session files under pilot/
+  find pilot -name '*.duckdb' -o -name '*.png' -o -name '*.jpg' -o -name '*.csv' -o -name '*.sessions.json' -o -name 'storage' | wc -l  ->  0

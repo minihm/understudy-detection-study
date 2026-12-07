@@ -1,0 +1,28 @@
+population,arm_id,pairing_id,budget_limited_share,budget_limited_by_reason,n_sessions_zero_step,engine_cost_usd,app_searches,app_usd_est,volume_rows_start_end
+control,control,activation-default,1.0,"{""max_steps"": 18, ""max_wall_ms"": 1}",0,3.7094,,,{}
+control,control,retention-default,1.0,"{""max_steps"": 17}",0,3.9363,,,{}
+control,dead_control_home_chip_05,activation-default,0.9474,"{""max_steps"": 17, ""max_wall_ms"": 1}",0,3.429,,,{}
+control,dead_control_home_chip_05,retention-default,0.9412,"{""max_steps"": 16}",0,3.7909,,,{}
+control,dead_control_home_chip_10,activation-default,1.0,"{""max_steps"": 19}",0,1.1789,,,{}
+control,dead_control_home_chip_10,retention-default,1.0,"{""max_steps"": 17}",0,4.3873,,,{}
+control,server_error_saved_route,activation-default,1.0,"{""max_steps"": 19}",0,3.5448,,,{}
+control,server_error_saved_route,retention-default,1.0,"{""max_steps"": 17}",0,3.6209,,,{}
+control,entry_removal_saved_total,activation-default,0.8947,"{""max_steps"": 17}",0,3.5658,,,{}
+control,entry_removal_saved_total,retention-default,0.9412,"{""max_steps"": 16}",0,3.8432,,,{}
+control,entry_removal_saved_partial,activation-default,0.9474,"{""max_steps"": 18}",0,3.3285,,,{}
+control,entry_removal_saved_partial,retention-default,0.8824,"{""max_steps"": 15}",0,3.6463,,,{}
+rs_reseed_1,control__rs_reseed_1,activation-default,0.9474,"{""max_steps"": 18}",0,3.6311,144,3.168,{}
+rs_reseed_1,dead_control_home_chip_05__rs_reseed_1,activation-default,1.0,"{""max_steps"": 19}",0,3.4611,125,2.75,{}
+rs_reseed_1,dead_control_home_chip_10__rs_reseed_1,activation-default,1.0,"{""max_steps"": 19}",0,2.9206,41,0.902,{}
+rs_reseed_1,server_error_saved_route__rs_reseed_1,activation-default,1.0,"{""max_steps"": 19}",0,3.4098,156,3.432,{}
+rs_reseed_1,entry_removal_saved_total__rs_reseed_1,activation-default,0.9474,"{""max_steps"": 18}",0,3.2324,122,2.684,{}
+rs_reseed_2,control__rs_reseed_2,activation-default,0.8421,"{""max_steps"": 16}",0,3.6582,119,2.618,{}
+rs_reseed_2,dead_control_home_chip_05__rs_reseed_2,activation-default,0.8947,"{""max_steps"": 17}",0,3.3396,131,2.882,{}
+rs_reseed_2,dead_control_home_chip_10__rs_reseed_2,activation-default,0.9474,"{""max_steps"": 18}",0,3.4938,32,0.704,{}
+rs_reseed_2,server_error_saved_route__rs_reseed_2,activation-default,1.0,"{""max_steps"": 19}",0,3.5804,138,3.036,{}
+rs_reseed_2,entry_removal_saved_total__rs_reseed_2,activation-default,1.0,"{""max_steps"": 19}",0,3.7524,132,2.904,{}
+rs_mix,control__rs_mix,activation-default,0.9474,"{""max_steps"": 18}",0,3.5666,148,3.256,{}
+rs_mix,dead_control_home_chip_05__rs_mix,activation-default,1.0,"{""max_steps"": 19}",0,3.3524,115,2.53,{}
+rs_mix,dead_control_home_chip_10__rs_mix,activation-default,0.9474,"{""max_steps"": 18}",0,2.7299,36,0.792,{}
+rs_mix,server_error_saved_route__rs_mix,activation-default,0.9474,"{""max_steps"": 18}",0,3.3371,127,2.794,{}
+rs_mix,entry_removal_saved_total__rs_mix,activation-default,0.8947,"{""max_steps"": 17}",0,2.829,87,1.914,{}

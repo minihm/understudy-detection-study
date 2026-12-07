@@ -1,0 +1,11 @@
+{
+  "_what": "public sealing record for population rs_reseed_1 (amendment 1 item 3); pass as detect.py --sealing-record",
+  "population": "rs_reseed_1",
+  "baseline_path": "freeze/baseline.measured.rs_reseed_1.json",
+  "baseline_sealed_sha256": "5276d401f4835aed6a932f5cabc382e885a75cf5f4e171ab5e0fa50fb6077171",
+  "sealed_utc": "2026-10-09T06:17:00+00:00",
+  "control_arm_id": "control__rs_reseed_1",
+  "control_run_ids": {
+    "activation-default": "c4d8b2a6-7335-49b8-9a11-2120a1742015"
+  }
+}

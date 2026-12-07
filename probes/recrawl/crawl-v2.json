@@ -1,0 +1,17 @@
+{
+  "target_base_url": "http://localhost:3000",
+  "graph_version": "travel-intel-v2",
+  "state_graph_db_path": "probes/recrawl/stategraph-v2.duckdb",
+  "roles": {
+    "guest": {
+      "entry_path": "/"
+    }
+  },
+  "max_actions": 300,
+  "saturation_window": 50,
+  "egress_allowlist": [
+    "localhost",
+    "127.0.0.1",
+    "api.mapbox.com"
+  ]
+}

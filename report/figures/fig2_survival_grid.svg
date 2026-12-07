@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 746 212" width="746" height="212" role="img" aria-labelledby="t d">
+<title id="t">Resampling survival by defect, activation-default</title><desc id="d">Grid. Dark cells: hits on the element-level rage-click signal. Light cells: hits on a page-level signal that also fired without its defect. Empty cells: misses. The emphasized cell is the half-dead chip's module 7 hit, resting on 1 session, which no resampled population reproduced.</desc>
+<style>
+  .ink { fill: var(--ink, #1d1c1a); }
+  .muted { fill: var(--ink-muted, #55524c); }
+  .accent { fill: var(--accent, #8e3041); }
+  .linefill { fill: var(--line, #dfddd7); }
+  .nofill { fill: none; }
+  .stroke-ink { stroke: var(--ink, #1d1c1a); }
+  .stroke-muted { stroke: var(--ink-muted, #55524c); }
+  .stroke-line { stroke: var(--line, #dfddd7); }
+  .stroke-accent { stroke: var(--accent, #8e3041); }
+  .grid { stroke: var(--line, #dfddd7); stroke-width: 1; }
+  .axis { stroke: var(--ink-muted, #55524c); stroke-width: 1; }
+  text { font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace); font-size: 12px; }
+  .tick { font-size: 11px; }
+  .value { font-size: 11px; }
+</style>
+<text class="tick muted" x="246.0" y="28" text-anchor="middle">module 7</text>
+<text class="tick muted" x="386.0" y="28" text-anchor="middle">reseed 1</text>
+<text class="tick muted" x="526.0" y="28" text-anchor="middle">reseed 2</text>
+<text class="tick muted" x="666.0" y="28" text-anchor="middle">archetype mix</text>
+<text class="ink" x="164" y="64.0" text-anchor="end">dead chip 0.50</text>
+<rect x="179" y="43" width="134" height="34" class="nofill stroke-accent" stroke-width="2"><title>dead chip 0.50, module 7: hit, element</title></rect>
+<text class="value ink" x="246.0" y="64.0" text-anchor="middle">hit, element</text>
+<rect x="319" y="43" width="134" height="34" class="nofill stroke-line" stroke-width="1"><title>dead chip 0.50, reseed 1: miss</title></rect>
+<text class="value muted" x="386.0" y="64.0" text-anchor="middle">miss</text>
+<rect x="459" y="43" width="134" height="34" class="nofill stroke-line" stroke-width="1"><title>dead chip 0.50, reseed 2: miss</title></rect>
+<text class="value muted" x="526.0" y="64.0" text-anchor="middle">miss</text>
+<rect x="599" y="43" width="134" height="34" class="nofill stroke-line" stroke-width="1"><title>dead chip 0.50, archetype mix: miss</title></rect>
+<text class="value muted" x="666.0" y="64.0" text-anchor="middle">miss</text>
+<text class="ink" x="164" y="104.0" text-anchor="end">dead chip 1.00</text>
+<rect x="179" y="83" width="134" height="34" class="ink"><title>dead chip 1.00, module 7: hit, element</title></rect>
+<text class="value linefill" x="246.0" y="104.0" text-anchor="middle">hit, element</text>
+<rect x="319" y="83" width="134" height="34" class="ink"><title>dead chip 1.00, reseed 1: hit, element</title></rect>
+<text class="value linefill" x="386.0" y="104.0" text-anchor="middle">hit, element</text>
+<rect x="459" y="83" width="134" height="34" class="ink"><title>dead chip 1.00, reseed 2: hit, element</title></rect>
+<text class="value linefill" x="526.0" y="104.0" text-anchor="middle">hit, element</text>
+<rect x="599" y="83" width="134" height="34" class="ink"><title>dead chip 1.00, archetype mix: hit, element</title></rect>
+<text class="value linefill" x="666.0" y="104.0" text-anchor="middle">hit, element</text>
+<text class="ink" x="164" y="144.0" text-anchor="end">server error /saved</text>
+<rect x="179" y="123" width="134" height="34" class="nofill stroke-line" stroke-width="1"><title>server error /saved, module 7: miss</title></rect>
+<text class="value muted" x="246.0" y="144.0" text-anchor="middle">miss</text>
+<rect x="319" y="123" width="134" height="34" class="nofill stroke-line" stroke-width="1"><title>server error /saved, reseed 1: miss</title></rect>
+<text class="value muted" x="386.0" y="144.0" text-anchor="middle">miss</text>
+<rect x="459" y="123" width="134" height="34" class="nofill stroke-line" stroke-width="1"><title>server error /saved, reseed 2: miss</title></rect>
+<text class="value muted" x="526.0" y="144.0" text-anchor="middle">miss</text>
+<rect x="599" y="123" width="134" height="34" class="linefill"><title>server error /saved, archetype mix: hit, page signal</title></rect>
+<text class="value muted" x="666.0" y="144.0" text-anchor="middle">hit, page signal</text>
+<text class="ink" x="164" y="184.0" text-anchor="end">entry removal, total</text>
+<rect x="179" y="163" width="134" height="34" class="linefill"><title>entry removal, total, module 7: hit, page signal</title></rect>
+<text class="value muted" x="246.0" y="184.0" text-anchor="middle">hit, page signal</text>
+<rect x="319" y="163" width="134" height="34" class="linefill"><title>entry removal, total, reseed 1: hit, page signal</title></rect>
+<text class="value muted" x="386.0" y="184.0" text-anchor="middle">hit, page signal</text>
+<rect x="459" y="163" width="134" height="34" class="linefill"><title>entry removal, total, reseed 2: hit, page signal</title></rect>
+<text class="value muted" x="526.0" y="184.0" text-anchor="middle">hit, page signal</text>
+<rect x="599" y="163" width="134" height="34" class="linefill"><title>entry removal, total, archetype mix: hit, page signal</title></rect>
+<text class="value muted" x="666.0" y="184.0" text-anchor="middle">hit, page signal</text>
+</svg>

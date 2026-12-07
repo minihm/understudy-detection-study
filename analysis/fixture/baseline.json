@@ -1,0 +1,18 @@
+{
+  "_note": "Sealed per-pairing baseline. Shares (activation-default, rage_click, rage_click:explorer) with arm seed-baseline-collide, whose seeded finding must still score a HIT because its EVIDENCE names the seeded element. That is the case identity matching would silently turn into a miss. Shape pinned by freeze amendment 1 (2026-10-06): the locus is committed as its sha256, and pairings_with_no_findings is required.",
+  "baseline": [
+    {
+      "pairing_id": "activation-default",
+      "taxonomy_type": "rage_click",
+      "evidence_locus_sha256": "6925209fcc41fe869d082ef0841f3d77f1ebd575f8dd9c4e46ee050c9b2729eb",
+      "_fixture_locus_in_clear": "rage_click:explorer"
+    },
+    {
+      "pairing_id": "activation-default",
+      "taxonomy_type": "findability_gap",
+      "evidence_locus_sha256": "15486b37abb374f051d18b6144500dc7d20cbed764c27b2cea8a3bd79ab9af48",
+      "_fixture_locus_in_clear": "/legacy"
+    }
+  ],
+  "pairings_with_no_findings": []
+}

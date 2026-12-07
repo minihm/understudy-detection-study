@@ -1,0 +1,176 @@
+{
+  "hash_check": {
+    "all_match": true,
+    "mismatches": [],
+    "files": {
+      "analysis/baseline_protocol.json": {
+        "expected": "b090894ecbc2f2b66ccd40c9bd295a8f6aa92c247354193e3af40b1ce7e313b1",
+        "actual": "b090894ecbc2f2b66ccd40c9bd295a8f6aa92c247354193e3af40b1ce7e313b1"
+      },
+      "analysis/check_done_criteria.py": {
+        "expected": "d1270658b009001b84f0e315eabfe2db5be3c280a7c5a1b590621dff7b577c13",
+        "actual": "d1270658b009001b84f0e315eabfe2db5be3c280a7c5a1b590621dff7b577c13"
+      },
+      "analysis/check_engine_join.py": {
+        "expected": "00bbcdbb62b09377a5aa3fbc7c480a8f96a973e66addeba4a88a727eb7eb95c9",
+        "actual": "00bbcdbb62b09377a5aa3fbc7c480a8f96a973e66addeba4a88a727eb7eb95c9"
+      },
+      "analysis/clustered.py": {
+        "expected": "9ff2b244f812757ca8849f47c94d405f6a89717e837e30761069c7279a6d976a",
+        "actual": "9ff2b244f812757ca8849f47c94d405f6a89717e837e30761069c7279a6d976a"
+      },
+      "analysis/detect.py": {
+        "expected": "12a62381ccf0b1637d0e6188b14577a22da8fe5c7b91187a17748c041dca2e5d",
+        "actual": "12a62381ccf0b1637d0e6188b14577a22da8fe5c7b91187a17748c041dca2e5d"
+      },
+      "analysis/export_schema.json": {
+        "expected": "9887f834d3c56d0377d99e43f2e0c9119d4e4d25a95e275e2ebbaf1587231554",
+        "actual": "9887f834d3c56d0377d99e43f2e0c9119d4e4d25a95e275e2ebbaf1587231554"
+      },
+      "analysis/export_study_table.py": {
+        "expected": "548eb0500b437b808546c4a2da1c495916087ee5c92436a85720aa680390089f",
+        "actual": "548eb0500b437b808546c4a2da1c495916087ee5c92436a85720aa680390089f"
+      },
+      "analysis/load_engine.py": {
+        "expected": "ee6328bd4f88725b5b144fc76c17299e216aeaa334f61a7bab2559c5ed7bfdce",
+        "actual": "ee6328bd4f88725b5b144fc76c17299e216aeaa334f61a7bab2559c5ed7bfdce"
+      },
+      "analysis/matching_table.json": {
+        "expected": "9770e95318e85e42201b3be9cb0b3b3ef064b8455aad4a1383cdcdce36b17c23",
+        "actual": "9770e95318e85e42201b3be9cb0b3b3ef064b8455aad4a1383cdcdce36b17c23"
+      },
+      "analysis/metrics_registry.json": {
+        "expected": "4b83d998347325fb6cbd3363e66dc8f6cb4da5c312e3f028b078307d3bef34a0",
+        "actual": "4b83d998347325fb6cbd3363e66dc8f6cb4da5c312e3f028b078307d3bef34a0"
+      },
+      "analysis/normalize.py": {
+        "expected": "47ceb671b78843327ed6e3977436e12d7a1558dd4202c6e42d3027fd54b2c864",
+        "actual": "47ceb671b78843327ed6e3977436e12d7a1558dd4202c6e42d3027fd54b2c864"
+      },
+      "analysis/power.py": {
+        "expected": "602420b7fa90e6d2b479ca0781da2cb79a44f7bc797bfb6386623b3ec3946bc0",
+        "actual": "602420b7fa90e6d2b479ca0781da2cb79a44f7bc797bfb6386623b3ec3946bc0"
+      },
+      "analysis/reach.py": {
+        "expected": "27469f569de0876a5b5193c87008139436feee35903773194b3816478ce6da9b",
+        "actual": "27469f569de0876a5b5193c87008139436feee35903773194b3816478ce6da9b"
+      },
+      "harness/patches/dead_control_home_chip_05.patch": {
+        "expected": "297f7c4815e3966159cdd5fe4d096cf105b83b7af4a52e6240d2b8717fc1be80",
+        "actual": "297f7c4815e3966159cdd5fe4d096cf105b83b7af4a52e6240d2b8717fc1be80"
+      },
+      "harness/patches/dead_control_home_chip_10.patch": {
+        "expected": "8982fd4a8b70a4f202bf584ad6e07e4cb4350a6d18e369880d4c07ef3324145e",
+        "actual": "8982fd4a8b70a4f202bf584ad6e07e4cb4350a6d18e369880d4c07ef3324145e"
+      },
+      "harness/patches/entry_removal_saved_partial.patch": {
+        "expected": "e1cb5c6ee767bcaf23bb5140608e31709d4fbd9f30df263292901e11b6763168",
+        "actual": "e1cb5c6ee767bcaf23bb5140608e31709d4fbd9f30df263292901e11b6763168"
+      },
+      "harness/patches/entry_removal_saved_total.patch": {
+        "expected": "50ab5f4c5f7b8ecf51288e809e1bb11d583590f2c9043f566ffe36c252c4d06e",
+        "actual": "50ab5f4c5f7b8ecf51288e809e1bb11d583590f2c9043f566ffe36c252c4d06e"
+      },
+      "harness/patches/server_error_saved_route.patch": {
+        "expected": "6c66aaddf2dc4e705168dffb0120ba40a183f8f333dff8e407d3e7c20c043b96",
+        "actual": "6c66aaddf2dc4e705168dffb0120ba40a183f8f333dff8e407d3e7c20c043b96"
+      }
+    }
+  },
+  "bootstrap_seed": 20261006,
+  "icc_used": 0.555,
+  "run_ids": [
+    "0b972941-e908-4641-967b-42916fcd6494",
+    "0e49f582-de5e-4ead-92c3-c6c5720259c5",
+    "1b0722b6-0d31-4455-8b73-95c94afc14eb",
+    "222d747b-4aaf-485a-bc8b-818b9d1aeda9",
+    "2de9abb8-bd9e-453d-b48c-80e2dd7d779a",
+    "33de89db-ea12-4317-a628-e567dafac0bc",
+    "3badd851-e665-473e-9fbd-f5957020c2e1",
+    "50d86de7-8e76-4348-a999-ce161ab30e99",
+    "584edd05-63ec-48aa-9779-5f66080d653d",
+    "66531aa5-2e8c-421a-8b99-d0311804adda",
+    "6a893985-58fc-4714-b9f2-13c735d3c56d",
+    "8a6e483b-773a-49ae-8118-c39e8c6f805e",
+    "a4b7b585-0e62-4b1c-bbe4-90d8853a6235",
+    "afcdf5c0-6684-4380-9279-c923b8873ad9",
+    "b99bd034-ecc0-4baf-a09b-389ac9f574e5",
+    "c4d8b2a6-7335-49b8-9a11-2120a1742015",
+    "d2b424fa-35ef-43de-9e9d-b0d3fd8b7961",
+    "d5c781c1-e093-4c70-960b-71bd8228fc1e",
+    "db35023b-9b7f-424a-b846-eec0a917709d",
+    "db74a929-f3ae-457b-8784-c2707eec800a",
+    "e4d45439-6269-43b3-9e71-769463bcd6f7",
+    "ea644d2e-be10-4532-82e5-e6ec59f89747",
+    "ee8aaf2c-880c-4ca5-a6ab-882b1ef53b6b",
+    "eefc9aed-5a5f-4df4-913f-90c12832005a",
+    "ef0e7b96-e05b-4f1b-8dfa-1d422b7df1dd",
+    "f2ac1571-7757-42af-9201-6793a38ab88e",
+    "fb881095-6a0c-4ee6-a660-951a028ee989"
+  ],
+  "invocations": [
+    "analysis/load_engine.py per (arm, pairing) into results/population_<p>/arms.json",
+    "analysis/detect.py --arms results/population_<p> --baseline <population baseline> --sealing-record freeze/baseline_seal.<p>.json",
+    ".venv/bin/python -B analysis/build_m9.py"
+  ],
+  "new_code_sha256": {
+    "analysis/build_m9.py": "6bb38d35c553a174edea23853da9cff5ad39ecced5406e7bce615cdba80d3e8f"
+  },
+  "disclosed_choices": {
+    "per_session_detection": "rage_click defects only (the 2 chip defects): a session is detected when a rage_click finding's evidence.incident_by_session names that session with the defect's element (eid or target name). Per-run verdicts for every other defect. Never averaged (amendment 1 item 8).",
+    "paired_outcomes": "rage_click_present (primary, every pairing), complete_verified (activation-default only; retention-default carries no completion_family_outcome, ruled 2026-10-05), step_count. time_to_completion excluded: undefined for non-completers, which would trip ClusterKeyMismatch on missing data (dry read 09 #15).",
+    "survival_denominator": "module 7 hits at activation-default, the only pairing module 8 runs; a hit survives a population when detect.py scores the same defect a hit in that population's arm (spec 09 output 6).",
+    "rec6_per_finding_path": "per baseline hit, presence in the resampled arm of any finding detect.py matched to that defect with verdict hit; must equal the arm-level count.",
+    "power_curve": "power.py power-at-n and clustered-rate at the realized per-session rage_click detection rate, p0 the control arm's rate on the same element, icc 0.555 (operative, probes/icc_forward_eligible.json), k0 1 (sessions_per_persona 1).",
+    "fpr": "false positives counted per seeded arm against its own population's sealed baseline; no per-session denominator exists for url-level findings, so the figure is a count per run. The control arm's FPR is 0 by construction (spec 09, amendment 1 item 8)."
+  },
+  "survival": {
+    "baseline_hits": [
+      "dead_control_home_chip_05",
+      "dead_control_home_chip_10",
+      "entry_removal_saved_total"
+    ],
+    "tests": 9,
+    "survived_arm_level": 6,
+    "survived_per_finding": 6,
+    "survival_share": 0.6666666666666666,
+    "by_family": {
+      "jitter_reseed": {
+        "survived": 4,
+        "tests": 6
+      },
+      "perturbed_mix": {
+        "survived": 2,
+        "tests": 3
+      }
+    }
+  },
+  "charts_visually_verified": true,
+  "reproducibility": "build_m9.py rerun reproduces every results/*.csv and survival/assertion/icc JSON byte-identically (checked 2026-10-09)",
+  "metrics_registry_check": {
+    "result": "FAIL, disclosed (dry read 09 #11, open)",
+    "in_registry": [
+      "tpr_by_dose",
+      "false_positive_rate",
+      "near_miss_rate",
+      "reach_rate",
+      "detection_rate_given_reached",
+      "sessions_to_80pct_detection",
+      "resampling_survival_share",
+      "baseline_size_by_pairing",
+      "unlocalized_finding_count"
+    ],
+    "not_in_registry": [
+      "paired mean_difference (paired_contrasts.csv)",
+      "achieved_power_at_frozen_n",
+      "budget_limited_share and target data volume (covariates_by_arm.csv)",
+      "per-locus false positive distribution"
+    ]
+  },
+  "notes_for_module_10": [
+    "dead_control_home_chip_10 at activation-default: module 7 detected 9/19 sessions, every resampled population 18/19. The module 7 arm ran with 74 percent L1 cache hits (1,154 of 1,558 decisions) against far fewer in module 8, so the gap is likely the decision cache, not population; state it beside survival.",
+    "DIFF-5 FAIL recorded as a finding (docs/rulings/2026-10-09-diff5-and-module-8.md): partial scope behaves as total.",
+    "dead_control_home_chip_05 at activation-default scored a run-level hit on 1 of 19 sessions; its achieved power at n 19 is 0.18."
+  ],
+  "module_9_stop_condition": "not triggered: every frozen hash matched, no frozen code errored, and every completed arm has a verdict."
+}

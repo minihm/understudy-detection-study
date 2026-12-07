@@ -1,0 +1,6 @@
+arm_id,pairing_id,finding_id,taxonomy_type,evidence_locus,normalized_locus
+dead_control_home_chip_05__rs_reseed_2@activation-default,activation-default,73862810-e1b2-5581-a0cb-01ceaa9c731a,findability_gap,/itinerary,/itinerary
+dead_control_home_chip_05__rs_reseed_2@activation-default,activation-default,ea06ddca-fad6-546d-bea3-887155a77081,findability_gap,/session,/session
+server_error_saved_route__rs_reseed_2@activation-default,activation-default,2093812c-94b9-503f-aa16-34d2a6c00ff7,rage_click,rage_click:confident_power_user,
+server_error_saved_route__rs_reseed_2@activation-default,activation-default,73862810-e1b2-5581-a0cb-01ceaa9c731a,findability_gap,/itinerary,/itinerary
+server_error_saved_route__rs_reseed_2@activation-default,activation-default,ea06ddca-fad6-546d-bea3-887155a77081,findability_gap,/session,/session

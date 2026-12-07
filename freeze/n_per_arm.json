@@ -1,0 +1,706 @@
+{
+  "_module": "06, freeze output 4, n per arm (frozen item, n per arm)",
+  "_governing": "spec 06, 2026-10-04 amendment block (rulings on escalations 005 and 006)",
+  "n_is_not_a_budget_lever": "Set by the power analysis on measured ICC and measured reach. If unaffordable, fewer defects at proper n, never this set underpowered.",
+  "sessions_per_persona": {
+    "value": 1,
+    "applies_to": "every arm and every pairing",
+    "why": "module 0's coverage run already estimated the ICC at m 3; the paired contrast is defined at 1 session per persona under the shared run seed; raising m raises k0 and the design effect of every within-arm rate; the retention validator refuses more (spec-change 105)."
+  },
+  "per_pairing": {
+    "activation-default": {
+      "n": 19,
+      "derivation": {
+        "reaching_sessions_needed_at_p1_0.40": 15,
+        "min_route_level_reach": 0.8533,
+        "n_from_reach": 18,
+        "partial_reach_contrast": {
+          "p0_control_arrival": 0.8533,
+          "p1_partial_arrival_assumed_k_over_N": 0.4266,
+          "trace": {
+            "mode": "clustered_rate",
+            "p0": 0.8533,
+            "p1": 0.42665,
+            "alpha": 0.05,
+            "power": 0.8,
+            "n_sessions_per_arm_iid": 19,
+            "icc": 0.555,
+            "k0": 1.0,
+            "design_effect": 1.0,
+            "n_sessions_per_arm": 19,
+            "_note": "design_effect is 1 + (k0 - 1) * icc with the caller's own k0. At k0 1.0 it is 1.0 and this reduces to the independent-sample size, which is the correct answer for a within-arm rate at 1 session per persona."
+          }
+        },
+        "rule": "n = max(ceil(15 / lowest reach among the pairing's defects), partial's reach-contrast n); uniform within the pairing"
+      },
+      "achieved_power_at_frozen_n": {
+        "detection_given_reach_p1_0.40": {
+          "power": 0.9042275195785461,
+          "n_sessions": 16,
+          "n_effective": 16.0,
+          "icc": 0.555,
+          "k0": 1.0,
+          "design_effect": 1.0
+        },
+        "partial_reach_contrast": {
+          "power": 0.8639490728414887,
+          "n_sessions": 19,
+          "n_effective": 19.0,
+          "icc": 0.555,
+          "k0": 1.0,
+          "design_effect": 1.0
+        }
+      }
+    },
+    "retention-default": {
+      "n": 17,
+      "derivation": {
+        "reaching_sessions_needed_at_p1_0.40": 15,
+        "min_route_level_reach": 0.92,
+        "n_from_reach": 17,
+        "partial_reach_contrast": {
+          "p0_control_arrival": 0.92,
+          "p1_partial_arrival_assumed_k_over_N": 0.46,
+          "trace": {
+            "mode": "clustered_rate",
+            "p0": 0.92,
+            "p1": 0.46,
+            "alpha": 0.05,
+            "power": 0.8,
+            "n_sessions_per_arm_iid": 15,
+            "icc": 0.555,
+            "k0": 1.0,
+            "design_effect": 1.0,
+            "n_sessions_per_arm": 15,
+            "_note": "design_effect is 1 + (k0 - 1) * icc with the caller's own k0. At k0 1.0 it is 1.0 and this reduces to the independent-sample size, which is the correct answer for a within-arm rate at 1 session per persona."
+          }
+        },
+        "rule": "n = max(ceil(15 / lowest reach among the pairing's defects), partial's reach-contrast n); uniform within the pairing"
+      },
+      "achieved_power_at_frozen_n": {
+        "detection_given_reach_p1_0.40": {
+          "power": 0.9042275195785461,
+          "n_sessions": 16,
+          "n_effective": 16.0,
+          "icc": 0.555,
+          "k0": 1.0,
+          "design_effect": 1.0
+        },
+        "partial_reach_contrast": {
+          "power": 0.9165762665002303,
+          "n_sessions": 17,
+          "n_effective": 17.0,
+          "icc": 0.555,
+          "k0": 1.0,
+          "design_effect": 1.0
+        }
+      }
+    }
+  },
+  "arms": [
+    {
+      "arm_id": "control",
+      "pairing_id": "activation-default",
+      "module": 7,
+      "n": 19,
+      "population_n": 19,
+      "sessions_per_persona": 1,
+      "run_seed": 42,
+      "build_seed": null,
+      "archetype_ids": [
+        "confident_power_user",
+        "first_time_novice",
+        "low_tech_literacy_user"
+      ],
+      "resample_family": null
+    },
+    {
+      "arm_id": "dead_control_home_chip_05",
+      "pairing_id": "activation-default",
+      "module": 7,
+      "n": 19,
+      "population_n": 19,
+      "sessions_per_persona": 1,
+      "run_seed": 42,
+      "build_seed": 1006,
+      "archetype_ids": [
+        "confident_power_user",
+        "first_time_novice",
+        "low_tech_literacy_user"
+      ],
+      "resample_family": null
+    },
+    {
+      "arm_id": "dead_control_home_chip_10",
+      "pairing_id": "activation-default",
+      "module": 7,
+      "n": 19,
+      "population_n": 19,
+      "sessions_per_persona": 1,
+      "run_seed": 42,
+      "build_seed": 1007,
+      "archetype_ids": [
+        "confident_power_user",
+        "first_time_novice",
+        "low_tech_literacy_user"
+      ],
+      "resample_family": null
+    },
+    {
+      "arm_id": "server_error_saved_route",
+      "pairing_id": "activation-default",
+      "module": 7,
+      "n": 19,
+      "population_n": 19,
+      "sessions_per_persona": 1,
+      "run_seed": 42,
+      "build_seed": 1001,
+      "archetype_ids": [
+        "confident_power_user",
+        "first_time_novice",
+        "low_tech_literacy_user"
+      ],
+      "resample_family": null
+    },
+    {
+      "arm_id": "entry_removal_saved_total",
+      "pairing_id": "activation-default",
+      "module": 7,
+      "n": 19,
+      "population_n": 19,
+      "sessions_per_persona": 1,
+      "run_seed": 42,
+      "build_seed": 1003,
+      "archetype_ids": [
+        "confident_power_user",
+        "first_time_novice",
+        "low_tech_literacy_user"
+      ],
+      "resample_family": null
+    },
+    {
+      "arm_id": "entry_removal_saved_partial",
+      "pairing_id": "activation-default",
+      "module": 7,
+      "n": 19,
+      "population_n": 19,
+      "sessions_per_persona": 1,
+      "run_seed": 42,
+      "build_seed": 1004,
+      "archetype_ids": [
+        "confident_power_user",
+        "first_time_novice",
+        "low_tech_literacy_user"
+      ],
+      "resample_family": null
+    },
+    {
+      "arm_id": "control",
+      "pairing_id": "retention-default",
+      "module": 7,
+      "n": 17,
+      "population_n": 17,
+      "sessions_per_persona": 1,
+      "run_seed": 42,
+      "build_seed": null,
+      "archetype_ids": [
+        "confident_power_user",
+        "first_time_novice",
+        "low_tech_literacy_user"
+      ],
+      "resample_family": null
+    },
+    {
+      "arm_id": "dead_control_home_chip_05",
+      "pairing_id": "retention-default",
+      "module": 7,
+      "n": 17,
+      "population_n": 17,
+      "sessions_per_persona": 1,
+      "run_seed": 42,
+      "build_seed": 1006,
+      "archetype_ids": [
+        "confident_power_user",
+        "first_time_novice",
+        "low_tech_literacy_user"
+      ],
+      "resample_family": null
+    },
+    {
+      "arm_id": "dead_control_home_chip_10",
+      "pairing_id": "retention-default",
+      "module": 7,
+      "n": 17,
+      "population_n": 17,
+      "sessions_per_persona": 1,
+      "run_seed": 42,
+      "build_seed": 1007,
+      "archetype_ids": [
+        "confident_power_user",
+        "first_time_novice",
+        "low_tech_literacy_user"
+      ],
+      "resample_family": null
+    },
+    {
+      "arm_id": "server_error_saved_route",
+      "pairing_id": "retention-default",
+      "module": 7,
+      "n": 17,
+      "population_n": 17,
+      "sessions_per_persona": 1,
+      "run_seed": 42,
+      "build_seed": 1001,
+      "archetype_ids": [
+        "confident_power_user",
+        "first_time_novice",
+        "low_tech_literacy_user"
+      ],
+      "resample_family": null
+    },
+    {
+      "arm_id": "entry_removal_saved_total",
+      "pairing_id": "retention-default",
+      "module": 7,
+      "n": 17,
+      "population_n": 17,
+      "sessions_per_persona": 1,
+      "run_seed": 42,
+      "build_seed": 1003,
+      "archetype_ids": [
+        "confident_power_user",
+        "first_time_novice",
+        "low_tech_literacy_user"
+      ],
+      "resample_family": null
+    },
+    {
+      "arm_id": "entry_removal_saved_partial",
+      "pairing_id": "retention-default",
+      "module": 7,
+      "n": 17,
+      "population_n": 17,
+      "sessions_per_persona": 1,
+      "run_seed": 42,
+      "build_seed": 1004,
+      "archetype_ids": [
+        "confident_power_user",
+        "first_time_novice",
+        "low_tech_literacy_user"
+      ],
+      "resample_family": null
+    },
+    {
+      "arm_id": "control__rs_reseed_1",
+      "pairing_id": "activation-default",
+      "module": 8,
+      "n": 19,
+      "population_n": 19,
+      "sessions_per_persona": 1,
+      "run_seed": 4201,
+      "build_seed": null,
+      "archetype_ids": [
+        "confident_power_user",
+        "first_time_novice",
+        "low_tech_literacy_user"
+      ],
+      "resample_family": "jitter_reseed"
+    },
+    {
+      "arm_id": "control__rs_reseed_2",
+      "pairing_id": "activation-default",
+      "module": 8,
+      "n": 19,
+      "population_n": 19,
+      "sessions_per_persona": 1,
+      "run_seed": 4202,
+      "build_seed": null,
+      "archetype_ids": [
+        "confident_power_user",
+        "first_time_novice",
+        "low_tech_literacy_user"
+      ],
+      "resample_family": "jitter_reseed"
+    },
+    {
+      "arm_id": "control__rs_mix",
+      "pairing_id": "activation-default",
+      "module": 8,
+      "n": 19,
+      "population_n": 19,
+      "sessions_per_persona": 1,
+      "run_seed": 42,
+      "build_seed": null,
+      "archetype_ids": [
+        "skeptical_evaluator",
+        "first_time_novice",
+        "low_tech_literacy_user"
+      ],
+      "resample_family": "perturbed_mix"
+    },
+    {
+      "arm_id": "dead_control_home_chip_05__rs_reseed_1",
+      "pairing_id": "activation-default",
+      "module": 8,
+      "n": 19,
+      "population_n": 19,
+      "sessions_per_persona": 1,
+      "run_seed": 4201,
+      "build_seed": 1006,
+      "archetype_ids": [
+        "confident_power_user",
+        "first_time_novice",
+        "low_tech_literacy_user"
+      ],
+      "resample_family": "jitter_reseed"
+    },
+    {
+      "arm_id": "dead_control_home_chip_05__rs_reseed_2",
+      "pairing_id": "activation-default",
+      "module": 8,
+      "n": 19,
+      "population_n": 19,
+      "sessions_per_persona": 1,
+      "run_seed": 4202,
+      "build_seed": 1006,
+      "archetype_ids": [
+        "confident_power_user",
+        "first_time_novice",
+        "low_tech_literacy_user"
+      ],
+      "resample_family": "jitter_reseed"
+    },
+    {
+      "arm_id": "dead_control_home_chip_05__rs_mix",
+      "pairing_id": "activation-default",
+      "module": 8,
+      "n": 19,
+      "population_n": 19,
+      "sessions_per_persona": 1,
+      "run_seed": 42,
+      "build_seed": 1006,
+      "archetype_ids": [
+        "skeptical_evaluator",
+        "first_time_novice",
+        "low_tech_literacy_user"
+      ],
+      "resample_family": "perturbed_mix"
+    },
+    {
+      "arm_id": "dead_control_home_chip_10__rs_reseed_1",
+      "pairing_id": "activation-default",
+      "module": 8,
+      "n": 19,
+      "population_n": 19,
+      "sessions_per_persona": 1,
+      "run_seed": 4201,
+      "build_seed": 1007,
+      "archetype_ids": [
+        "confident_power_user",
+        "first_time_novice",
+        "low_tech_literacy_user"
+      ],
+      "resample_family": "jitter_reseed"
+    },
+    {
+      "arm_id": "dead_control_home_chip_10__rs_reseed_2",
+      "pairing_id": "activation-default",
+      "module": 8,
+      "n": 19,
+      "population_n": 19,
+      "sessions_per_persona": 1,
+      "run_seed": 4202,
+      "build_seed": 1007,
+      "archetype_ids": [
+        "confident_power_user",
+        "first_time_novice",
+        "low_tech_literacy_user"
+      ],
+      "resample_family": "jitter_reseed"
+    },
+    {
+      "arm_id": "dead_control_home_chip_10__rs_mix",
+      "pairing_id": "activation-default",
+      "module": 8,
+      "n": 19,
+      "population_n": 19,
+      "sessions_per_persona": 1,
+      "run_seed": 42,
+      "build_seed": 1007,
+      "archetype_ids": [
+        "skeptical_evaluator",
+        "first_time_novice",
+        "low_tech_literacy_user"
+      ],
+      "resample_family": "perturbed_mix"
+    },
+    {
+      "arm_id": "server_error_saved_route__rs_reseed_1",
+      "pairing_id": "activation-default",
+      "module": 8,
+      "n": 19,
+      "population_n": 19,
+      "sessions_per_persona": 1,
+      "run_seed": 4201,
+      "build_seed": 1001,
+      "archetype_ids": [
+        "confident_power_user",
+        "first_time_novice",
+        "low_tech_literacy_user"
+      ],
+      "resample_family": "jitter_reseed"
+    },
+    {
+      "arm_id": "server_error_saved_route__rs_reseed_2",
+      "pairing_id": "activation-default",
+      "module": 8,
+      "n": 19,
+      "population_n": 19,
+      "sessions_per_persona": 1,
+      "run_seed": 4202,
+      "build_seed": 1001,
+      "archetype_ids": [
+        "confident_power_user",
+        "first_time_novice",
+        "low_tech_literacy_user"
+      ],
+      "resample_family": "jitter_reseed"
+    },
+    {
+      "arm_id": "server_error_saved_route__rs_mix",
+      "pairing_id": "activation-default",
+      "module": 8,
+      "n": 19,
+      "population_n": 19,
+      "sessions_per_persona": 1,
+      "run_seed": 42,
+      "build_seed": 1001,
+      "archetype_ids": [
+        "skeptical_evaluator",
+        "first_time_novice",
+        "low_tech_literacy_user"
+      ],
+      "resample_family": "perturbed_mix"
+    },
+    {
+      "arm_id": "entry_removal_saved_total__rs_reseed_1",
+      "pairing_id": "activation-default",
+      "module": 8,
+      "n": 19,
+      "population_n": 19,
+      "sessions_per_persona": 1,
+      "run_seed": 4201,
+      "build_seed": 1003,
+      "archetype_ids": [
+        "confident_power_user",
+        "first_time_novice",
+        "low_tech_literacy_user"
+      ],
+      "resample_family": "jitter_reseed"
+    },
+    {
+      "arm_id": "entry_removal_saved_total__rs_reseed_2",
+      "pairing_id": "activation-default",
+      "module": 8,
+      "n": 19,
+      "population_n": 19,
+      "sessions_per_persona": 1,
+      "run_seed": 4202,
+      "build_seed": 1003,
+      "archetype_ids": [
+        "confident_power_user",
+        "first_time_novice",
+        "low_tech_literacy_user"
+      ],
+      "resample_family": "jitter_reseed"
+    },
+    {
+      "arm_id": "entry_removal_saved_total__rs_mix",
+      "pairing_id": "activation-default",
+      "module": 8,
+      "n": 19,
+      "population_n": 19,
+      "sessions_per_persona": 1,
+      "run_seed": 42,
+      "build_seed": 1003,
+      "archetype_ids": [
+        "skeptical_evaluator",
+        "first_time_novice",
+        "low_tech_literacy_user"
+      ],
+      "resample_family": "perturbed_mix"
+    },
+    {
+      "arm_id": "entry_removal_saved_partial__rs_reseed_1",
+      "pairing_id": "activation-default",
+      "module": 8,
+      "n": 19,
+      "population_n": 19,
+      "sessions_per_persona": 1,
+      "run_seed": 4201,
+      "build_seed": 1004,
+      "archetype_ids": [
+        "confident_power_user",
+        "first_time_novice",
+        "low_tech_literacy_user"
+      ],
+      "resample_family": "jitter_reseed"
+    },
+    {
+      "arm_id": "entry_removal_saved_partial__rs_reseed_2",
+      "pairing_id": "activation-default",
+      "module": 8,
+      "n": 19,
+      "population_n": 19,
+      "sessions_per_persona": 1,
+      "run_seed": 4202,
+      "build_seed": 1004,
+      "archetype_ids": [
+        "confident_power_user",
+        "first_time_novice",
+        "low_tech_literacy_user"
+      ],
+      "resample_family": "jitter_reseed"
+    },
+    {
+      "arm_id": "entry_removal_saved_partial__rs_mix",
+      "pairing_id": "activation-default",
+      "module": 8,
+      "n": 19,
+      "population_n": 19,
+      "sessions_per_persona": 1,
+      "run_seed": 42,
+      "build_seed": 1004,
+      "archetype_ids": [
+        "skeptical_evaluator",
+        "first_time_novice",
+        "low_tech_literacy_user"
+      ],
+      "resample_family": "perturbed_mix"
+    }
+  ],
+  "seed_plan": {
+    "detection_run_seed": {
+      "activation-default": 42,
+      "retention-default": 42,
+      "rule": "within a pairing every module 7 arm (control and seeded) carries this seed, so the same individuals appear in every arm; module 7 validates every config against this before the first arm (SeedPlanViolation)"
+    },
+    "build_seed": {
+      "rule": "1000 + seed_slot, shared across a defect's pairings and reused by its resampling arms; delivered by inject.py apply --seed and verified in the served bundle (ID-8)",
+      "values": {
+        "dead_control_home_chip_05": 1006,
+        "dead_control_home_chip_10": 1007,
+        "server_error_saved_route": 1001,
+        "entry_removal_saved_total": 1003,
+        "entry_removal_saved_partial": 1004
+      }
+    },
+    "resampling_run_seeds": {
+      "rs_reseed_1": 4201,
+      "rs_reseed_2": 4202,
+      "rs_mix": 42,
+      "_rs_mix_note": "the mix arm keeps run seed 42 so it varies the archetype mix only; reseed arms vary the seed only. Chosen in module 6 where no ruling names it; reported to the founder before the freeze."
+    },
+    "resampling_plan": "freeze/resampling_plan.json"
+  },
+  "power": {
+    "alpha_two_sided": 0.05,
+    "power": 0.8,
+    "icc_branch": "low, by its operative condition: sessions_per_persona 1 gives a within-arm design effect of 1.00, so the effective sample size does not collapse (ruling on escalation 004, item 2)",
+    "substrate_icc": {
+      "outcome": "rage_click_present (primary), sessions within personas",
+      "estimator": "one-way random-effects ANOVA, Donner-Koval correction, Fisher's k0 (analysis/clustered.py icc_oneway)",
+      "forward_eligible": {
+        "icc": 0.555367,
+        "k0": 3.0,
+        "design_effect": 2.110734,
+        "n_clusters": 100
+      },
+      "as_measured_incl_ab_pair": {
+        "icc": 0.618915001847168,
+        "k0": 3.0,
+        "design_effect": 2.237830003694336,
+        "n_clusters": 150
+      },
+      "corrected_vs_uncorrected": {
+        "icc_corrected": 0.618915001847168,
+        "icc_uncorrected": 0.618915001847168,
+        "estimates_diverge": false
+      },
+      "operative_icc": 0.555
+    },
+    "k0_by_quantity": {
+      "within_arm_rate": {
+        "k0": 1.0,
+        "design_effect": 1.0
+      },
+      "pooled_across_A_arms_sharing_a_seed": {
+        "k0": "A",
+        "design_effect": "1 + (A - 1) * 0.555, e.g. 2.665 at A 4"
+      },
+      "paired_contrast": {
+        "k0": null,
+        "design_effect": null,
+        "why": "differencing removes the between-persona component"
+      },
+      "module_0_coverage_structure": {
+        "k0": 3.0,
+        "design_effect": 2.110734
+      }
+    },
+    "trace_clustered_rate_governing": {
+      "mode": "clustered_rate",
+      "p0": 0.0,
+      "p1": 0.4,
+      "alpha": 0.05,
+      "power": 0.8,
+      "n_sessions_per_arm_iid": 15,
+      "icc": 0.555,
+      "k0": 1.0,
+      "design_effect": 1.0,
+      "n_sessions_per_arm": 15,
+      "_note": "design_effect is 1 + (k0 - 1) * icc with the caller's own k0. At k0 1.0 it is 1.0 and this reduces to the independent-sample size, which is the correct answer for a within-arm rate at 1 session per persona."
+    },
+    "trace_clustered_rate_uncorrected_icc": {
+      "mode": "clustered_rate",
+      "p0": 0.0,
+      "p1": 0.4,
+      "alpha": 0.05,
+      "power": 0.8,
+      "n_sessions_per_arm_iid": 15,
+      "icc": 0.618915001847168,
+      "k0": 1.0,
+      "design_effect": 1.0,
+      "n_sessions_per_arm": 15,
+      "_note": "design_effect is 1 + (k0 - 1) * icc with the caller's own k0. At k0 1.0 it is 1.0 and this reduces to the independent-sample size, which is the correct answer for a within-arm rate at 1 session per persona."
+    },
+    "trace_paired_contrast": {
+      "mode": "paired_contrast",
+      "delta": 0.4,
+      "sd": 0.34641016151377546,
+      "rho": 0.0,
+      "alpha": 0.05,
+      "power": 0.8,
+      "variance_of_difference": 0.24,
+      "n_personas": 12,
+      "design_effect": null,
+      "_note": "no design effect applies. Differencing removes the between-persona component, so a higher rho REDUCES the variance of the difference and increases precision.",
+      "_inputs": "delta 0.40 (p1 0.40 against a control constant at 0), rho 0, sd^2 = p1(1 - p1)/2"
+    },
+    "which_governs": "The clustered-rate function governs: it needs 15 reaching sessions against the paired contrast's 12 personas. The difference is stated: the paired contrast alone would have allowed n 12 reaching sessions.",
+    "p1_basis": "0.40 assumed detection probability given reach for defects with no computable ceiling (ruling on escalation 004, item 3); the series ceiling per session is 0.629 / 0.512 at 0.50 and 1.00 at 1.00, both above 0.40"
+  },
+  "cost_projection": {
+    "per_session_ceiling_usd": 0.25,
+    "module_7_sessions": 216,
+    "module_7_projected_usd": 54.0,
+    "module_7_budget_usd": 55.0,
+    "module_8_sessions": 342,
+    "module_8_projected_usd": 85.5,
+    "module_8_budget_usd": 86.0,
+    "budget_ceiling_usd": 141.0,
+    "projected_total_usd": 139.5,
+    "at_or_under_ceiling": true,
+    "measured_per_arm_extrapolation": "freeze/cost_rehearsal.json"
+  }
+}

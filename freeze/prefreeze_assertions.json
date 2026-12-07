@@ -1,0 +1,442 @@
+{
+  "_module": "06, pre-freeze step 2",
+  "_written": "2026-10-04",
+  "_rule": "an assertion that cannot be evaluated is a FAIL, never a skip; text and owner_on_fail as design/assertions.json states them",
+  "results": [
+    {
+      "id": "CAL-6",
+      "result": "PASS",
+      "assert": "Each defect's frozen max_steps is at least that defect's own p90 step depth plus the stated margin, and every arm exercising one defect uses byte-identical budgets.",
+      "owner_on_fail": "module 6",
+      "evaluated_by": "finish.py static",
+      "detail": {
+        "pass": true,
+        "per_defect": [
+          {
+            "defect_id": "dead_control_home_chip_05",
+            "max_p90": 70.0,
+            "margin": 10,
+            "max_steps": 82,
+            "pass": true
+          },
+          {
+            "defect_id": "dead_control_home_chip_10",
+            "max_p90": 70.0,
+            "margin": 10,
+            "max_steps": 82,
+            "pass": true
+          },
+          {
+            "defect_id": "server_error_saved_route",
+            "max_p90": 72.0,
+            "margin": 10,
+            "max_steps": 82,
+            "pass": true
+          },
+          {
+            "defect_id": "entry_removal_saved_total",
+            "max_p90": 72.0,
+            "margin": 10,
+            "max_steps": 82,
+            "pass": true
+          },
+          {
+            "defect_id": "entry_removal_saved_partial",
+            "max_p90": 72.0,
+            "margin": 10,
+            "max_steps": 82,
+            "pass": true
+          }
+        ],
+        "byte_identical_budgets": {
+          "source": "freeze/session_budgets.json one_budget_for_every_arm, which every arm of every defect uses, and the 12 rehearsal configs cloned from it",
+          "distinct_session_limits_in_configs": 1,
+          "pass": true
+        }
+      }
+    },
+    {
+      "id": "CAL-7",
+      "result": "PASS",
+      "assert": "The frozen StateGraph's graph_version and sha256 match the manifest, its crawl reported unvisited_frontier 0, and 2 independent crawls of the same build agree on node set and control surface.",
+      "owner_on_fail": "module 6",
+      "evaluated_by": "finish.py static",
+      "detail": {
+        "graph_version_and_sha256_match_manifest": true,
+        "unvisited_frontier_0": {
+          "pass": true,
+          "evidence": "the engine prints unvisited_frontier only when nonzero and stores no counter; checked from the graph instead: every edge destination is a visited node (no discovered-but-unvisited state), and the crawl provenance records v5 as not truncated at 234 s against a 1,200,000 ms cap",
+          "edge_destinations_not_in_node_set": []
+        },
+        "second_independent_crawl": {
+          "crawl": "probes/harness/harness-baseline.duckdb, 2026-09-27, same clean target commit 24926fd and same crawl config as v5 (crawl-v5.json with graph_version and db path changed)",
+          "node_set_equal": true,
+          "control_surface_equal": true,
+          "edge_set_equal": true,
+          "control_surface_definition": "set of (src state, action), as tools/verify_revert_crawl.py defines it"
+        },
+        "edges_48_vs_49_resolved": "the crawl printed 'edges recorded: 49' = len(delta.edges), the in-memory list, which appends 1 edge per action taken; sg_edges has PRIMARY KEY (graph_version, src, dst, role, action) and the store writes with INSERT OR REPLACE, so 1 action recorded twice collapses to 48 rows (engine sim/cartographer/crawler.py 404, store.py 18-21 and 59, cli/main.py 233). 48 is the graph.",
+        "pass": true
+      }
+    },
+    {
+      "id": "ID-1",
+      "result": "PASS",
+      "assert": "Every seeded defect in the arm maps to a DISTINCT finding_id. For each pair of defects in one arm, uuid5(app_id, taxonomy_type, evidence_locus) differs.",
+      "owner_on_fail": "module 6, arm plan",
+      "evaluated_by": "finish.py static",
+      "detail": {
+        "pass": true,
+        "app_id": "travel-intel",
+        "finding_id_rule": "uuid5(NAMESPACE_URL, f'{app_id}:{taxonomy_type}:{evidence_locus}'), engine sim/analysis/findings.py 141",
+        "per_arm": [
+          {
+            "arm_id": "control",
+            "defects": [],
+            "pairs_checked": 0,
+            "collisions": []
+          },
+          {
+            "arm_id": "dead_control_home_chip_05",
+            "defects": [
+              "dead_control_home_chip_05"
+            ],
+            "pairs_checked": 0,
+            "collisions": []
+          },
+          {
+            "arm_id": "dead_control_home_chip_10",
+            "defects": [
+              "dead_control_home_chip_10"
+            ],
+            "pairs_checked": 0,
+            "collisions": []
+          },
+          {
+            "arm_id": "server_error_saved_route",
+            "defects": [
+              "server_error_saved_route"
+            ],
+            "pairs_checked": 0,
+            "collisions": []
+          },
+          {
+            "arm_id": "entry_removal_saved_total",
+            "defects": [
+              "entry_removal_saved_total"
+            ],
+            "pairs_checked": 0,
+            "collisions": []
+          },
+          {
+            "arm_id": "entry_removal_saved_partial",
+            "defects": [
+              "entry_removal_saved_partial"
+            ],
+            "pairs_checked": 0,
+            "collisions": []
+          },
+          {
+            "arm_id": "dead_control_home_chip_05__rs_reseed_1",
+            "defects": [
+              "dead_control_home_chip_05"
+            ],
+            "pairs_checked": 0,
+            "collisions": []
+          },
+          {
+            "arm_id": "dead_control_home_chip_05__rs_reseed_2",
+            "defects": [
+              "dead_control_home_chip_05"
+            ],
+            "pairs_checked": 0,
+            "collisions": []
+          },
+          {
+            "arm_id": "dead_control_home_chip_05__rs_mix",
+            "defects": [
+              "dead_control_home_chip_05"
+            ],
+            "pairs_checked": 0,
+            "collisions": []
+          },
+          {
+            "arm_id": "dead_control_home_chip_10__rs_reseed_1",
+            "defects": [
+              "dead_control_home_chip_10"
+            ],
+            "pairs_checked": 0,
+            "collisions": []
+          },
+          {
+            "arm_id": "dead_control_home_chip_10__rs_reseed_2",
+            "defects": [
+              "dead_control_home_chip_10"
+            ],
+            "pairs_checked": 0,
+            "collisions": []
+          },
+          {
+            "arm_id": "dead_control_home_chip_10__rs_mix",
+            "defects": [
+              "dead_control_home_chip_10"
+            ],
+            "pairs_checked": 0,
+            "collisions": []
+          },
+          {
+            "arm_id": "server_error_saved_route__rs_reseed_1",
+            "defects": [
+              "server_error_saved_route"
+            ],
+            "pairs_checked": 0,
+            "collisions": []
+          },
+          {
+            "arm_id": "server_error_saved_route__rs_reseed_2",
+            "defects": [
+              "server_error_saved_route"
+            ],
+            "pairs_checked": 0,
+            "collisions": []
+          },
+          {
+            "arm_id": "server_error_saved_route__rs_mix",
+            "defects": [
+              "server_error_saved_route"
+            ],
+            "pairs_checked": 0,
+            "collisions": []
+          },
+          {
+            "arm_id": "entry_removal_saved_total__rs_reseed_1",
+            "defects": [
+              "entry_removal_saved_total"
+            ],
+            "pairs_checked": 0,
+            "collisions": []
+          },
+          {
+            "arm_id": "entry_removal_saved_total__rs_reseed_2",
+            "defects": [
+              "entry_removal_saved_total"
+            ],
+            "pairs_checked": 0,
+            "collisions": []
+          },
+          {
+            "arm_id": "entry_removal_saved_total__rs_mix",
+            "defects": [
+              "entry_removal_saved_total"
+            ],
+            "pairs_checked": 0,
+            "collisions": []
+          },
+          {
+            "arm_id": "entry_removal_saved_partial__rs_reseed_1",
+            "defects": [
+              "entry_removal_saved_partial"
+            ],
+            "pairs_checked": 0,
+            "collisions": []
+          },
+          {
+            "arm_id": "entry_removal_saved_partial__rs_reseed_2",
+            "defects": [
+              "entry_removal_saved_partial"
+            ],
+            "pairs_checked": 0,
+            "collisions": []
+          },
+          {
+            "arm_id": "entry_removal_saved_partial__rs_mix",
+            "defects": [
+              "entry_removal_saved_partial"
+            ],
+            "pairs_checked": 0,
+            "collisions": []
+          }
+        ],
+        "per_defect_expected_ids": {
+          "dead_control_home_chip_05": {
+            "rage_click": {
+              "evidence_locus": "no location in the locus (rage_click:<segment>, funnel:<segment>:<outcome>)",
+              "finding_id": null
+            },
+            "confusion_topology": {
+              "evidence_locus": "confusion:/",
+              "finding_id": "4deed6db-454c-5bff-9054-76ea1f4b5205"
+            },
+            "funnel_segment_deviation": {
+              "evidence_locus": "no location in the locus (rage_click:<segment>, funnel:<segment>:<outcome>)",
+              "finding_id": null
+            }
+          },
+          "dead_control_home_chip_10": {
+            "rage_click": {
+              "evidence_locus": "no location in the locus (rage_click:<segment>, funnel:<segment>:<outcome>)",
+              "finding_id": null
+            },
+            "confusion_topology": {
+              "evidence_locus": "confusion:/",
+              "finding_id": "4deed6db-454c-5bff-9054-76ea1f4b5205"
+            },
+            "funnel_segment_deviation": {
+              "evidence_locus": "no location in the locus (rage_click:<segment>, funnel:<segment>:<outcome>)",
+              "finding_id": null
+            }
+          },
+          "server_error_saved_route": {
+            "confusion_topology": {
+              "evidence_locus": "confusion:/saved",
+              "finding_id": "f4dc3d71-f5dd-5558-86e0-e11823787c95"
+            },
+            "funnel_segment_deviation": {
+              "evidence_locus": "no location in the locus (rage_click:<segment>, funnel:<segment>:<outcome>)",
+              "finding_id": null
+            }
+          },
+          "entry_removal_saved_total": {
+            "findability_gap": {
+              "evidence_locus": "/saved",
+              "finding_id": "1da22eeb-24ff-537c-a656-8130f3190d2e"
+            },
+            "funnel_segment_deviation": {
+              "evidence_locus": "no location in the locus (rage_click:<segment>, funnel:<segment>:<outcome>)",
+              "finding_id": null
+            }
+          },
+          "entry_removal_saved_partial": {
+            "funnel_segment_deviation": {
+              "evidence_locus": "no location in the locus (rage_click:<segment>, funnel:<segment>:<outcome>)",
+              "finding_id": null
+            }
+          }
+        },
+        "reading": "every arm holds exactly 1 seeded defect (pairing_plan.json arm_composition_rule), so no 2 defects share an arm; the same-class pairs that would collide (the series at /, total and partial at /saved) are each in separate arms by construction. The pairing plan's same_class_locus_check records the same.",
+        "same_class_locus_check_all_pass": true
+      }
+    },
+    {
+      "id": "ID-5",
+      "result": "PASS",
+      "assert": "No 2 distinct url_patterns in the frozen StateGraph share a state_id, and no 2 defect loci normalize to the same string unless the defect set declares them the same site.",
+      "owner_on_fail": "module 4, matching_table",
+      "evaluated_by": "finish.py static",
+      "detail": {
+        "pass": true,
+        "stategraph_state_ids_shared_by_distinct_url_patterns": {},
+        "defect_locus_key": "the defect's location, (normalize_locus(url_path), normalize_element(element) or the (route) sentinel)",
+        "collisions": [
+          {
+            "locus": [
+              "/",
+              "77f79eb5"
+            ],
+            "defects": [
+              "dead_control_home_chip_05",
+              "dead_control_home_chip_10"
+            ],
+            "same_site_group": "home_chip_series",
+            "declared": true
+          },
+          {
+            "locus": [
+              "/saved",
+              "e0272bb3"
+            ],
+            "defects": [
+              "entry_removal_saved_total",
+              "entry_removal_saved_partial"
+            ],
+            "same_site_group": "saved_nav_entry_scope",
+            "declared": true
+          }
+        ],
+        "for_information_url_path_only": {
+          "/": [
+            "dead_control_home_chip_05",
+            "dead_control_home_chip_10"
+          ],
+          "/saved": [
+            "server_error_saved_route",
+            "entry_removal_saved_total",
+            "entry_removal_saved_partial"
+          ]
+        },
+        "note": "server_error_saved_route shares the url /saved with the 2 scope defects but not the element (route against e0272bb3) and not the class; under a url-only key it would be an undeclared collision. Reported to the founder."
+      }
+    },
+    {
+      "id": "DIFF-6",
+      "result": "PASS",
+      "assert": "Every scope defect's N and k are COUNTED FROM THE CRAWL, never from a reading of the app or of persona behavior. N is the number of distinct nodes in the clean crawl carrying a click edge with the entry's action, where the entry's action is derived from the clean crawl's edges into the destination from another node. k is N minus the same count on a crawl of the patched build. Both equal the defect record's n and k, and k satisfies design/dose_scale.json's rule for its level at that N.",
+      "owner_on_fail": "module 2 (records) or 3 (patches)",
+      "evaluated_by": ".venv/bin/python tools/count_scope_surfaces.py check --baseline probes/harness/baseline.json",
+      "detail": {
+        "assertion": "DIFF-6",
+        "baseline_crawl": "harness-baseline",
+        "pass": true,
+        "defects": [
+          {
+            "defect_id": "entry_removal_saved_total",
+            "destination": "/saved",
+            "entry_actions": [
+              "click:Saved"
+            ],
+            "N_crawl": 4,
+            "N_patched_crawl": 0,
+            "k_crawl": 4,
+            "N_record": 4,
+            "k_record": 4,
+            "level_id": "total",
+            "k_rule_for_N_crawl": 4,
+            "pass": true
+          },
+          {
+            "defect_id": "entry_removal_saved_partial",
+            "destination": "/saved",
+            "entry_actions": [
+              "click:Saved"
+            ],
+            "N_crawl": 4,
+            "N_patched_crawl": 2,
+            "k_crawl": 2,
+            "N_record": 4,
+            "k_record": 2,
+            "level_id": "partial",
+            "k_rule_for_N_crawl": 2,
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ID-8 behavioral",
+      "result": "PASS",
+      "assert": "The build's EFFECTIVE seed matches its config. Static: every defect oracle compiled into the served bundle carries the seed the apply was given, inlined as a literal, at the defect record's dose, and a clean build serves no oracle. Behavioral: at 2 distinct seeds, the 0.50 dead control's observed failure sequence over 40 scripted trials matches the oracle emulated at THAT seed draw by draw, and the 2 predicted sequences differ.",
+      "owner_on_fail": "module 3",
+      "evaluated_by": "/Users/minihm/Downloads/simulapp/.venv/bin/python -B tools/build_checks.py seedcheck --out <json>",
+      "detail": {
+        "defect_id": "dead_control_home_chip_05",
+        "n_trials": 40,
+        "seeds": {
+          "111": {
+            "observed": "0010101000001100111111111100111100011001",
+            "predicted": "0010101000001100111111111100111100011001",
+            "match": true
+          },
+          "222": {
+            "observed": "0110001011101111000101110010010101101100",
+            "predicted": "0110001011101111000101110010010101101100",
+            "match": true
+          }
+        },
+        "predicted_sequences_differ": true,
+        "ID-8_behavioral": true,
+        "pass": true
+      }
+    }
+  ],
+  "all_pass": true
+}

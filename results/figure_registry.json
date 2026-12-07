@@ -1,0 +1,660 @@
+{
+  "_what": "every figure in report/study.md, with its source; recomputed by analysis/verify_report_figures.py",
+  "entries": {
+    "freeze_commit": {
+      "source": "freeze/MANIFEST_AMENDED.json freeze_commit.hash",
+      "rendered": "0cc392433bb471d577b6feaa5fa79d0200091eaa"
+    },
+    "freeze_timestamp": {
+      "source": "freeze/MANIFEST_AMENDED.json freeze_commit.timestamp_utc",
+      "rendered": "2026-10-06T02:40:44+00:00"
+    },
+    "bootstrap_seed": {
+      "source": "freeze/amendments/2026-10-06-amendment-1.json bootstrap_seed",
+      "rendered": "20261006"
+    },
+    "n_defects": {
+      "source": "freeze/defect_set.json defects",
+      "rendered": "5"
+    },
+    "target_commit": {
+      "source": "freeze/MANIFEST_AMENDED.json target_app_clean_commit, first 7",
+      "rendered": "24926fd"
+    },
+    "dose_chip05": {
+      "source": "freeze/defect_set.json dose.value",
+      "rendered": "50%"
+    },
+    "dose_chip10": {
+      "source": "freeze/defect_set.json dose.value",
+      "rendered": "100%"
+    },
+    "k_total": {
+      "source": "freeze/defect_set.json dose.k",
+      "rendered": "4"
+    },
+    "n_total": {
+      "source": "freeze/defect_set.json dose.n",
+      "rendered": "4"
+    },
+    "k_partial": {
+      "source": "freeze/defect_set.json dose.k",
+      "rendered": "2"
+    },
+    "n_partial": {
+      "source": "freeze/defect_set.json dose.n",
+      "rendered": "4"
+    },
+    "coverage_commit": {
+      "source": "git: the commit closing module 0",
+      "rendered": "10ab52e"
+    },
+    "coverage_commit_time": {
+      "source": "git: its committer time, UTC",
+      "rendered": "2026-09-19T00:53:30+00:00"
+    },
+    "defectset_commit": {
+      "source": "git: first commit of design/defect_set.candidate.json",
+      "rendered": "cf68b2a"
+    },
+    "defectset_commit_time": {
+      "source": "git: its committer time, UTC",
+      "rendered": "2026-09-23T02:12:44+00:00"
+    },
+    "freeze_commit_short": {
+      "source": "freeze/MANIFEST_AMENDED.json freeze_commit.hash, first 7",
+      "rendered": "0cc3924"
+    },
+    "freeze_commit_time": {
+      "source": "git: freeze commit committer time, UTC",
+      "rendered": "2026-10-06T02:40:44+00:00"
+    },
+    "coverage_seed": {
+      "source": "probes/coverage_run_provenance.json passes[].seed (all equal)",
+      "rendered": "42"
+    },
+    "k0_within": {
+      "source": "results/icc_realized.json k0_within_arm",
+      "rendered": "1"
+    },
+    "reach_scope": {
+      "source": "results/sessions.csv reached_saved, both scope arms, both pairings (sum)",
+      "rendered": "0"
+    },
+    "n_pairings": {
+      "source": "freeze/n_per_arm.json per_pairing",
+      "rendered": "2"
+    },
+    "n_activation": {
+      "source": "freeze/n_per_arm.json arms, activation-default n",
+      "rendered": "19"
+    },
+    "n_retention": {
+      "source": "freeze/n_per_arm.json arms, retention-default n",
+      "rendered": "17"
+    },
+    "run_seed": {
+      "source": "freeze/n_per_arm.json arms run_seed",
+      "rendered": "42"
+    },
+    "m7_sessions": {
+      "source": "freeze/n_per_arm.json arms, module 7, sum of n",
+      "rendered": "216"
+    },
+    "m8_sessions": {
+      "source": "results/sessions.csv rows of module 8 populations",
+      "rendered": "285"
+    },
+    "icc": {
+      "source": "results/icc_realized.json probe_icc",
+      "rendered": "0.555"
+    },
+    "deff_within": {
+      "source": "results/icc_realized.json design_effect_within_arm",
+      "rendered": "1.00"
+    },
+    "n_hits_m7": {
+      "source": "results/population_control/detection_outcomes.csv verdict == hit",
+      "rendered": "4"
+    },
+    "n_runs_m7": {
+      "source": "results/population_control/detection_outcomes.csv rows",
+      "rendered": "10"
+    },
+    "n_no_session_defects": {
+      "source": "freeze/defect_set.json defects without rage_click among expected types",
+      "rendered": "3"
+    },
+    "chip10_det": {
+      "source": "results/tpr_by_dose.csv control chip_10 activation detected",
+      "rendered": "9"
+    },
+    "chip10_n": {
+      "source": "results/tpr_by_dose.csv n_sessions",
+      "rendered": "19"
+    },
+    "chip10_rate": {
+      "source": "results/tpr_by_dose.csv rate",
+      "rendered": "47%"
+    },
+    "chip10_lo": {
+      "source": "results/tpr_by_dose.csv ci95_lo",
+      "rendered": "26%"
+    },
+    "chip10_hi": {
+      "source": "results/tpr_by_dose.csv ci95_hi",
+      "rendered": "68%"
+    },
+    "chip05_det": {
+      "source": "results/tpr_by_dose.csv control chip_05 activation detected",
+      "rendered": "1"
+    },
+    "chip05_n": {
+      "source": "results/tpr_by_dose.csv n_sessions",
+      "rendered": "19"
+    },
+    "chip10_det_rs": {
+      "source": "results/tpr_by_dose.csv chip_10 detected, equal in all 3 resampled populations",
+      "rendered": "18"
+    },
+    "power_target": {
+      "source": "analysis/power.py default power",
+      "rendered": "80%"
+    },
+    "n80_chip10": {
+      "source": "results/power_curve.csv sessions_to_80pct",
+      "rendered": "12"
+    },
+    "pow_chip10": {
+      "source": "results/power_curve.csv achieved_power_at_frozen_n",
+      "rendered": "0.99"
+    },
+    "n80_chip05": {
+      "source": "results/power_curve.csv sessions_to_80pct",
+      "rendered": "145"
+    },
+    "pow_chip05": {
+      "source": "results/power_curve.csv achieved_power_at_frozen_n",
+      "rendered": "0.18"
+    },
+    "fp_control": {
+      "source": "results/fpr_control.csv seeded-arm false positives, population control",
+      "rendered": "9"
+    },
+    "fp_rs1": {
+      "source": "results/fpr_control.csv, rs_reseed_1",
+      "rendered": "1"
+    },
+    "fp_rs2": {
+      "source": "results/fpr_control.csv, rs_reseed_2",
+      "rendered": "5"
+    },
+    "fp_mix": {
+      "source": "results/fpr_control.csv, rs_mix",
+      "rendered": "3"
+    },
+    "base_control_act": {
+      "source": "freeze/baseline.measured.json per_pairing activation-default n_rows",
+      "rendered": "2"
+    },
+    "n_near_miss": {
+      "source": "results/population_control/detection_outcomes.csv verdict near_miss_wrong_type",
+      "rendered": "2"
+    },
+    "survived": {
+      "source": "results/resampling_survival_summary.json survived_arm_level",
+      "rendered": "6"
+    },
+    "survival_tests": {
+      "source": "results/resampling_survival_summary.json tests",
+      "rendered": "9"
+    },
+    "survival_share": {
+      "source": "results/resampling_survival_summary.json survival_share",
+      "rendered": "67%"
+    },
+    "surv_jitter": {
+      "source": "results/resampling_survival_summary.json by_family",
+      "rendered": "4"
+    },
+    "tests_jitter": {
+      "source": "results/resampling_survival_summary.json by_family",
+      "rendered": "6"
+    },
+    "surv_mix": {
+      "source": "results/resampling_survival_summary.json by_family",
+      "rendered": "2"
+    },
+    "tests_mix": {
+      "source": "results/resampling_survival_summary.json by_family",
+      "rendered": "3"
+    },
+    "mix_overlap": {
+      "source": "results/sessions.csv: persona ids in both the module 7 activation control and the rs_mix control",
+      "rendered": "12"
+    },
+    "engine_commit": {
+      "source": "freeze/MANIFEST_AMENDED.json engine_commit, first 7",
+      "rendered": "591f985"
+    },
+    "chip10_l1": {
+      "source": "results/export_table.csv chip_10 activation tier_l1",
+      "rendered": "1,154"
+    },
+    "chip10_decisions": {
+      "source": "results/export_table.csv chip_10 activation tier_l0..l3 sum",
+      "rendered": "1,558"
+    },
+    "reach_ctl_act": {
+      "source": "results/sessions.csv reached_saved, module 7 control, activation-default",
+      "rendered": "8"
+    },
+    "reach_ctl_ret": {
+      "source": "results/sessions.csv reached_saved, module 7 control, retention-default",
+      "rendered": "12"
+    },
+    "het_run": {
+      "source": "probes/historical_heterogeneity.json run_level_spread_stdev",
+      "rendered": "0.319"
+    },
+    "het_persona": {
+      "source": "probes/historical_heterogeneity.json persona_level_spread_stdev",
+      "rendered": "0.090"
+    },
+    "bl_min": {
+      "source": "results/covariates_by_arm.csv min budget_limited_share",
+      "rendered": "84%"
+    },
+    "bl_max": {
+      "source": "results/covariates_by_arm.csv max budget_limited_share",
+      "rendered": "100%"
+    },
+    "ret_reach_chip10": {
+      "source": "results/tpr_by_dose.csv control chip_10 retention n_reached",
+      "rendered": "10"
+    },
+    "ret_clicks_chip10": {
+      "source": "results/chip_click_behavior.csv control chip_10 retention chip_decisions_median",
+      "rendered": "1"
+    },
+    "act_clicks_chip10": {
+      "source": "results/chip_click_behavior.csv control chip_10 activation chip_decisions_median",
+      "rendered": "82"
+    },
+    "ceil05_act": {
+      "source": "freeze/defect_set.json _predicted_detection_ceiling per_session_correction_2026_10_03 0.50 activation-default",
+      "rendered": "0.629"
+    },
+    "ceil05_ret": {
+      "source": "freeze/defect_set.json ... 0.50 retention-default",
+      "rendered": "0.512"
+    },
+    "chip05_rate": {
+      "source": "results/tpr_by_dose.csv control chip_05 activation rate",
+      "rendered": "0.05"
+    },
+    "chip05_det_rs": {
+      "source": "results/tpr_by_dose.csv chip_05 detected, equal in all 3 resampled populations",
+      "rendered": "0"
+    },
+    "chip05_reached": {
+      "source": "results/tpr_by_dose.csv control chip_05 activation n_reached",
+      "rendered": "19"
+    },
+    "chip05_clicks_lo": {
+      "source": "results/chip_click_behavior.csv chip_05 activation, min of median",
+      "rendered": "18"
+    },
+    "chip05_clicks_hi": {
+      "source": "results/chip_click_behavior.csv chip_05 activation, max of median",
+      "rendered": "31"
+    },
+    "chip05_sessions_all": {
+      "source": "results/chip_click_behavior.csv chip_05, all arms, sum n_sessions",
+      "rendered": "93"
+    },
+    "chip05_runs3": {
+      "source": "results/chip_click_behavior.csv chip_05, all arms, sum sessions_run_ge_3",
+      "rendered": "1"
+    },
+    "build_m9_sha": {
+      "source": "results/analysis_provenance.json new_code_sha256 analysis/build_m9.py, first 12",
+      "rendered": "6bb38d35c553"
+    },
+    "amend2_runs_before": {
+      "source": "results/run_log_extract.json (the run log's fields these figures read) end_utc of module 7 entries before the amendment-2 commit time (git 52852e9)",
+      "rendered": "10"
+    },
+    "amend2_det_before": {
+      "source": "results/run_log_extract.json (the run log's fields these figures read) end_utc of module 7 detection entries (not control) before the amendment-2 commit time (git 52852e9)",
+      "rendered": "8"
+    },
+    "n_m7_logged": {
+      "source": "results/run_log_extract.json (the run log's fields these figures read) module 7 entries, control and detection",
+      "rendered": "12"
+    },
+    "probe_engine": {
+      "source": "probes/coverage_run_provenance.json engine_commit, first 7",
+      "rendered": "9e47dcc"
+    },
+    "n_archetypes": {
+      "source": "freeze/n_per_arm.json arms archetype_ids",
+      "rendered": "3"
+    },
+    "n_localizing": {
+      "source": "analysis/matching_table.json locus_localized + evidence_localized generators",
+      "rendered": "3"
+    },
+    "n_page_level": {
+      "source": "analysis/matching_table.json locus_localized generators",
+      "rendered": "2"
+    },
+    "fg_saved_reached": {
+      "source": "results/sessions.csv reached_saved in dead_control_home_chip_10@retention-default, the arm where findability_gap at /saved fired as a false positive",
+      "rendered": "0"
+    },
+    "tbl_f1_m7": {
+      "source": "results/f1_qualified_verdicts.csv, population control",
+      "rendered": "| defect | activation-default | retention-default |\n|---|---|---|\n| `dead_control_home_chip_05` | hit, stands (element) | miss |\n| `dead_control_home_chip_10` | hit, stands (element) | miss |\n| `server_error_saved_route` | miss | miss |\n| `entry_removal_saved_total` | hit, qualified (page signal fired without its defect) | hit, qualified (page signal fired without its defect) |\n| `entry_removal_saved_partial` | not scoreable (near miss) | not scoreable (near miss) |"
+    },
+    "n_scoreable_m7": {
+      "source": "results/f1_qualified_verdicts.csv control rows not marked not scoreable",
+      "rendered": "8"
+    },
+    "n_stand_m7": {
+      "source": "results/f1_qualified_verdicts.csv control hits that stand",
+      "rendered": "2"
+    },
+    "n_qual_m7": {
+      "source": "results/f1_qualified_verdicts.csv control hits qualified",
+      "rendered": "2"
+    },
+    "chip10_reached": {
+      "source": "results/tpr_by_dose.csv control chip_10 activation n_reached",
+      "rendered": "19"
+    },
+    "tbl_arch_chip10": {
+      "source": "results/per_archetype_detection.csv chip_10 activation, all populations",
+      "rendered": "| archetype | module 7 | reseed 1 | reseed 2 | archetype mix |\n|---|---|---|---|---|\n| `confident_power_user` | 1 of 7 | 7 of 7 | 6 of 7 | not in population |\n| `first_time_novice` | 3 of 6 | 6 of 6 | 6 of 6 | 5 of 6 |\n| `low_tech_literacy_user` | 5 of 6 | 5 of 6 | 6 of 6 | 6 of 6 |\n| `skeptical_evaluator` | not in population | not in population | not in population | 7 of 7 |"
+    },
+    "n80_chip05_hi": {
+      "source": "analysis/power.py clustered_rate_n at the ci95_hi of chip_05 activation (results/tpr_by_dose.csv)",
+      "rendered": "45"
+    },
+    "server_reach_act": {
+      "source": "results/sessions.csv reached_saved, server_error arm, activation",
+      "rendered": "11"
+    },
+    "server_reach_ret": {
+      "source": "results/sessions.csv reached_saved, server_error arm, retention",
+      "rendered": "11"
+    },
+    "itin_fp": {
+      "source": "results/fpr_control.csv seeded runs with findability_gap:/itinerary",
+      "rendered": "5"
+    },
+    "itin_baselines": {
+      "source": "freeze/baseline.measured.<rs>.json rows with locus_display /itinerary",
+      "rendered": "2"
+    },
+    "n_failed": {
+      "source": "results/resampling_survival_summary.json tests - survived_arm_level",
+      "rendered": "3"
+    },
+    "hit_defects": {
+      "source": "results/resampling_survival_summary.json baseline_hits",
+      "rendered": "3"
+    },
+    "surv_defects": {
+      "source": "results/resampling_survival.csv baseline hits that are a hit in every population",
+      "rendered": "2"
+    },
+    "f15_diff": {
+      "source": "results/sessions.csv: sessions with rage_click_present but not rage_on_chip, in dead-chip arms",
+      "rendered": "1"
+    },
+    "app_usd_m8": {
+      "source": "results/covariates_by_arm.csv app_usd_est, module 8 (persona searches counted from the event stores x 0.022, a rate inferred from billing)",
+      "rendered": "36"
+    },
+    "app_share_m8": {
+      "source": "results/covariates_by_arm.csv module 8: app_usd_est / (app_usd_est + engine_cost_usd)",
+      "rendered": "42%"
+    },
+    "cpu_m7_det": {
+      "source": "results/per_archetype_detection.csv control chip_10 activation confident_power_user rage_on_chip",
+      "rendered": "1"
+    },
+    "cpu_m7_n": {
+      "source": "results/per_archetype_detection.csv ... n_sessions",
+      "rendered": "7"
+    },
+    "cpu_rs1_det": {
+      "source": "results/per_archetype_detection.csv rs_reseed_1 chip_10 activation confident_power_user rage_on_chip",
+      "rendered": "7"
+    },
+    "cpu_rs1_n": {
+      "source": "results/per_archetype_detection.csv ... n_sessions",
+      "rendered": "7"
+    },
+    "inst_p1": {
+      "source": "results/instances.json strict instances, piece 1, each quote found in its source",
+      "rendered": "9"
+    },
+    "inst_p2": {
+      "source": "results/instances.json strict instances, piece 2, each quote found in its source",
+      "rendered": "5"
+    },
+    "n_audit_found": {
+      "source": "results/instances.json piece 1 analysis-layer instances whose source records them as found by the audit (all but the cost instance, docs/instances_measurement_reports_otherwise.md)",
+      "rendered": "3"
+    },
+    "n_analysis_layer": {
+      "source": "results/instances.json piece 1, layer analysis",
+      "rendered": "4"
+    },
+    "tbl_instances": {
+      "source": "results/instances.json, every instance with its source",
+      "rendered": "| study | where | instance | found | source |\n|---|---|---|---|---|\n| Understudy (synthetic-user platform) | system under study | 25 dead sessions reported partial, the status a healthy run gets | during the study | `understudy-detection-study/docs/engine-notes/106-session-failure-diagnostics-and-navigation-tolerant-serialize.md` (reproduced from the private `understudy` repository, commit `9e47dcc`) |\n| Understudy (synthetic-user platform) | system under study | findability_gap reported no gaps on a 1-node graph | during the study | `understudy-detection-study/docs/engine-notes/108-recrawl-the-sidestreet-stategraph.md` (reproduced from the private `understudy` repository, commit `b112399`) |\n| Understudy (synthetic-user platform) | system under study | a crawl truncated by the wall budget printed a clean result | during the study | `understudy-detection-study/docs/engine-notes/109-crawler-navigation-commit-race.md` (reproduced from the private `understudy` repository, commit `591f985`) |\n| Understudy (synthetic-user platform) | study apparatus | the done-criteria checker printed MODULE 4 COMPLETE over a missing refusal | during the study | `understudy-detection-study/docs/escalations/003-module-5-missing-patches-and-later-module-inputs.md` |\n| Understudy (synthetic-user platform) | study apparatus | module 4 passed its done criteria while its code could not read the engine's output | during the study | `understudy-detection-study/docs/instances_sourcing_2026-10-11.md`, exhibit `understudy-detection-study/analysis/load_engine.py` |\n| Understudy (synthetic-user platform) | study analysis | a signal firing on nobody-arrived read as detection | after the study passed its own checks | `understudy-detection-study/docs/instances_measurement_reports_otherwise.md` |\n| Understudy (synthetic-user platform) | study analysis | a per-session denominator that is really per-archetype | after the study passed its own checks | `understudy-detection-study/docs/instances_measurement_reports_otherwise.md` |\n| Understudy (synthetic-user platform) | study analysis | a frozen reach rule unapplied, with nothing reporting it | after the study passed its own checks | `understudy-detection-study/docs/instances_measurement_reports_otherwise.md` |\n| Understudy (synthetic-user platform) | study analysis | a large share of the study's own API cost uncounted | during the study | `understudy-detection-study/docs/instances_measurement_reports_otherwise.md` |\n| Sidestreet (retrieval engine) | system under study | the judge's failure path returned a passing quality score | during the study | `sidestreet-ablation-study/docs/FINDINGS.md` |\n| Sidestreet (retrieval engine) | system under study | the harness pass rule treated an unscored query as a pass (latent) | during the study | `sidestreet-ablation-study/docs/FINDINGS.md` |\n| Sidestreet (retrieval engine) | study apparatus | missing extract files skipped, so the variants came out identical | during the study | `sidestreet-ablation-study/docs/FINDINGS.md` |\n| Sidestreet (retrieval engine) | study apparatus | the events fix dropped empty-id records | during the study | `sidestreet-ablation-study/docs/FREEZE_AMENDED.md` |\n| Sidestreet (retrieval engine) | study apparatus | a secondary figure equalled the primary for all 8 arms | during the study | `sidestreet-ablation-study/docs/FINDINGS.md` |"
+    },
+    "n_blockers": {
+      "source": "docs/instances_sourcing_2026-10-11.md: quote '2 engine defects blocked the study outright'",
+      "rendered": "2"
+    },
+    "n_blockers_statedoc": {
+      "source": "docs/excerpts/PIECE_ONE_STATE.md: quote '3 engine defects'",
+      "rendered": "3"
+    },
+    "n_blockers_claimed": {
+      "source": "docs/instances_sourcing_2026-10-11.md: quote 'rounded up to four'",
+      "rendered": "4"
+    },
+    "p2_judge_quality": {
+      "source": "piece two docs/FINDINGS.md: quote the judge's failure value",
+      "rendered": "3"
+    },
+    "fig_archetype": {
+      "source": "results/fig_archetype.csv (drawn as results/charts/article_archetypes.png) recomputed from results/per_archetype_detection.csv by analysis/article_figures.py",
+      "rendered": "16 rows match source; chart present"
+    },
+    "fig_timeline": {
+      "source": "results/fig_timeline.csv (drawn as results/charts/article_timeline.png) recomputed from results/instances.json and git commit times by analysis/article_figures.py",
+      "rendered": "14 rows match source; chart present"
+    },
+    "tbl_summary": {
+      "source": "results/sessions.csv (reach, max_chip_run, rage_on_chip), results/f1_qualified_verdicts.csv, freeze/defect_set.json ceilings; module 7 population",
+      "rendered": "| dose | mode | sessions | reached the chip | qualifying runs | caught | observed per-session rate (of reached) | predicted ceiling | run verdict |\n|---|---|---|---|---|---|---|---|---|\n| 0.50 | activation | 19 | 19 | 1 | 1 | 0.05 | 0.629 | hit, stands (element) |\n| 0.50 | retention | 17 | 17 | 0 | 0 | 0.00 | 0.512 | miss |\n| 1.00 | activation | 19 | 19 | 9 | 9 | 0.47 | 1.000 | hit, stands (element) |\n| 1.00 | retention | 17 | 10 | 0 | 0 | 0.00 | 1.000 | miss |"
+    },
+    "tbl_survival": {
+      "source": "results/f1_qualified_verdicts.csv, activation-default, by defect and population",
+      "rendered": "| defect | module 7 | reseed 1 | reseed 2 | archetype mix |\n|---|---|---|---|---|\n| `dead_control_home_chip_05` | hit, stands (element) | miss | miss | miss |\n| `dead_control_home_chip_10` | hit, stands (element) | hit, stands (element) | hit, stands (element) | hit, stands (element) |\n| `server_error_saved_route` | miss | miss | miss | hit, qualified (page signal) |\n| `entry_removal_saved_total` | hit, qualified (page signal) | hit, qualified (page signal) | hit, qualified (page signal) | hit, qualified (page signal) |"
+    },
+    "qual_total": {
+      "source": "results/sessions.csv dead-chip sessions with max_chip_run >= 3, all populations",
+      "rendered": "64"
+    },
+    "qual_caught": {
+      "source": "results/sessions.csv of those, rage_on_chip 1; check: none caught without a qualifying run",
+      "rendered": "64"
+    },
+    "q10_act": {
+      "source": "results/sessions.csv module 7 dead_control_home_chip_10 activation sessions with max_chip_run >= 3",
+      "rendered": "9"
+    },
+    "q05_act": {
+      "source": "results/sessions.csv module 7 dead_control_home_chip_05 activation sessions with max_chip_run >= 3",
+      "rendered": "1"
+    },
+    "house_figures": {
+      "source": "report/figures/figure_data.json and the 3 SVGs, recomputed from source and re-rendered by analysis/house_figures.py",
+      "rendered": "3 figures match source"
+    },
+    "ret05_det": {
+      "source": "results/tpr_by_dose.csv control chip_05 retention detected",
+      "rendered": "0"
+    },
+    "ret10_det": {
+      "source": "results/tpr_by_dose.csv control chip_10 retention detected",
+      "rendered": "0"
+    },
+    "freeze_pushed": {
+      "source": "freeze/MANIFEST_AMENDED.json public_repo.pushed_utc",
+      "rendered": "2026-10-06T02:46:33Z"
+    },
+    "spend_discarded": {
+      "source": "results/run_log_extract.json (the run log's fields these figures read) reruns[].engine_cost_usd, the 2 discarded module 7 runs",
+      "rendered": "2.98"
+    },
+    "n_discarded": {
+      "source": "results/run_log_extract.json (the run log's fields these figures read) reruns[] count",
+      "rendered": "2"
+    },
+    "spend_total_engine": {
+      "source": "spend_m7_engine + spend_m8_engine + spend_discarded",
+      "rendered": "95.25"
+    },
+    "budget_7": {
+      "source": "tools/inference_budget.json engine_budgets_usd 7",
+      "rendered": "55.00"
+    },
+    "budget_8": {
+      "source": "tools/inference_budget.json engine_budgets_usd 8",
+      "rendered": "86.00"
+    },
+    "budget_78": {
+      "source": "tools/inference_budget.json engine_budgets_usd 7 + 8",
+      "rendered": "141.00"
+    },
+    "spend_m7_engine": {
+      "source": "results/covariates_by_arm.csv engine_cost_usd, the 12 module 7 runs analyzed",
+      "rendered": "41.98"
+    },
+    "spend_m8_engine": {
+      "source": "results/covariates_by_arm.csv engine_cost_usd, the 15 module 8 runs (engine run_summary.cost_usd_total)",
+      "rendered": "50.29"
+    },
+    "v7_chip05_act": {
+      "source": "results/population_control/detection_outcomes.csv dead_control_home_chip_05@activation-default verdict",
+      "rendered": "hit"
+    },
+    "v7_chip05_ret": {
+      "source": "results/population_control/detection_outcomes.csv dead_control_home_chip_05@retention-default verdict",
+      "rendered": "miss"
+    },
+    "v7_chip10_act": {
+      "source": "results/population_control/detection_outcomes.csv dead_control_home_chip_10@activation-default verdict",
+      "rendered": "hit"
+    },
+    "v7_chip10_ret": {
+      "source": "results/population_control/detection_outcomes.csv dead_control_home_chip_10@retention-default verdict",
+      "rendered": "miss"
+    },
+    "v7_server_act": {
+      "source": "results/population_control/detection_outcomes.csv server_error_saved_route@activation-default verdict",
+      "rendered": "miss"
+    },
+    "v7_server_ret": {
+      "source": "results/population_control/detection_outcomes.csv server_error_saved_route@retention-default verdict",
+      "rendered": "miss"
+    },
+    "v7_total_act": {
+      "source": "results/population_control/detection_outcomes.csv entry_removal_saved_total@activation-default verdict",
+      "rendered": "hit"
+    },
+    "v7_total_ret": {
+      "source": "results/population_control/detection_outcomes.csv entry_removal_saved_total@retention-default verdict",
+      "rendered": "hit"
+    },
+    "v7_partial_act": {
+      "source": "results/population_control/detection_outcomes.csv entry_removal_saved_partial@activation-default verdict",
+      "rendered": "near miss (wrong type)"
+    },
+    "v7_partial_ret": {
+      "source": "results/population_control/detection_outcomes.csv entry_removal_saved_partial@retention-default verdict",
+      "rendered": "near miss (wrong type)"
+    }
+  },
+  "non_figure_phrases": [
+    "axis 1",
+    "axis 2",
+    "module 7",
+    "module 8",
+    "Amendment 1",
+    "Amendment 2",
+    "the 3 resampling arms",
+    "3 resampled populations",
+    "2 reseeds",
+    "1 perturbed archetype mix",
+    "1 session per persona",
+    "2 quantities",
+    "1 verdict per run",
+    "95% interval",
+    "2 ways",
+    "0 by construction",
+    "1 observation per arm",
+    "1 build state",
+    "under 3 resampled",
+    "in the 3 resampled",
+    "each resampled population",
+    "all 3",
+    "2 pairings",
+    "sha256",
+    "DIFF-5",
+    "REC-6",
+    "Two module 7 runs",
+    "the 3 resampled baselines",
+    "a run of 3",
+    "run of 3 or more",
+    "the 2 partial-scope runs",
+    "on 1 run",
+    "from 1 run",
+    "rests on 1 run",
+    "Audit finding F1",
+    "Module 7's",
+    "Module 8's",
+    "the 3 consecutive unchanged clicks",
+    "Draft, 2026-10-11.",
+    "3 or more consecutive clicks",
+    "all 4 populations",
+    "the 3 resampled",
+    "modules 7 and 8",
+    "the 1-node StateGraph",
+    "maps 1 node and 0 actions",
+    "Min, 2026-10-11",
+    "on 2 instrument conditions",
+    "Escalation 001",
+    "the intermittent 1-node crawl",
+    "decided 2026-10-11",
+    "deferred 2026-10-11",
+    "written by the author on 2026-10-11",
+    "gated on 2 instrument conditions",
+    "Escalation 001 gets",
+    "Figure 1.",
+    "Figure 2.",
+    "Figure 3.",
+    "the 3 resampled populations",
+    "module 7 population",
+    "module 7 hit",
+    "module 9's"
+  ]
+}

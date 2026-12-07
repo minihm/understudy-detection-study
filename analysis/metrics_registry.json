@@ -1,0 +1,66 @@
+{
+ "_module": "04",
+ "_rule": "Every metric this study reports carries a validity class. The engine rejects an unregistered metric at render time and that rejection is correct behavior; this file is the study-side equivalent.",
+ "_classes": {
+  "mechanical": "directly observed, not inferred",
+  "behavioral-delta": "a difference in observed behavior, dependent on model output being parseable",
+  "preference-prediction": "a claim about what a real user would prefer. Excluded from findings entirely."
+ },
+ "metrics": [
+  {
+   "metric": "tpr_by_dose",
+   "validity_class": "mechanical",
+   "justification": "a ratio of counted verdicts over counted sessions that reached the site; no inference."
+  },
+  {
+   "metric": "false_positive_rate",
+   "validity_class": "mechanical",
+   "justification": "counted seeded-arm findings that match no defect and no baseline entry."
+  },
+  {
+   "metric": "near_miss_rate",
+   "validity_class": "mechanical",
+   "justification": "counted verdicts; the near-miss definition is a locus and type comparison, not a judgment."
+  },
+  {
+   "metric": "reach_rate",
+   "validity_class": "mechanical",
+   "justification": "counted from ptext url_pattern events; a property of the budget and the site's depth."
+  },
+  {
+   "metric": "detection_rate_given_reached",
+   "validity_class": "mechanical",
+   "justification": "counted verdicts over counted reaching sessions."
+  },
+  {
+   "metric": "sessions_to_80pct_detection",
+   "validity_class": "mechanical",
+   "justification": "an arithmetic function of the measured rate, the icc and the k0 of a stated sampling structure. Mechanical because every input is counted, but it is a PROJECTION and is reported with the icc and k0 it used."
+  },
+  {
+   "metric": "resampling_survival_share",
+   "validity_class": "behavioral-delta",
+   "justification": "whether a finding recurs under a different persona population. A difference in observed behavior across populations, and the study's headline."
+  },
+  {
+   "metric": "icc_realized",
+   "validity_class": "mechanical",
+   "justification": "a variance decomposition of counted session outcomes."
+  },
+  {
+   "metric": "design_effect_realized",
+   "validity_class": "mechanical",
+   "justification": "1 + (k0 - 1) * icc, and never reported without both factors."
+  },
+  {
+   "metric": "baseline_size_by_pairing",
+   "validity_class": "mechanical",
+   "justification": "a count of sealed control-arm findings. Reported as an unadjudicated UPPER BOUND on control-arm false positives, never as a claim of zero."
+  },
+  {
+   "metric": "unlocalized_finding_count",
+   "validity_class": "mechanical",
+   "justification": "a count per arm of ledger findings whose generator encodes no location; excluded from false positives because they cannot be attributed, reported on their own because a control-versus-seeded difference in them is informative (founder ruling 2026-10-03)."
+  }
+ ]
+}

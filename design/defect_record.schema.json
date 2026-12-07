@@ -1,0 +1,337 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/minihm/understudy-detection-study/design/defect_record.schema.json",
+  "title": "Seeded defect record",
+  "description": "One injectable defect. Written by module 1, filled in by module 2 (coverage_evidence, pairings, location), implemented by module 3, consumed by module 4's hit definition, and frozen by module 6 as part of frozen item (a). Open to revision until that freeze.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "defect_id",
+    "class_id",
+    "location",
+    "dose",
+    "seed_slot",
+    "expected_taxonomy_types",
+    "coverage_evidence",
+    "pairings"
+  ],
+  "properties": {
+    "_comment": {
+      "type": "string",
+      "description": "Free text. Used by the example file to record the validation command."
+    },
+    "defect_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$",
+      "minLength": 3,
+      "description": "Stable identifier, lowercase snake case. Never reused across defects."
+    },
+    "class_id": {
+      "type": "string",
+      "enum": [
+        "dead_control",
+        "silent_mutation_drop",
+        "server_error_injection",
+        "entry_point_removal",
+        "response_latency_injection"
+      ],
+      "description": "Must name a class defined in defect_taxonomy.json."
+    },
+    "location": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url_path",
+        "element",
+        "source_file",
+        "source_anchor"
+      ],
+      "properties": {
+        "url_path": {
+          "type": "string",
+          "pattern": "^/",
+          "not": {
+            "pattern": "^/prototype/"
+          },
+          "description": "The route the defect sits on, as it appears in module 0's intent_coverage.csv. Anything under /prototype/ is refused: that subtree was reachable only by the ab-pair pairing's variant b, and ab-pair was dropped from the forward design on 2026-09-19."
+        },
+        "element": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The eid or the accessible name of the interaction the defect affects, as recorded in module 0's intent_element_coverage.csv."
+        },
+        "source_file": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Path inside the target app repo, relative to <sidestreet-app>."
+        },
+        "source_anchor": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Function, component, or route name inside source_file that module 3 patches."
+        }
+      }
+    },
+    "dose": {
+      "type": "object",
+      "required": [
+        "dose_type"
+      ],
+      "description": "Dose is failure probability or scope. Never a severity label.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "required": [
+            "dose_type",
+            "value"
+          ],
+          "properties": {
+            "dose_type": {
+              "const": "failure_probability"
+            },
+            "value": {
+              "type": "number",
+              "enum": [
+                0.25,
+                0.5,
+                1.0
+              ],
+              "description": "A level from dose_scale.json. Off-scale values are refused so a dose cannot be tuned per defect."
+            }
+          }
+        },
+        {
+          "additionalProperties": false,
+          "required": [
+            "dose_type",
+            "level_id",
+            "k",
+            "n"
+          ],
+          "properties": {
+            "dose_type": {
+              "const": "scope"
+            },
+            "level_id": {
+              "type": "string",
+              "enum": [
+                "single_surface",
+                "partial",
+                "total"
+              ]
+            },
+            "k": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Affected surfaces."
+            },
+            "n": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Total surfaces carrying the interaction, counted from module 0 coverage rather than assumed."
+            }
+          }
+        }
+      ]
+    },
+    "seed_slot": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Index into the arm config's seed list. Probabilistic doses draw from a seeded RNG using this slot. Never wall clock, never an unseeded default, so an arm replays identically."
+    },
+    "expected_taxonomy_types": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "rage_click",
+          "confusion_topology",
+          "funnel_segment_deviation",
+          "findability_gap",
+          "complete_unverified_rate",
+          "acquisition_attempted_conversion",
+          "time_to_completion",
+          "abandonment_taxonomy",
+          "comprehension_failure"
+        ],
+        "description": "Restricted to the ledger's real vocabulary. ab_paired_delta is deliberately absent: its generator cannot fire in any arm now that ab-pair is not forward-eligible."
+      }
+    },
+    "coverage_evidence": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Per-pairing reach of this site, filled in by module 2 from the module 0 coverage-run files. Empty is not allowed: a defect with no coverage evidence is a blindness violation.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "pairing_id",
+          "n_personas",
+          "n_archetypes",
+          "n_visits"
+        ],
+        "properties": {
+          "pairing_id": {
+            "$ref": "#/$defs/forwardEligiblePairing"
+          },
+          "n_personas": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "n_archetypes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "n_visits": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "median_step_depth": {
+            "type": "number",
+            "minimum": 0
+          },
+          "p90_step_depth": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "pairings": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/forwardEligiblePairing"
+      },
+      "description": "Every pairing whose coverage of this site passes module 2's floor. Restricted to forward-eligible ids, so the ab-pair drop is enforced by the validator instead of by prose."
+    },
+    "reachable_only_via": {
+      "$ref": "#/$defs/forwardEligiblePairing",
+      "description": "Present exactly when pairings has length 1. Carries the constraint that modules 6 and 7 must include that pairing in every arm exercising this defect."
+    },
+    "dose_response_series": {
+      "type": "string",
+      "enum": [
+        "failure_probability",
+        "scope"
+      ],
+      "description": "Present when this defect is one level of a DOSE-RESPONSE SERIES: a set of defects identical in class, site, element and expected signal, differing only in dose. Absent for a single-dose case. Added 2026-09-29 because the failure-probability axis was built with 1 dose per class per site, which meant class, site, signal and step cap all moved with dose and none could be separated, so the axis could not answer the question it exists to answer. A defect carrying this field may only be compared across dose to other defects carrying the same value."
+    },
+    "max_steps_locked": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "The single max_steps every level of this defect's dose-response series must use. REQUIRED with dose_response_series and forbidden without it. Step cap is a lever on measured true positive rate through post-arrival click exposure, so varying it alongside dose would reintroduce the confound the series exists to remove. Per-defect caps remain correct for single-dose cases, where nothing is compared across them."
+    },
+    "single_dose_case": {
+      "type": "boolean",
+      "description": "True when this defect is NOT part of any dose-response and is never compared across doses to anything. It answers only whether its class is detectable at all, at its dose, at its site."
+    },
+    "same_site_group": {
+      "type": "string",
+      "description": "ADDED 2026-10-04 (founder ruling on docs/escalations/005, A7). Defects carrying the same value are DECLARED to share a site deliberately: the same normalized url_path, and the same element where one is targeted. Assertion ID-5 permits 2 defect loci to normalize to one string only when both carry the same same_site_group; any other collision fails it. The field never puts 2 such defects in one arm: the same-class locus constraint and ID-1 still govern arm composition."
+    }
+  },
+  "$defs": {
+    "forwardEligiblePairing": {
+      "type": "string",
+      "enum": [
+        "acquisition",
+        "activation-default",
+        "retention-default",
+        "activation-full-day-plan",
+        "activation-search-stress"
+      ],
+      "description": "The 5 forward-eligible pairings. Module 0's coverage run executed 6; ab-pair was dropped from the forward design on 2026-09-19 and is refused here."
+    }
+  },
+  "allOf": [
+    {
+      "description": "reachable_only_via is present exactly when pairings has length 1, in both directions. A single-pairing record that omits it would silently lose the scheduling constraint; a multi-pairing record that carries it would assert a constraint that is not true.",
+      "if": {
+        "required": [
+          "pairings"
+        ],
+        "properties": {
+          "pairings": {
+            "maxItems": 1
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "reachable_only_via"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "reachable_only_via"
+          ]
+        }
+      }
+    },
+    {
+      "description": "A scope dose at single_surface has k of 1.",
+      "if": {
+        "properties": {
+          "dose": {
+            "properties": {
+              "level_id": {
+                "const": "single_surface"
+              }
+            },
+            "required": [
+              "level_id"
+            ]
+          }
+        },
+        "required": [
+          "dose"
+        ]
+      },
+      "then": {
+        "properties": {
+          "dose": {
+            "properties": {
+              "k": {
+                "const": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "description": "max_steps_locked is present exactly when dose_response_series is, in both directions. A series level without a locked cap would let the cap vary across doses, and a locked cap outside a series would assert a constraint that governs nothing.",
+      "if": {
+        "required": [
+          "dose_response_series"
+        ]
+      },
+      "then": {
+        "required": [
+          "max_steps_locked"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "max_steps_locked"
+          ]
+        }
+      }
+    },
+    {
+      "description": "A defect is either a dose-response level or a single-dose case, never both.",
+      "not": {
+        "required": [
+          "dose_response_series",
+          "single_dose_case"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "_module": "02-injection-site-selection",
+  "_written": "2026-09-22",
+  "target_app_commit": "24926fda87cc4f41c995a0fabad8a9e4de68e2fc",
+  "target_app_commit_matches_coverage_provenance": true,
+  "coverage_provenance_commit": "24926fda87cc4f41c995a0fabad8a9e4de68e2fc",
+  "engine_commit_for_arms": "b7bc7e8",
+  "engine_commit_for_coverage": "9e47dcca836cba00a16e98751a9f5644fd0686a6",
+  "defects_applied": 0,
+  "definition": "The unseeded control build: the target application at the commit above with zero defects applied. It is the source of the per-pairing baseline and of the paired contrast for every seeded arm.",
+  "build_mode": "production build (npx next build, then next start); never next dev. Dev-mode React error overlays are clickable elements and hot-reload stalls are real reasons to abandon, so a dev artifact would be indistinguishable from the primary substrate signal and would land in the control arm's false positive rate.",
+  "intent_library_sha256": {
+    "intents.json": "78ea6585811c883164caaa75fab914c9fa332c5f6c506e9cd5287579887d7682",
+    "intents-full-day-plan.json": "4bddfdde6708678dce818aa947a89cea8133ec872bcbb4786f2cceb4029ff92f",
+    "intents-ab-pair.json": "c85eedcd8024e0d38a98d2cc89e1542213b20ea7a7b8afe3bdae8b6e4659bd1c",
+    "intents-search-stress-test.json": "1178e64213b789836d7962db8188f4b58ec2c33692ac83b477551c423bdfff85"
+  },
+  "intent_library_unchanged_since_coverage_run": true,
+  "floor_revisions": [],
+  "_control_build_is_not_clean": {
+    "statement": "This control build contains a real defect, the dead 'Solo Day' itinerary preset, which is also the study's dose anchor. The control arm will therefore emit real findings.",
+    "measured_unseeded_rage_click_present_by_pairing": {
+      "activation-full-day-plan": {
+        "sessions": 75,
+        "present": 68,
+        "rate": 0.907
+      },
+      "acquisition": {
+        "sessions": 75,
+        "present": 27,
+        "rate": 0.36
+      },
+      "activation-search-stress": {
+        "sessions": 75,
+        "present": 6,
+        "rate": 0.08
+      },
+      "activation-default": {
+        "sessions": 75,
+        "present": 0,
+        "rate": 0.0
+      },
+      "retention-default": {
+        "sessions": 25,
+        "present": 0,
+        "rate": 0.0
+      }
+    },
+    "handling": "Not repaired. The false positive rate is defined against a measured per-pairing baseline: the control arm runs first at the frozen n, what it emits is sealed by sha256 before any seeded arm starts, and a false positive is counted only in the seeded arms. See specs/04 output 9 for the rule and specs/07 for the seal gate.",
+    "repair_rejected": "Repairing the preset would invalidate module 0's coverage map, which was measured against this commit, and would make the target a build modified for measurability, the same objection that ruled out replacing the 4K background assets. The defect in question is the study's own dose anchor."
+  },
+  "_scope_axis_halt": "This module is HALTED on the scope dose axis. findability_gap cannot fire against this target because the StateGraph has 1 node. See design/defect_set.candidate.json _halt for the mechanism, options and recommendation."
+}

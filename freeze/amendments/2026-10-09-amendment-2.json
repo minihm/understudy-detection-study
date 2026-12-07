@@ -1,0 +1,48 @@
+{
+  "_what": "Freeze amendment 2. A DATED AMENDMENT, never a silent edit: frozen files keep their recorded hashes; this supersedes the named entries.",
+  "date": "2026-10-09",
+  "decided_by": "the founder, on cost, 2026-10-09, in module 7's session (b4804bba), from options laid out there",
+  "applied_before": "any module 8 run; no module 8 data exists. Module 7 is unaffected (its entry_removal_saved_partial arm runs as frozen).",
+  "freeze_commit": "0cc392433bb471d577b6feaa5fa79d0200091eaa",
+  "follows": "freeze/amendments/2026-10-06-amendment-1.json",
+  "change": {
+    "removed_module_8_arms": [
+      "entry_removal_saved_partial__rs_reseed_1",
+      "entry_removal_saved_partial__rs_reseed_2",
+      "entry_removal_saved_partial__rs_mix"
+    ],
+    "why": "entry_removal_saved_partial's only expected taxonomy type is funnel_segment_deviation, which is unlocalized; detect.py returns None for every unlocalized finding, so its verdict is miss by construction in every arm (dry read docs/dry_reads/09.md finding 8). Resampling survival is defined as a module 7 hit remaining a hit in a resampled arm (spec 09 output 6), so it is undefined for this defect and its 3 resampling arms contribute nothing to survival or to REC-6. Its measured quantity is the scope reach contrast (n_per_arm.json partial_reach_contrast, DIFF-5), read from module 7.",
+    "quality_effect": "none on any registered output: no survival row, no REC-6 input and no module 7 quantity depended on these 3 arms",
+    "unchanged": "the 3 resampled controls, both jitter reseeds (rs_reseed_1, rs_reseed_2), the perturbed mix, every other defect's 3 arms, n 19, seeds, budgets, the stopping rule",
+    "sessions": {
+      "before": {
+        "seeded": 285,
+        "controls": 57,
+        "total": 342
+      },
+      "after": {
+        "seeded": 228,
+        "controls": 57,
+        "total": 285
+      }
+    },
+    "engine_cost_effect_usd": {
+      "rehearsal_extrapolation_before": 65.0484,
+      "removed": 10.7388,
+      "after": 54.3096,
+      "basis": "freeze/cost_rehearsal.json extrapolation.module_8, source arm entry_removal_saved_partial: 3 units x n 19 x 0.1884"
+    }
+  },
+  "supersedes": [
+    "freeze/resampling_plan.json arms (the 3 entries above) and sessions",
+    "freeze/pairing_plan.json module_8.arms and module_8.pairing_per_defect['entry_removal_saved_partial']",
+    "freeze/cost_rehearsal.json extrapolation.module_8 entry for entry_removal_saved_partial, for the spend projection",
+    "tools/inference_budget.json engine_budgets_usd['8'] stays 86.00 as the frozen budget; module 8's driver halts on its own at a projection above 63.00 (the 90 percent ceiling given to the founder)"
+  ],
+  "files": {
+    "specs/08-resampling-run.md": {
+      "new_sha256": "200cd70ee1ef6ab0511035eb01b578f82553036c1affe5705a05a85558c85446",
+      "frozen": false
+    }
+  }
+}

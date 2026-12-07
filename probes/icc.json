@@ -1,0 +1,164 @@
+{
+  "estimator": {
+    "name": "one-way random-effects ANOVA, Donner-Koval correction for unbalanced clusters",
+    "cluster_size_term": "Fisher's k0",
+    "design_effect_formula": "1 + (k0 - 1) * icc_corrected",
+    "point_estimates_truncated_at_zero": false
+  },
+  "outcomes": {
+    "rage_click_present": {
+      "primary": true,
+      "sessions_within_personas": {
+        "status": "computed",
+        "icc_corrected": 0.618915001847168,
+        "icc_uncorrected": 0.618915001847168,
+        "estimates_diverge": false,
+        "divergence_threshold": 0.02,
+        "k0": 3.0,
+        "mean_cluster_size_arithmetic": 3.0,
+        "design_effect": 2.237830003694336,
+        "n_clusters": 150,
+        "n_observations": 450,
+        "msb": 0.3914839671886651,
+        "msw": 0.06666666666666668,
+        "grand_mean": 0.22444444444444445,
+        "cluster_size_min": 3,
+        "cluster_size_max": 3
+      },
+      "personas_within_segments": {
+        "status": "computed",
+        "icc_corrected": -0.015539054035324937,
+        "icc_uncorrected": -0.015513805837080903,
+        "estimates_diverge": false,
+        "divergence_threshold": 0.02,
+        "k0": 49.92,
+        "mean_cluster_size_arithmetic": 50.0,
+        "design_effect": 0.239829476591904,
+        "n_clusters": 3,
+        "n_observations": 150,
+        "msb": 0.03113683127572019,
+        "msw": 0.1318464628649814,
+        "grand_mean": 0.22444444444444442,
+        "cluster_size_min": 48,
+        "cluster_size_max": 54
+      }
+    },
+    "completion_family_outcome": {
+      "primary": false,
+      "sessions_within_personas": {
+        "status": "computed",
+        "icc_corrected": 0.4601612270160924,
+        "icc_uncorrected": 0.4601612270160924,
+        "estimates_diverge": false,
+        "divergence_threshold": 0.02,
+        "k0": 3.0,
+        "mean_cluster_size_arithmetic": 3.0,
+        "design_effect": 1.9203224540321848,
+        "n_clusters": 150,
+        "n_observations": 450,
+        "msb": 0.31619686800894853,
+        "msw": 0.0888888888888889,
+        "grand_mean": 0.20666666666666667,
+        "cluster_size_min": 3,
+        "cluster_size_max": 3
+      },
+      "personas_within_segments": {
+        "status": "computed",
+        "icc_corrected": 0.0019597624244113,
+        "icc_uncorrected": 0.001956632939789384,
+        "estimates_diverge": false,
+        "divergence_threshold": 0.02,
+        "k0": 49.92,
+        "mean_cluster_size_arithmetic": 50.0,
+        "design_effect": 1.0958715778022008,
+        "n_clusters": 3,
+        "n_observations": 150,
+        "msb": 0.150462962962963,
+        "msw": 0.13703073822121442,
+        "grand_mean": 0.26666666666666666,
+        "cluster_size_min": 48,
+        "cluster_size_max": 54
+      }
+    },
+    "time_to_completion_ms": {
+      "primary": false,
+      "sessions_within_personas": {
+        "status": "computed",
+        "icc_corrected": 0.8637423046194673,
+        "icc_uncorrected": 0.8633328519749968,
+        "estimates_diverge": false,
+        "divergence_threshold": 0.02,
+        "k0": 1.8172043010752688,
+        "mean_cluster_size_arithmetic": 1.8235294117647058,
+        "design_effect": 1.7058539263556938,
+        "n_clusters": 51,
+        "n_observations": 93,
+        "msb": 54021827140.13129,
+        "msw": 4315076193.003968,
+        "grand_mean": 96639.05376344085,
+        "cluster_size_min": 1,
+        "cluster_size_max": 3
+      },
+      "personas_within_segments": {
+        "status": "computed",
+        "icc_corrected": 0.01278658398123773,
+        "icc_uncorrected": 0.012649814923917096,
+        "estimates_diverge": false,
+        "divergence_threshold": 0.02,
+        "k0": 19.78333333333333,
+        "mean_cluster_size_arithmetic": 20.0,
+        "design_effect": 1.2401746691142486,
+        "n_clusters": 3,
+        "n_observations": 60,
+        "msb": 49975108704.73541,
+        "msw": 39781571909.9854,
+        "grand_mean": 126375.66944444444,
+        "cluster_size_min": 16,
+        "cluster_size_max": 23
+      }
+    },
+    "session_mean_l2l3_confidence": {
+      "primary": false,
+      "sessions_within_personas": {
+        "status": "computed",
+        "icc_corrected": 0.33916547988147644,
+        "icc_uncorrected": 0.3391015850768426,
+        "estimates_diverge": false,
+        "divergence_threshold": 0.02,
+        "k0": 2.7611174843106823,
+        "mean_cluster_size_arithmetic": 2.761904761904762,
+        "design_effect": 1.5973102566938913,
+        "n_clusters": 147,
+        "n_observations": 406,
+        "msb": 0.017592370974212103,
+        "msw": 0.007278264183035569,
+        "grand_mean": 0.8179527835849533,
+        "cluster_size_min": 1,
+        "cluster_size_max": 3
+      },
+      "personas_within_segments": {
+        "status": "computed",
+        "icc_corrected": 0.14707806980376348,
+        "icc_uncorrected": 0.1468773087817952,
+        "estimates_diverge": false,
+        "divergence_threshold": 0.02,
+        "k0": 49.92,
+        "mean_cluster_size_arithmetic": 50.0,
+        "design_effect": 8.195059174800111,
+        "n_clusters": 3,
+        "n_observations": 150,
+        "msb": 0.049424508527003294,
+        "msw": 0.005143983260240489,
+        "grand_mean": 0.8040103599218952,
+        "cluster_size_min": 48,
+        "cluster_size_max": 54
+      }
+    }
+  },
+  "notes": {
+    "retention_contributes_no_within_persona_replication": true,
+    "replicate_index_not_in_event_payloads": "spec-change 105 deliberately kept replicate_index out of event schemas (frontier-gated); coverage_session_substrate.csv carries a derived replicate_ordinal instead. ICC needs only the persona grouping, which persona_id supplies.",
+    "n_sessions": 475,
+    "n_pairings": 6
+  }
+}

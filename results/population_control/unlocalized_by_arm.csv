@@ -1,0 +1,13 @@
+arm_id,pairing_id,n_findings,n_unlocalized,unlocalized_by_type,n_excluded_not_target
+control@activation-default,activation-default,2,0,{},0
+control@retention-default,retention-default,2,0,{},0
+dead_control_home_chip_05@activation-default,activation-default,3,0,{},0
+dead_control_home_chip_05@retention-default,retention-default,4,0,{},0
+dead_control_home_chip_10@activation-default,activation-default,6,0,{},0
+dead_control_home_chip_10@retention-default,retention-default,4,0,{},0
+entry_removal_saved_partial@activation-default,activation-default,4,0,{},0
+entry_removal_saved_partial@retention-default,retention-default,3,0,{},0
+entry_removal_saved_total@activation-default,activation-default,2,0,{},0
+entry_removal_saved_total@retention-default,retention-default,2,0,{},0
+server_error_saved_route@activation-default,activation-default,2,0,{},0
+server_error_saved_route@retention-default,retention-default,2,0,{},0

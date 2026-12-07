@@ -1,0 +1,28 @@
+row,population,arm_id,pairing_id,n_false_positives,by_type_and_locus
+seeded_arm_false_positives,control,dead_control_home_chip_05,activation-default,0,{}
+seeded_arm_false_positives,control,dead_control_home_chip_05,retention-default,2,"{""confusion_topology:/saved"": 1, ""findability_gap:/itinerary"": 1}"
+seeded_arm_false_positives,control,dead_control_home_chip_10,activation-default,1,"{""findability_gap:/itinerary"": 1}"
+seeded_arm_false_positives,control,dead_control_home_chip_10,retention-default,2,"{""findability_gap:/itinerary"": 1, ""findability_gap:/saved"": 1}"
+seeded_arm_false_positives,control,entry_removal_saved_partial,activation-default,2,"{""rage_click:(segment)"": 2}"
+seeded_arm_false_positives,control,entry_removal_saved_partial,retention-default,1,"{""rage_click:(segment)"": 1}"
+seeded_arm_false_positives,control,entry_removal_saved_total,activation-default,0,{}
+seeded_arm_false_positives,control,entry_removal_saved_total,retention-default,1,"{""rage_click:(segment)"": 1}"
+seeded_arm_false_positives,control,server_error_saved_route,activation-default,0,{}
+seeded_arm_false_positives,control,server_error_saved_route,retention-default,0,{}
+baseline_size_by_pairing (upper bound),control,control,activation-default,2,"[""/import"", ""/session""]"
+baseline_size_by_pairing (upper bound),control,control,retention-default,2,"[""/import"", ""/session""]"
+seeded_arm_false_positives,rs_reseed_1,dead_control_home_chip_05__rs_reseed_1,activation-default,0,{}
+seeded_arm_false_positives,rs_reseed_1,dead_control_home_chip_10__rs_reseed_1,activation-default,0,{}
+seeded_arm_false_positives,rs_reseed_1,entry_removal_saved_total__rs_reseed_1,activation-default,1,"{""rage_click:(segment)"": 1}"
+seeded_arm_false_positives,rs_reseed_1,server_error_saved_route__rs_reseed_1,activation-default,0,{}
+baseline_size_by_pairing (upper bound),rs_reseed_1,control,activation-default,3,"[""/import"", ""/itinerary"", ""/session""]"
+seeded_arm_false_positives,rs_reseed_2,dead_control_home_chip_05__rs_reseed_2,activation-default,2,"{""findability_gap:/itinerary"": 1, ""findability_gap:/session"": 1}"
+seeded_arm_false_positives,rs_reseed_2,dead_control_home_chip_10__rs_reseed_2,activation-default,0,{}
+seeded_arm_false_positives,rs_reseed_2,entry_removal_saved_total__rs_reseed_2,activation-default,0,{}
+seeded_arm_false_positives,rs_reseed_2,server_error_saved_route__rs_reseed_2,activation-default,3,"{""findability_gap:/itinerary"": 1, ""findability_gap:/session"": 1, ""rage_click:(segment)"": 1}"
+baseline_size_by_pairing (upper bound),rs_reseed_2,control,activation-default,5,"[""/import"", ""funnel:confident_power_user:budget_abandon"", ""funnel:first_time_novice:complete_verified"", ""funnel:low_tech_literacy_user:budget_abandon"", ""rage_click:first_time_novice""]"
+seeded_arm_false_positives,rs_mix,dead_control_home_chip_05__rs_mix,activation-default,0,{}
+seeded_arm_false_positives,rs_mix,dead_control_home_chip_10__rs_mix,activation-default,1,"{""findability_gap:/import"": 1}"
+seeded_arm_false_positives,rs_mix,entry_removal_saved_total__rs_mix,activation-default,1,"{""confusion_topology:/"": 1}"
+seeded_arm_false_positives,rs_mix,server_error_saved_route__rs_mix,activation-default,1,"{""findability_gap:/import"": 1}"
+baseline_size_by_pairing (upper bound),rs_mix,control,activation-default,2,"[""/itinerary"", ""/session""]"

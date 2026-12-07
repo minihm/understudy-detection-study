@@ -1,0 +1,63 @@
+{
+  "_what": "sealed control baseline, population rs_reseed_2; shape pinned by freeze/amendments/2026-10-06-amendment-1.json item 1",
+  "_committed_form": "structure and hashes only: evidence_locus is committed as its sha256 (utf-8), evidence as the sha256 of its canonical JSON (sort_keys, no whitespace); full payloads untracked at runs/<arm_id>/baseline_evidence.json",
+  "population": "rs_reseed_2",
+  "arm_id": "control__rs_reseed_2",
+  "written_utc": "2026-10-09T07:57:11+00:00",
+  "baseline": [
+    {
+      "pairing_id": "activation-default",
+      "taxonomy_type": "findability_gap",
+      "evidence_locus_sha256": "0975c5239426d08fc917d5481c3e960f6121383f6413034d9bfdbb8a3a7a78e1",
+      "locus_display": "/import",
+      "finding_id": "4aa29b35-0070-50c0-8852-3e6c0d94a3d3",
+      "evidence_sha256": "5f6703e976dbac7e4310aaa6d3dbc8d695f73f5307b5a754b289a378a8e43184",
+      "run_id": "d2b424fa-35ef-43de-9e9d-b0d3fd8b7961"
+    },
+    {
+      "pairing_id": "activation-default",
+      "taxonomy_type": "funnel_segment_deviation",
+      "evidence_locus_sha256": "aaa31c3741a6bcac1a89c83c671a981a7c27d28e635e4b3efa01317515eadab3",
+      "locus_display": "funnel:confident_power_user:budget_abandon",
+      "finding_id": "496a34ac-eaf6-5959-97c1-d285bd4d7725",
+      "evidence_sha256": "30443753841eb7537f7c50d98084ebda8e6f7cb1410e658acca7d907a83cfebd",
+      "run_id": "d2b424fa-35ef-43de-9e9d-b0d3fd8b7961"
+    },
+    {
+      "pairing_id": "activation-default",
+      "taxonomy_type": "funnel_segment_deviation",
+      "evidence_locus_sha256": "dd87380a2a7b4e12bb9aed5e99944a51784e0ea4a1aa251157068308e64e97a9",
+      "locus_display": "funnel:low_tech_literacy_user:budget_abandon",
+      "finding_id": "78434e87-3c04-5b1a-bb58-c7b075c0293c",
+      "evidence_sha256": "1fcda64fe2043e64a1ff226da502887eea25f975a3b0b9c05c4e338cb5bc1941",
+      "run_id": "d2b424fa-35ef-43de-9e9d-b0d3fd8b7961"
+    },
+    {
+      "pairing_id": "activation-default",
+      "taxonomy_type": "funnel_segment_deviation",
+      "evidence_locus_sha256": "26753d6e70df200c659a980c8ae65d9ce193ce2708fc1a188e36736a27ab7516",
+      "locus_display": "funnel:first_time_novice:complete_verified",
+      "finding_id": "eebe833f-50c6-5f89-917b-21497b7a857e",
+      "evidence_sha256": "817b66ac6cc30f7b97bba3cbc90fce5bfd2eb08a0cb302573531f8f2166ac3a8",
+      "run_id": "d2b424fa-35ef-43de-9e9d-b0d3fd8b7961"
+    },
+    {
+      "pairing_id": "activation-default",
+      "taxonomy_type": "rage_click",
+      "evidence_locus_sha256": "6dc89ad32c9dc5936ff02d2c34f5e59f5ccf22f1afc7e4d7e51cd3140b1541bb",
+      "locus_display": "rage_click:first_time_novice",
+      "finding_id": "5c84fc93-1317-580a-a3b4-c2fb790bfb37",
+      "evidence_sha256": "5299ac6c9556c59fc73bb551529d433a7b9e9f3599829c35d4a3092c9b956c32",
+      "run_id": "d2b424fa-35ef-43de-9e9d-b0d3fd8b7961"
+    }
+  ],
+  "pairings_with_no_findings": [],
+  "per_pairing": {
+    "activation-default": {
+      "run_id": "d2b424fa-35ef-43de-9e9d-b0d3fd8b7961",
+      "n_ledger_rows": 5,
+      "n_rows": 5,
+      "n_excluded_not_target": 0
+    }
+  }
+}

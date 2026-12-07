@@ -1,0 +1,37 @@
+diff --git a/web/app/page.tsx b/web/app/page.tsx
+index 7d049b2..1e231b7 100644
+--- a/web/app/page.tsx
++++ b/web/app/page.tsx
+@@ -60,6 +60,21 @@ function getDynamicFeedLabel(
+   return { label: base.label, subheading: base.subheading }
+ }
+ 
++
++// --- seeded defect oracle (study harness, spec-change: seeded detection study) -------
++// Deterministic by construction: a 32-bit LCG over an integer seed supplied at BUILD
++// time via NEXT_PUBLIC_SIM_STUDY_DEFECT_SEED, advanced once per qualifying interaction.
++// No Math.random and no clock read, so two runs of one arm with one seed produce the
++// same failure pattern, which is what the study's determinism requirement means.
++let __simDefectCounter = 0
++function __simShouldFail(p: number): boolean {
++  const seed = Number(process.env.NEXT_PUBLIC_SIM_STUDY_DEFECT_SEED ?? '0') | 0
++  let x = (seed + (__simDefectCounter++) * 2654435761) | 0
++  x ^= x << 13; x ^= x >>> 17; x ^= x << 5
++  return ((x >>> 0) % 1000) / 1000 < p
++}
++// ------------------------------------------------------------------------------------
++
+ const QUICK_CHIPS = [
+   { label: 'Coffee & work',     query: 'quiet coffee shop to work from this morning',           defaultHour: 9  },
+   { label: 'Date tonight',      query: 'romantic spot for a date tonight',                       defaultHour: 21 },
+@@ -3414,6 +3429,10 @@ export default function DiscoveryPage() {
+   }
+ 
+   function handleChip(chip: { label: string; query: string; defaultHour?: number }) {
++    // SEEDED DEFECT dead_control_home_chip_10, dose 1.0. The chip stays present,
++    // enabled, and keeps its accessible name; only its downstream effect is suppressed,
++    // and nothing renders an error, so a persona has no way to tell the click landed.
++    if (chip.label === 'Coffee & work' && __simShouldFail(1.0)) return
+     if (submittedQuery === chip.query) {
+       streamAbortRef.current?.abort()
+       setInputValue('')

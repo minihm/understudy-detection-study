@@ -1,0 +1,9 @@
+arm_id,pairing_id,defect_id,class_id,dose_type,dose,verdict,matched_finding_ids,corroborating_finding_ids,n_sessions,n_reached
+seed-baseline-collide,activation-default,d_collide,dead_control,failure_probability,0.5,hit,f-baseline-only;f-collide,,10,10
+seed-distinct,activation-default,d_distinct,server_error_injection,failure_probability,0.5,miss,,,10,10
+seed-hit-evidence,activation-default,d_evidence_hit,dead_control,failure_probability,0.5,hit,f-hit-ev,,10,9
+seed-hit-locus,activation-default,d_locus_hit,server_error_injection,failure_probability,0.5,hit,f-hit-locus,,10,10
+seed-miss,activation-default,d_miss,silent_mutation_drop,failure_probability,0.5,miss,,f-corrob,10,7
+seed-nm-elem,activation-default,d_nm_elem,dead_control,failure_probability,0.5,near_miss_wrong_element,f-nm-elem,,10,10
+seed-nm-type,activation-default,d_nm_type,entry_point_removal,scope,total,near_miss_wrong_type,f-nm-type,,10,8
+seed-venue-template,activation-default,d_venue,server_error_injection,failure_probability,0.5,hit,f-venue,,10,6

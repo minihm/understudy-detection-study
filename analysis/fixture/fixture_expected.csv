@@ -1,0 +1,9 @@
+arm_id,defect_id,verdict
+seed-baseline-collide,d_collide,hit
+seed-distinct,d_distinct,miss
+seed-hit-evidence,d_evidence_hit,hit
+seed-hit-locus,d_locus_hit,hit
+seed-miss,d_miss,miss
+seed-nm-elem,d_nm_elem,near_miss_wrong_element
+seed-nm-type,d_nm_type,near_miss_wrong_type
+seed-venue-template,d_venue,hit

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 311" width="320" height="311" role="img" aria-labelledby="fig1-narrow-t fig1-narrow-d">
+<title id="fig1-narrow-t">Dead-chip detection by dose and interaction mode, against the predicted ceiling</title>
+<desc id="fig1-narrow-d">Dot chart, module 7 population. Filled dots: observed share caught of sessions that reached the chip. Open circles: the frozen per-session ceiling. 0.50 activation: 1 of 19, ceiling 0.629; 0.50 retention: 0 of 17, ceiling 0.512; 1.00 activation: 9 of 19, ceiling 1.000; 1.00 retention: 0 of 10, ceiling 1.000</desc>
+<style>
+text{font-size:13px}
+text{font-family:var(--font-mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace)}
+.ink{fill:var(--ink,#1d1c1a)}
+.muted{fill:var(--ink-muted,#55524c)}
+.acc{fill:var(--accent,#8e3041)}
+.fill-line{fill:var(--line,#dfddd7)}
+.s-ink{stroke:var(--ink,#1d1c1a)}
+.s-muted{stroke:var(--ink-muted,#55524c)}
+.s-line{stroke:var(--line,#dfddd7)}
+.s-acc{stroke:var(--accent,#8e3041)}
+</style>
+<text x="8.0" y="18.0" class="ink">0.50, activation</text>
+<text x="30.7" y="36.0" class="muted">1 of 19</text>
+<text x="196.1" y="36.0" class="muted" text-anchor="middle">ceiling 0.629</text>
+<line x1="20.0" y1="41.0" x2="20.0" y2="55.0" class="s-line" stroke-width="1"/>
+<line x1="90.0" y1="41.0" x2="90.0" y2="55.0" class="s-line" stroke-width="1"/>
+<line x1="160.0" y1="41.0" x2="160.0" y2="55.0" class="s-line" stroke-width="1"/>
+<line x1="230.0" y1="41.0" x2="230.0" y2="55.0" class="s-line" stroke-width="1"/>
+<line x1="300.0" y1="41.0" x2="300.0" y2="55.0" class="s-line" stroke-width="1"/>
+<g class="mark" data-emphasis="half dose in activation mode"><title>0.50, activation: 1 of 19 that reached the chip caught, predicted ceiling 0.629</title>
+<line x1="34.7" y1="48.0" x2="196.1" y2="48.0" class="s-acc" stroke-width="3"/>
+<circle cx="196.1" cy="48.0" r="5" fill="none" class="s-muted" stroke-width="1.5"><title>predicted ceiling 0.629</title></circle>
+<circle cx="34.7" cy="48.0" r="5" class="acc"><title>observed 1 of 19 that reached the chip</title></circle></g>
+<text x="8.0" y="76.0" class="ink">0.50, retention</text>
+<text x="16.0" y="94.0" class="muted">0 of 17</text>
+<text x="163.4" y="94.0" class="muted" text-anchor="middle">ceiling 0.512</text>
+<line x1="20.0" y1="99.0" x2="20.0" y2="113.0" class="s-line" stroke-width="1"/>
+<line x1="90.0" y1="99.0" x2="90.0" y2="113.0" class="s-line" stroke-width="1"/>
+<line x1="160.0" y1="99.0" x2="160.0" y2="113.0" class="s-line" stroke-width="1"/>
+<line x1="230.0" y1="99.0" x2="230.0" y2="113.0" class="s-line" stroke-width="1"/>
+<line x1="300.0" y1="99.0" x2="300.0" y2="113.0" class="s-line" stroke-width="1"/>
+<g class="mark"><title>0.50, retention: 0 of 17 that reached the chip caught, predicted ceiling 0.512</title>
+<line x1="20.0" y1="106.0" x2="163.4" y2="106.0" class="s-line" stroke-width="2"/>
+<circle cx="163.4" cy="106.0" r="5" fill="none" class="s-muted" stroke-width="1.5"><title>predicted ceiling 0.512</title></circle>
+<circle cx="20.0" cy="106.0" r="5" class="ink"><title>observed 0 of 17 that reached the chip</title></circle></g>
+<text x="8.0" y="134.0" class="ink">1.00, activation</text>
+<text x="152.6" y="152.0" class="muted" text-anchor="middle">9 of 19</text>
+<line x1="20.0" y1="157.0" x2="20.0" y2="171.0" class="s-line" stroke-width="1"/>
+<line x1="90.0" y1="157.0" x2="90.0" y2="171.0" class="s-line" stroke-width="1"/>
+<line x1="160.0" y1="157.0" x2="160.0" y2="171.0" class="s-line" stroke-width="1"/>
+<line x1="230.0" y1="157.0" x2="230.0" y2="171.0" class="s-line" stroke-width="1"/>
+<line x1="300.0" y1="157.0" x2="300.0" y2="171.0" class="s-line" stroke-width="1"/>
+<g class="mark"><title>1.00, activation: 9 of 19 that reached the chip caught, predicted ceiling 1.000</title>
+<line x1="152.6" y1="164.0" x2="300.0" y2="164.0" class="s-line" stroke-width="2"/>
+<circle cx="300.0" cy="164.0" r="5" fill="none" class="s-muted" stroke-width="1.5"><title>predicted ceiling 1.000</title></circle>
+<circle cx="152.6" cy="164.0" r="5" class="ink"><title>observed 9 of 19 that reached the chip</title></circle></g>
+<text x="8.0" y="192.0" class="ink">1.00, retention</text>
+<text x="16.0" y="210.0" class="muted">0 of 10</text>
+<line x1="20.0" y1="215.0" x2="20.0" y2="229.0" class="s-line" stroke-width="1"/>
+<line x1="90.0" y1="215.0" x2="90.0" y2="229.0" class="s-line" stroke-width="1"/>
+<line x1="160.0" y1="215.0" x2="160.0" y2="229.0" class="s-line" stroke-width="1"/>
+<line x1="230.0" y1="215.0" x2="230.0" y2="229.0" class="s-line" stroke-width="1"/>
+<line x1="300.0" y1="215.0" x2="300.0" y2="229.0" class="s-line" stroke-width="1"/>
+<g class="mark"><title>1.00, retention: 0 of 10 that reached the chip caught, predicted ceiling 1.000</title>
+<line x1="20.0" y1="222.0" x2="300.0" y2="222.0" class="s-line" stroke-width="2"/>
+<circle cx="300.0" cy="222.0" r="5" fill="none" class="s-muted" stroke-width="1.5"><title>predicted ceiling 1.000</title></circle>
+<circle cx="20.0" cy="222.0" r="5" class="ink"><title>observed 0 of 10 that reached the chip</title></circle></g>
+<line x1="20.0" y1="238.0" x2="20.0" y2="244.0" class="s-line" stroke-width="1"/>
+<line x1="90.0" y1="238.0" x2="90.0" y2="244.0" class="s-line" stroke-width="1"/>
+<line x1="160.0" y1="238.0" x2="160.0" y2="244.0" class="s-line" stroke-width="1"/>
+<line x1="230.0" y1="238.0" x2="230.0" y2="244.0" class="s-line" stroke-width="1"/>
+<line x1="300.0" y1="238.0" x2="300.0" y2="244.0" class="s-line" stroke-width="1"/>
+<text x="20.0" y="262.0" class="muted" text-anchor="middle">0.00</text>
+<text x="90.0" y="262.0" class="muted" text-anchor="middle">0.25</text>
+<text x="160.0" y="262.0" class="muted" text-anchor="middle">0.50</text>
+<text x="230.0" y="262.0" class="muted" text-anchor="middle">0.75</text>
+<text x="300.0" y="262.0" class="muted" text-anchor="middle">1.00</text>
+<text x="160.0" y="282.0" class="muted" text-anchor="middle">share of sessions that reached the</text>
+<text x="160.0" y="299.0" class="muted" text-anchor="middle">chip and were caught</text>
+</svg>

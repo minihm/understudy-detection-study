@@ -1,0 +1,37 @@
+{
+  "assertion": "DIFF-6",
+  "baseline_crawl": "harness-baseline",
+  "pass": true,
+  "defects": [
+    {
+      "defect_id": "entry_removal_saved_total",
+      "destination": "/saved",
+      "entry_actions": [
+        "click:Saved"
+      ],
+      "N_crawl": 4,
+      "N_patched_crawl": 0,
+      "k_crawl": 4,
+      "N_record": 4,
+      "k_record": 4,
+      "level_id": "total",
+      "k_rule_for_N_crawl": 4,
+      "pass": true
+    },
+    {
+      "defect_id": "entry_removal_saved_partial",
+      "destination": "/saved",
+      "entry_actions": [
+        "click:Saved"
+      ],
+      "N_crawl": 4,
+      "N_patched_crawl": 2,
+      "k_crawl": 2,
+      "N_record": 4,
+      "k_record": 2,
+      "level_id": "partial",
+      "k_rule_for_N_crawl": 2,
+      "pass": true
+    }
+  ]
+}

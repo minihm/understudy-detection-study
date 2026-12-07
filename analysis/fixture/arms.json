@@ -1,0 +1,373 @@
+{
+  "arms": [
+    {
+      "arm_id": "control",
+      "pairing_id": "activation-default",
+      "n_sessions": 10,
+      "defects": [],
+      "findings": [
+        {
+          "finding_id": "f-ctl-rage",
+          "taxonomy_type": "rage_click",
+          "evidence_locus": "rage_click:explorer",
+          "evidence": {
+            "segment": "explorer",
+            "fraction": 0.4,
+            "incident_by_session": {
+              "s1": {
+                "eid": "deadbeef"
+              }
+            }
+          }
+        },
+        {
+          "finding_id": "f-ctl-gap",
+          "taxonomy_type": "findability_gap",
+          "evidence_locus": "/legacy",
+          "evidence": {
+            "url_pattern": "/legacy"
+          }
+        }
+      ]
+    },
+    {
+      "arm_id": "seed-hit-evidence",
+      "pairing_id": "activation-default",
+      "n_sessions": 10,
+      "defects": [
+        {
+          "defect_id": "d_evidence_hit",
+          "class_id": "dead_control",
+          "location": {
+            "url_path": "/",
+            "element": "77f79eb5",
+            "source_file": "x",
+            "source_anchor": "y"
+          },
+          "dose": {
+            "dose_type": "failure_probability",
+            "value": 0.5
+          },
+          "expected_taxonomy_types": [
+            "rage_click",
+            "confusion_topology"
+          ]
+        }
+      ],
+      "reached": {
+        "d_evidence_hit": 9
+      },
+      "findings": [
+        {
+          "finding_id": "f-hit-ev",
+          "taxonomy_type": "rage_click",
+          "evidence_locus": "rage_click:explorer",
+          "evidence": {
+            "segment": "explorer",
+            "fraction": 0.4,
+            "incident_by_session": {
+              "s1": {
+                "eid": "77f79eb5"
+              }
+            },
+            "url_patterns": [
+              "/"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "arm_id": "seed-hit-locus",
+      "pairing_id": "activation-default",
+      "n_sessions": 10,
+      "defects": [
+        {
+          "defect_id": "d_locus_hit",
+          "class_id": "server_error_injection",
+          "location": {
+            "url_path": "/Plans/",
+            "element": "(route)",
+            "source_file": "x",
+            "source_anchor": "y"
+          },
+          "dose": {
+            "dose_type": "failure_probability",
+            "value": 0.5
+          },
+          "expected_taxonomy_types": [
+            "confusion_topology"
+          ]
+        }
+      ],
+      "reached": {
+        "d_locus_hit": 10
+      },
+      "findings": [
+        {
+          "finding_id": "f-hit-locus",
+          "taxonomy_type": "confusion_topology",
+          "evidence_locus": "confusion:/plans",
+          "evidence": {
+            "url_pattern": "/plans"
+          }
+        }
+      ]
+    },
+    {
+      "arm_id": "seed-distinct",
+      "pairing_id": "activation-default",
+      "n_sessions": 10,
+      "defects": [
+        {
+          "defect_id": "d_distinct",
+          "class_id": "server_error_injection",
+          "location": {
+            "url_path": "/plans",
+            "element": "(route)",
+            "source_file": "x",
+            "source_anchor": "y"
+          },
+          "dose": {
+            "dose_type": "failure_probability",
+            "value": 0.5
+          },
+          "expected_taxonomy_types": [
+            "confusion_topology"
+          ]
+        }
+      ],
+      "reached": {
+        "d_distinct": 10
+      },
+      "findings": [
+        {
+          "finding_id": "f-fp-plan",
+          "taxonomy_type": "confusion_topology",
+          "evidence_locus": "confusion:/plan",
+          "evidence": {
+            "url_pattern": "/plan"
+          }
+        }
+      ]
+    },
+    {
+      "arm_id": "seed-nm-type",
+      "pairing_id": "activation-default",
+      "n_sessions": 10,
+      "defects": [
+        {
+          "defect_id": "d_nm_type",
+          "class_id": "entry_point_removal",
+          "location": {
+            "url_path": "/saved",
+            "element": "(route)",
+            "source_file": "x",
+            "source_anchor": "y"
+          },
+          "dose": {
+            "dose_type": "scope",
+            "level_id": "total"
+          },
+          "expected_taxonomy_types": [
+            "findability_gap"
+          ]
+        }
+      ],
+      "reached": {
+        "d_nm_type": 8
+      },
+      "findings": [
+        {
+          "finding_id": "f-nm-type",
+          "taxonomy_type": "confusion_topology",
+          "evidence_locus": "confusion:/saved",
+          "evidence": {
+            "url_pattern": "/saved"
+          }
+        }
+      ]
+    },
+    {
+      "arm_id": "seed-nm-elem",
+      "pairing_id": "activation-default",
+      "n_sessions": 10,
+      "defects": [
+        {
+          "defect_id": "d_nm_elem",
+          "class_id": "dead_control",
+          "location": {
+            "url_path": "/",
+            "element": "77f79eb5",
+            "source_file": "x",
+            "source_anchor": "y"
+          },
+          "dose": {
+            "dose_type": "failure_probability",
+            "value": 0.5
+          },
+          "expected_taxonomy_types": [
+            "rage_click"
+          ]
+        }
+      ],
+      "reached": {
+        "d_nm_elem": 10
+      },
+      "findings": [
+        {
+          "finding_id": "f-nm-elem",
+          "taxonomy_type": "rage_click",
+          "evidence_locus": "rage_click:explorer",
+          "evidence": {
+            "segment": "explorer",
+            "fraction": 0.4,
+            "incident_by_session": {
+              "s1": {
+                "eid": "ffffffff"
+              }
+            },
+            "url_patterns": [
+              "/"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "arm_id": "seed-miss",
+      "pairing_id": "activation-default",
+      "n_sessions": 10,
+      "defects": [
+        {
+          "defect_id": "d_miss",
+          "class_id": "silent_mutation_drop",
+          "location": {
+            "url_path": "/venues/<id>",
+            "element": "8bda4ade",
+            "source_file": "x",
+            "source_anchor": "y"
+          },
+          "dose": {
+            "dose_type": "failure_probability",
+            "value": 0.5
+          },
+          "expected_taxonomy_types": [
+            "rage_click"
+          ]
+        }
+      ],
+      "reached": {
+        "d_miss": 7
+      },
+      "findings": [
+        {
+          "finding_id": "f-corrob",
+          "taxonomy_type": "funnel_segment_deviation",
+          "evidence_locus": "funnel:explorer:abandon",
+          "evidence": {}
+        }
+      ]
+    },
+    {
+      "arm_id": "seed-venue-template",
+      "pairing_id": "activation-default",
+      "n_sessions": 10,
+      "defects": [
+        {
+          "defect_id": "d_venue",
+          "class_id": "server_error_injection",
+          "location": {
+            "url_path": "/venues/<id>",
+            "element": "(route)",
+            "source_file": "x",
+            "source_anchor": "y"
+          },
+          "dose": {
+            "dose_type": "failure_probability",
+            "value": 0.5
+          },
+          "expected_taxonomy_types": [
+            "confusion_topology"
+          ]
+        }
+      ],
+      "reached": {
+        "d_venue": 6
+      },
+      "findings": [
+        {
+          "finding_id": "f-venue",
+          "taxonomy_type": "confusion_topology",
+          "evidence_locus": "confusion:/venues/conf_ovt_ABC123",
+          "evidence": {
+            "url_pattern": "/venues/conf_ovt_ABC123"
+          }
+        }
+      ]
+    },
+    {
+      "arm_id": "seed-baseline-collide",
+      "pairing_id": "activation-default",
+      "n_sessions": 10,
+      "defects": [
+        {
+          "defect_id": "d_collide",
+          "class_id": "dead_control",
+          "location": {
+            "url_path": "/",
+            "element": "aaaa1111",
+            "source_file": "x",
+            "source_anchor": "y"
+          },
+          "dose": {
+            "dose_type": "failure_probability",
+            "value": 0.5
+          },
+          "expected_taxonomy_types": [
+            "rage_click"
+          ]
+        }
+      ],
+      "reached": {
+        "d_collide": 10
+      },
+      "findings": [
+        {
+          "finding_id": "f-collide",
+          "taxonomy_type": "rage_click",
+          "evidence_locus": "rage_click:explorer",
+          "evidence": {
+            "segment": "explorer",
+            "fraction": 0.4,
+            "incident_by_session": {
+              "s1": {
+                "eid": "aaaa1111"
+              }
+            },
+            "url_patterns": [
+              "/"
+            ]
+          }
+        },
+        {
+          "finding_id": "f-baseline-only",
+          "taxonomy_type": "rage_click",
+          "evidence_locus": "rage_click:explorer",
+          "evidence": {
+            "segment": "explorer",
+            "fraction": 0.4,
+            "incident_by_session": {
+              "s1": {
+                "eid": "deadbeef"
+              }
+            },
+            "url_patterns": [
+              "/"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

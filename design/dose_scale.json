@@ -1,0 +1,116 @@
+{
+  "_module": "01-defect-taxonomy-and-dose-scale",
+  "_written": "2026-09-19",
+  "_status": "open to revision until the module 6 freeze; after it the levels are fixed as part of frozen item (a), the defect set with doses and locations",
+  "_principle": "Dose is failure probability or scope. It is never a subjective severity label, and no level below is named for how bad it feels.",
+  "failure_probability": {
+    "dose_type": "failure_probability",
+    "definition": "The probability that a single qualifying interaction fails, drawn per interaction from a seeded RNG whose seed is supplied by the arm config through the defect record's seed_slot. No wall clock and no unseeded randomness, so an arm replays identically.",
+    "levels": [
+      0.25,
+      0.5,
+      1.0
+    ],
+    "level_notes": [
+      {
+        "value": 0.25,
+        "note": "Intermittent. A persona that interacts 4 times sees roughly 1 failure. This is the level where detection is expected to be hardest and where the power curve earns its place as the headline."
+      },
+      {
+        "value": 0.5,
+        "note": "Coin flip. Chosen as the midpoint rather than tuned, and stated as a disclosed choice."
+      },
+      {
+        "value": 1.0,
+        "note": "Deterministic. Every qualifying interaction fails. Anchored below."
+      }
+    ],
+    "why_these_levels": "3 levels is the minimum that can show a monotone dose-response rather than a 2-point line, and each additional level multiplies arm count directly. The values are the module 1 spec's own example values, adopted rather than re-derived, and recorded as a disclosed design choice so a reader can see they were not chosen after seeing results."
+  },
+  "scope": {
+    "dose_type": "scope",
+    "definition": "The number k of affected surfaces out of the N that currently carry the interaction, where N is counted from module 0's measured coverage rather than assumed. Scope is an integer k reported alongside N, and the level names below are the ordered bands the study reports on.",
+    "levels": [
+      {
+        "level_id": "single_surface",
+        "rule": "k equals 1",
+        "note": "One entry point or one route affected. The destination stays reachable everywhere else."
+      },
+      {
+        "level_id": "partial",
+        "rule": "k equals ceil(N / 2), and k is neither 1 nor N",
+        "note": "Defined only when N is at least 4, so that ceil(N/2) is a genuine middle rather than collapsing onto an endpoint. This is the ORIGINAL rule, restored 2026-09-27 after module 3 corrected the N values; see _revision_made_then_withdrawn."
+      },
+      {
+        "level_id": "total",
+        "rule": "k equals N",
+        "note": "Every surface affected. The interaction is unreachable by navigation, though a directly typed URL still resolves."
+      }
+    ],
+    "n_is_measured_not_assumed": "N is the number of observable surfaces on which the interaction EXISTS, not the number on which personas were seen using it. For a control rendered by a shared layout that is every observable page; for a per-page control it is the pages that render it. The observable surfaces are the 5 cartographer-known states of travel-intel-v5: /, /import, /itinerary, /saved, /session. Each defect record at a scope dose states its own k and N so the level is checkable rather than asserted.",
+    "_the_localized_signal_is_a_step_function_not_a_curve": "Found in module 2 and recorded here because it changes what the scope axis can claim. findability_gap is BINARY: it reports 1.0 for a known state no persona visited and 0.0 otherwise. Removing k of N entry points does not make a destination progressively harder to find in that metric's eyes. The destination is either still reachable, in which case the gap value stays 0.0 for every k below N, or it is not, at k equals N. So the localized signal fires only at TOTAL scope, and a scope dose-response measured on findability_gap alone would be a step function with a single step, not a curve. This is a property of the metric rather than of the defect. The consequence for module 4, which owns the detection criterion: the scope axis's dose-response must be measured on a CONTINUOUS outcome, and module 4's own frozen reached_site instrumentation is the natural one, since the share of personas that reach the destination does fall as k rises. findability_gap then serves as the binary localized confirmation at k equals N rather than as the dose-response vehicle. Module 2 does not decide this; it records it, because selecting the sites is what surfaced it.",
+    "_revision_made_then_withdrawn": "On 2026-09-25 this rule was relaxed from N >= 4 to N >= 3, because module 2 had measured the entry-point controls at N of 2, 2, 2, 3 and 5 and the only N of 5 reached the entry page, where findability_gap can never report a gap. On 2026-09-27 module 3 found those N values were WRONG and the relaxation unnecessary, so it was withdrawn and the original rule restored. Recorded rather than erased: a change to a frozen-item definition that is quietly made and quietly removed is indistinguishable from one that was never needed, and the freeze's credibility rests on every such change being visible.",
+    "_why_the_N_values_were_wrong": "Module 2 counted N from module 0's coverage, which records where personas ACTUATED a control. That is not where the control EXISTS. The target's nav bar is rendered once in the root layout and therefore appears on every page, so its 'Saved' entry exists on all of them while personas happened to click it on only 3. Counting actuations gave N of 3 and made the partial level look unreachable; counting existence gives N of 5, the observable states, and ceil(5/2) is 3, which the original rule already allowed. The general lesson, which belongs in the write-up: a scope dose is a property of the APPLICATION's structure, and measuring it from BEHAVIOR silently understates it wherever a control is shared rather than duplicated.",
+    "_n_recounted_from_crawl_2026_10_01": "N is now COUNTED FROM THE CRAWL (assertion DIFF-6), not from behavior (module 2's error) or from a reading of the app (module 3's). The entry-point controls at /saved and /itinerary have N of 4: the clean crawl carries each entry on /, /saved, /itinerary and /import, and /session renders no nav to a guest. At N of 4 the original partial rule gives k = ceil(4/2) = 2, which is neither 1 nor N, so it still holds."
+  },
+  "anchor": {
+    "dose_level": 1.0,
+    "dose_type": "failure_probability",
+    "class_id": "dead_control",
+    "statement": "A dose 1.0 dead control is a defect class known to be detectable, because one exists in the target application by accident and the engine found it before this study was designed.",
+    "wild_finding": "An itinerary preset that did nothing, found in the wild and reproduced at 93 to 100 percent rage click across every persona segment.",
+    "reproduced_in_study": {
+      "where": "module 0 coverage run, 2026-09-19",
+      "engine_commit": "9e47dcc",
+      "target_commit": "24926fd",
+      "element": "'💻 Solo Day' button, eid e708f765, at /itinerary",
+      "actions_on_that_element": 2619,
+      "personas": 25,
+      "rage_click_present_sessions": "68 of 75 in the activation-full-day-plan pairing",
+      "rage_click_present_rate": 0.907
+    },
+    "what_the_anchor_does_and_does_not_say": [
+      "It says a dose 1.0 dead control produces a session-level rage_click rate around 0.91 in the pairing that reaches it, measured twice, once in the wild and once inside this study against the build the arms will run on.",
+      "It does NOT say dose 1.0 means 100 percent detection. The session-level rate is 0.907, not 1.0, and the run-level detection rate is a separate quantity the arms measure. Reading the anchor as a guarantee of perfect detection at full dose would make every true positive rate below it look like a defect in the instrument.",
+      "It calibrates the TOP of the scale only. Nothing here anchors 0.25 or 0.5, which is the whole reason the power curve is being measured rather than asserted."
+    ],
+    "carried_exposure": "Because this defect is live in the unseeded build, the control arm inherits it. See defect_taxonomy.json, _control_build_is_not_clean. Modules 2, 4 and 6 own that decision."
+  },
+  "_baseline_rates_for_the_control_arm": {
+    "source": "probes/coverage_session_substrate.csv, module 0 coverage run, 475 sessions",
+    "outcome": "rage_click_present",
+    "by_pairing": [
+      {
+        "pairing_id": "activation-full-day-plan",
+        "sessions": 75,
+        "present": 68,
+        "rate": 0.907
+      },
+      {
+        "pairing_id": "acquisition",
+        "sessions": 75,
+        "present": 27,
+        "rate": 0.36
+      },
+      {
+        "pairing_id": "activation-search-stress",
+        "sessions": 75,
+        "present": 6,
+        "rate": 0.08
+      },
+      {
+        "pairing_id": "activation-default",
+        "sessions": 75,
+        "present": 0,
+        "rate": 0.0
+      },
+      {
+        "pairing_id": "retention-default",
+        "sessions": 25,
+        "present": 0,
+        "rate": 0.0
+      }
+    ],
+    "note": "Recorded here because a dose is only meaningful against a baseline. A seeded dose of 0.25 on a pairing whose unseeded rate is already 0.36 is a different measurement from the same dose on a pairing whose unseeded rate is 0.0, and module 6's power analysis needs both numbers. ab-pair is excluded: it is not forward-eligible."
+  }
+}

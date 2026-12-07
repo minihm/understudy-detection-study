@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 250" width="740" height="250" role="img" aria-labelledby="t d">
+<title id="t">Dead-chip detection by dose and interaction mode, against the predicted ceiling</title><desc id="d">Dot chart, module 7 population. Filled dots: observed share caught of sessions that reached the chip. Open circles: the frozen per-session ceiling. 0.50 activation: 1 of 19, ceiling 0.629; 0.50 retention: 0 of 17, ceiling 0.512; 1.00 activation: 9 of 19, ceiling 1.000; 1.00 retention: 0 of 10, ceiling 1.000</desc>
+<style>
+  .ink { fill: var(--ink, #1d1c1a); }
+  .muted { fill: var(--ink-muted, #55524c); }
+  .accent { fill: var(--accent, #8e3041); }
+  .linefill { fill: var(--line, #dfddd7); }
+  .nofill { fill: none; }
+  .stroke-ink { stroke: var(--ink, #1d1c1a); }
+  .stroke-muted { stroke: var(--ink-muted, #55524c); }
+  .stroke-line { stroke: var(--line, #dfddd7); }
+  .stroke-accent { stroke: var(--accent, #8e3041); }
+  .grid { stroke: var(--line, #dfddd7); stroke-width: 1; }
+  .axis { stroke: var(--ink-muted, #55524c); stroke-width: 1; }
+  text { font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace); font-size: 12px; }
+  .tick { font-size: 11px; }
+  .value { font-size: 11px; }
+</style>
+<line class="grid" x1="230.0" y1="18" x2="230.0" y2="206"/>
+<text class="tick muted" x="230.0" y="222" text-anchor="middle">0.00</text>
+<line class="grid" x1="352.5" y1="18" x2="352.5" y2="206"/>
+<text class="tick muted" x="352.5" y="222" text-anchor="middle">0.25</text>
+<line class="grid" x1="475.0" y1="18" x2="475.0" y2="104.2"/>
+<line class="grid" x1="475.0" y1="121.2" x2="475.0" y2="206"/>
+<text class="tick muted" x="475.0" y="222" text-anchor="middle">0.50</text>
+<line class="grid" x1="597.5" y1="18" x2="597.5" y2="26.2"/>
+<line class="grid" x1="597.5" y1="43.2" x2="597.5" y2="206"/>
+<text class="tick muted" x="597.5" y="222" text-anchor="middle">0.75</text>
+<line class="grid" x1="720.0" y1="18" x2="720.0" y2="206"/>
+<text class="tick muted" x="720.0" y="222" text-anchor="middle">1.00</text>
+<text class="tick muted" x="475.0" y="240" text-anchor="middle">share of sessions that reached the chip and were caught</text>
+<text class="ink" x="216" y="38" text-anchor="end">0.50, activation</text>
+<g class="mark"><line class="stroke-accent" stroke-width="3" x1="255.8" y1="34" x2="538.2" y2="34"/>
+<circle class="nofill stroke-muted" stroke-width="1.5" cx="538.2" cy="34" r="5"><title>predicted ceiling 0.629</title></circle>
+<circle class="accent" cx="255.8" cy="34" r="5"><title>observed 1 of 19 that reached the chip</title></circle></g>
+<text class="value muted" x="255.8" y="24" text-anchor="start" dx="4">1 of 19</text>
+<text class="value muted" x="547.2" y="38">ceiling 0.629</text>
+<text class="ink" x="216" y="84" text-anchor="end">0.50, retention</text>
+<g class="mark"><line class="stroke-line" stroke-width="2" x1="230.0" y1="80" x2="480.9" y2="80"/>
+<circle class="nofill stroke-muted" stroke-width="1.5" cx="480.9" cy="80" r="5"><title>predicted ceiling 0.512</title></circle>
+<circle class="ink" cx="230.0" cy="80" r="5"><title>observed 0 of 17 that reached the chip</title></circle></g>
+<text class="value muted" x="230.0" y="70" text-anchor="start" dx="4">0 of 17</text>
+<text class="value muted" x="489.9" y="84">ceiling 0.512</text>
+<text class="ink" x="216" y="130" text-anchor="end">1.00, activation</text>
+<g class="mark"><line class="stroke-line" stroke-width="2" x1="462.1" y1="126" x2="720.0" y2="126"/>
+<circle class="nofill stroke-muted" stroke-width="1.5" cx="720.0" cy="126" r="5"><title>predicted ceiling 1.000</title></circle>
+<circle class="ink" cx="462.1" cy="126" r="5"><title>observed 9 of 19 that reached the chip</title></circle></g>
+<text class="value muted" x="462.1" y="116" text-anchor="middle" dx="0">9 of 19</text>
+<text class="ink" x="216" y="176" text-anchor="end">1.00, retention</text>
+<g class="mark"><line class="stroke-line" stroke-width="2" x1="230.0" y1="172" x2="720.0" y2="172"/>
+<circle class="nofill stroke-muted" stroke-width="1.5" cx="720.0" cy="172" r="5"><title>predicted ceiling 1.000</title></circle>
+<circle class="ink" cx="230.0" cy="172" r="5"><title>observed 0 of 10 that reached the chip</title></circle></g>
+<text class="value muted" x="230.0" y="162" text-anchor="start" dx="4">0 of 10</text>
+</svg>

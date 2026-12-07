@@ -1,0 +1,107 @@
+{
+ "_module": "04",
+ "_principle": "Designed against the shape of the engine's calibration whitelist (sim/store/calibration_schema.py): an enumerated set of named, aggregated, de-identified fields, with NO code path capable of reading anything outside the enumeration. No PText, no screenshots, no client user data, no raw payloads, and no session-level or persona-level rows.",
+ "fields": [
+  {
+   "name": "arm_id",
+   "type": "string"
+  },
+  {
+   "name": "pairing_id",
+   "type": "string"
+  },
+  {
+   "name": "defect_id",
+   "type": "string"
+  },
+  {
+   "name": "class_id",
+   "type": "string"
+  },
+  {
+   "name": "dose_type",
+   "type": "string"
+  },
+  {
+   "name": "dose",
+   "type": "string"
+  },
+  {
+   "name": "n_sessions",
+   "type": "integer"
+  },
+  {
+   "name": "n_personas",
+   "type": "integer"
+  },
+  {
+   "name": "n_reached",
+   "type": "integer"
+  },
+  {
+   "name": "reach_rate",
+   "type": "number"
+  },
+  {
+   "name": "n_hit",
+   "type": "integer"
+  },
+  {
+   "name": "n_near_miss_wrong_type",
+   "type": "integer"
+  },
+  {
+   "name": "n_near_miss_wrong_element",
+   "type": "integer"
+  },
+  {
+   "name": "n_miss",
+   "type": "integer"
+  },
+  {
+   "name": "detection_rate_given_reached",
+   "type": "number"
+  },
+  {
+   "name": "n_false_positives",
+   "type": "integer"
+  },
+  {
+   "name": "n_unlocalized_findings",
+   "type": "integer"
+  },
+  {
+   "name": "tier_l0",
+   "type": "integer"
+  },
+  {
+   "name": "tier_l1",
+   "type": "integer"
+  },
+  {
+   "name": "tier_l2",
+   "type": "integer"
+  },
+  {
+   "name": "tier_l3",
+   "type": "integer"
+  },
+  {
+   "name": "cost_usd_engine_reported",
+   "type": "number"
+  },
+  {
+   "name": "icc_used",
+   "type": "number"
+  },
+  {
+   "name": "k0_used",
+   "type": "number"
+  },
+  {
+   "name": "design_effect_used",
+   "type": "number"
+  }
+ ],
+ "_icc_k0_fields_note": "icc_used, k0_used and design_effect_used are exported per row deliberately, so a reader can see which sampling structure each number was computed under. Assertion CAL-1 reads them."
+}

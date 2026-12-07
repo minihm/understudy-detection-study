@@ -1,0 +1,455 @@
+{
+  "_module": "06, pre-freeze step 1, the cost rehearsal (output 10). Spend arithmetic only; no run data.",
+  "ran_at_frozen_budgets": {
+    "max_steps": 82,
+    "max_wall_ms": 1200000,
+    "max_cost_usd": 0.5,
+    "unlatch_cache_guards": true,
+    "n": 3,
+    "population_n": 3,
+    "run_seed": 42,
+    "pairings_run": "one at a time, as module 7 runs them"
+  },
+  "ceiling": {
+    "value_usd": 141.0,
+    "module_7_budget_usd": 55.0,
+    "module_8_budget_usd": 86.0,
+    "committed_before_first_session": "commit 1a812e2, before the first rehearsal session (2026-10-04T23:04Z)"
+  },
+  "measured": {
+    "inference_usd": 12.34,
+    "inference_weighted_mtok": 9.59,
+    "inference_source": "tools/inference_cost.py over module 6 sessions 93000621, d95b9b28",
+    "engine_usd_sequential_rehearsal": 7.3822,
+    "engine_usd_parallel_control_record": 1.0001,
+    "engine_usd_module_6_total": 8.3823
+  },
+  "per_unit": [
+    {
+      "arm_id": "control",
+      "pairing_id": "activation-default",
+      "run_status": "partial",
+      "sessions": 3,
+      "engine_usd": 0.6179,
+      "cost_per_session_usd": 0.206,
+      "step_cap": 82,
+      "max_wall_ms": 1200000,
+      "cache_hit_rate": 0.0097,
+      "tier_counts": {
+        "L0": 4,
+        "L1": 2,
+        "L2": 205,
+        "L3": 0
+      },
+      "mean_steps": 70.3,
+      "ms_per_step": 5167,
+      "max_session_wall_ms": 609105,
+      "terminal_outcomes": {
+        "complete_verified": 1,
+        "budget_abandon": 2
+      },
+      "frozen_n_module_7": 19,
+      "extrapolated_module_7_usd": 3.9137
+    },
+    {
+      "arm_id": "control",
+      "pairing_id": "retention-default",
+      "run_status": "partial",
+      "sessions": 3,
+      "engine_usd": 0.7104,
+      "cost_per_session_usd": 0.2368,
+      "step_cap": 82,
+      "max_wall_ms": 1200000,
+      "cache_hit_rate": 0.0,
+      "tier_counts": {
+        "L0": 3,
+        "L1": 0,
+        "L2": 243,
+        "L3": 0
+      },
+      "mean_steps": 82.0,
+      "ms_per_step": 3959,
+      "max_session_wall_ms": 377417,
+      "terminal_outcomes": {
+        "budget_abandon": 3
+      },
+      "frozen_n_module_7": 17,
+      "extrapolated_module_7_usd": 4.0254
+    },
+    {
+      "arm_id": "dead_control_home_chip_05",
+      "pairing_id": "activation-default",
+      "run_status": "partial",
+      "sessions": 3,
+      "engine_usd": 0.5977,
+      "cost_per_session_usd": 0.1992,
+      "step_cap": 82,
+      "max_wall_ms": 1200000,
+      "cache_hit_rate": 0.1276,
+      "tier_counts": {
+        "L0": 3,
+        "L1": 31,
+        "L2": 212,
+        "L3": 0
+      },
+      "mean_steps": 82.0,
+      "ms_per_step": 2960,
+      "max_session_wall_ms": 247737,
+      "terminal_outcomes": {
+        "budget_abandon": 3
+      },
+      "frozen_n_module_7": 19,
+      "extrapolated_module_7_usd": 3.7857
+    },
+    {
+      "arm_id": "dead_control_home_chip_05",
+      "pairing_id": "retention-default",
+      "run_status": "partial",
+      "sessions": 3,
+      "engine_usd": 0.6453,
+      "cost_per_session_usd": 0.2151,
+      "step_cap": 82,
+      "max_wall_ms": 1200000,
+      "cache_hit_rate": 0.0,
+      "tier_counts": {
+        "L0": 4,
+        "L1": 0,
+        "L2": 242,
+        "L3": 0
+      },
+      "mean_steps": 82.0,
+      "ms_per_step": 2916,
+      "max_session_wall_ms": 257407,
+      "terminal_outcomes": {
+        "budget_abandon": 3
+      },
+      "frozen_n_module_7": 17,
+      "extrapolated_module_7_usd": 3.6568
+    },
+    {
+      "arm_id": "dead_control_home_chip_10",
+      "pairing_id": "activation-default",
+      "run_status": "partial",
+      "sessions": 3,
+      "engine_usd": 0.3466,
+      "cost_per_session_usd": 0.1155,
+      "step_cap": 82,
+      "max_wall_ms": 1200000,
+      "cache_hit_rate": 0.5455,
+      "tier_counts": {
+        "L0": 4,
+        "L1": 132,
+        "L2": 110,
+        "L3": 0
+      },
+      "mean_steps": 82.0,
+      "ms_per_step": 1570,
+      "max_session_wall_ms": 167634,
+      "terminal_outcomes": {
+        "budget_abandon": 3
+      },
+      "frozen_n_module_7": 19,
+      "extrapolated_module_7_usd": 2.1954
+    },
+    {
+      "arm_id": "dead_control_home_chip_10",
+      "pairing_id": "retention-default",
+      "run_status": "partial",
+      "sessions": 3,
+      "engine_usd": 0.6495,
+      "cost_per_session_usd": 0.2165,
+      "step_cap": 82,
+      "max_wall_ms": 1200000,
+      "cache_hit_rate": 0.0,
+      "tier_counts": {
+        "L0": 6,
+        "L1": 0,
+        "L2": 240,
+        "L3": 0
+      },
+      "mean_steps": 82.0,
+      "ms_per_step": 2850,
+      "max_session_wall_ms": 338031,
+      "terminal_outcomes": {
+        "budget_abandon": 3
+      },
+      "frozen_n_module_7": 17,
+      "extrapolated_module_7_usd": 3.6807
+    },
+    {
+      "arm_id": "server_error_saved_route",
+      "pairing_id": "activation-default",
+      "run_status": "partial",
+      "sessions": 3,
+      "engine_usd": 0.6422,
+      "cost_per_session_usd": 0.2141,
+      "step_cap": 82,
+      "max_wall_ms": 1200000,
+      "cache_hit_rate": 0.0782,
+      "tier_counts": {
+        "L0": 3,
+        "L1": 19,
+        "L2": 224,
+        "L3": 0
+      },
+      "mean_steps": 82.0,
+      "ms_per_step": 4495,
+      "max_session_wall_ms": 400455,
+      "terminal_outcomes": {
+        "budget_abandon": 3
+      },
+      "frozen_n_module_7": 19,
+      "extrapolated_module_7_usd": 4.0672
+    },
+    {
+      "arm_id": "server_error_saved_route",
+      "pairing_id": "retention-default",
+      "run_status": "partial",
+      "sessions": 3,
+      "engine_usd": 0.6521,
+      "cost_per_session_usd": 0.2174,
+      "step_cap": 82,
+      "max_wall_ms": 1200000,
+      "cache_hit_rate": 0.0,
+      "tier_counts": {
+        "L0": 3,
+        "L1": 0,
+        "L2": 243,
+        "L3": 0
+      },
+      "mean_steps": 82.0,
+      "ms_per_step": 4391,
+      "max_session_wall_ms": 423205,
+      "terminal_outcomes": {
+        "budget_abandon": 3
+      },
+      "frozen_n_module_7": 17,
+      "extrapolated_module_7_usd": 3.6951
+    },
+    {
+      "arm_id": "entry_removal_saved_total",
+      "pairing_id": "activation-default",
+      "run_status": "partial",
+      "sessions": 3,
+      "engine_usd": 0.6541,
+      "cost_per_session_usd": 0.218,
+      "step_cap": 82,
+      "max_wall_ms": 1200000,
+      "cache_hit_rate": 0.0042,
+      "tier_counts": {
+        "L0": 6,
+        "L1": 1,
+        "L2": 239,
+        "L3": 0
+      },
+      "mean_steps": 82.0,
+      "ms_per_step": 4020,
+      "max_session_wall_ms": 404578,
+      "terminal_outcomes": {
+        "budget_abandon": 3
+      },
+      "frozen_n_module_7": 19,
+      "extrapolated_module_7_usd": 4.1429
+    },
+    {
+      "arm_id": "entry_removal_saved_total",
+      "pairing_id": "retention-default",
+      "run_status": "partial",
+      "sessions": 3,
+      "engine_usd": 0.6678,
+      "cost_per_session_usd": 0.2226,
+      "step_cap": 82,
+      "max_wall_ms": 1200000,
+      "cache_hit_rate": 0.0,
+      "tier_counts": {
+        "L0": 4,
+        "L1": 0,
+        "L2": 242,
+        "L3": 0
+      },
+      "mean_steps": 82.0,
+      "ms_per_step": 3162,
+      "max_session_wall_ms": 270441,
+      "terminal_outcomes": {
+        "budget_abandon": 3
+      },
+      "frozen_n_module_7": 17,
+      "extrapolated_module_7_usd": 3.7841
+    },
+    {
+      "arm_id": "entry_removal_saved_partial",
+      "pairing_id": "activation-default",
+      "run_status": "partial",
+      "sessions": 3,
+      "engine_usd": 0.5651,
+      "cost_per_session_usd": 0.1884,
+      "step_cap": 82,
+      "max_wall_ms": 1200000,
+      "cache_hit_rate": 0.1852,
+      "tier_counts": {
+        "L0": 3,
+        "L1": 45,
+        "L2": 198,
+        "L3": 0
+      },
+      "mean_steps": 82.0,
+      "ms_per_step": 3480,
+      "max_session_wall_ms": 317970,
+      "terminal_outcomes": {
+        "budget_abandon": 3
+      },
+      "frozen_n_module_7": 19,
+      "extrapolated_module_7_usd": 3.5793
+    },
+    {
+      "arm_id": "entry_removal_saved_partial",
+      "pairing_id": "retention-default",
+      "run_status": "partial",
+      "sessions": 3,
+      "engine_usd": 0.6333,
+      "cost_per_session_usd": 0.2111,
+      "step_cap": 82,
+      "max_wall_ms": 1200000,
+      "cache_hit_rate": 0.0,
+      "tier_counts": {
+        "L0": 3,
+        "L1": 0,
+        "L2": 243,
+        "L3": 0
+      },
+      "mean_steps": 82.0,
+      "ms_per_step": 2897,
+      "max_session_wall_ms": 285364,
+      "terminal_outcomes": {
+        "budget_abandon": 3
+      },
+      "frozen_n_module_7": 17,
+      "extrapolated_module_7_usd": 3.5887
+    }
+  ],
+  "extrapolation": {
+    "rule": "per (arm, pairing) at its own measured cost per session and its own frozen n, then summed; never a blended average",
+    "module_7_usd": 44.115,
+    "module_7_sessions": 216,
+    "module_8": [
+      {
+        "source_arm": "control",
+        "units": 3,
+        "n": 19,
+        "cost_per_session_usd": 0.206,
+        "extrapolated_usd": 11.742
+      },
+      {
+        "source_arm": "dead_control_home_chip_05",
+        "units": 3,
+        "n": 19,
+        "cost_per_session_usd": 0.1992,
+        "extrapolated_usd": 11.3544
+      },
+      {
+        "source_arm": "dead_control_home_chip_10",
+        "units": 3,
+        "n": 19,
+        "cost_per_session_usd": 0.1155,
+        "extrapolated_usd": 6.5835
+      },
+      {
+        "source_arm": "server_error_saved_route",
+        "units": 3,
+        "n": 19,
+        "cost_per_session_usd": 0.2141,
+        "extrapolated_usd": 12.2037
+      },
+      {
+        "source_arm": "entry_removal_saved_total",
+        "units": 3,
+        "n": 19,
+        "cost_per_session_usd": 0.218,
+        "extrapolated_usd": 12.426
+      },
+      {
+        "source_arm": "entry_removal_saved_partial",
+        "units": 3,
+        "n": 19,
+        "cost_per_session_usd": 0.1884,
+        "extrapolated_usd": 10.7388
+      }
+    ],
+    "module_8_usd": 65.0484,
+    "module_8_sessions": 342,
+    "module_8_assumption": "each resampling arm costs what its module 7 activation-default arm cost per session; the mix arm swaps 1 of 3 archetypes and is not separately measured",
+    "total_usd": 109.1634,
+    "dominant_units": [
+      {
+        "unit": "entry_removal_saved_total / activation-default",
+        "usd": 4.1429
+      },
+      {
+        "unit": "server_error_saved_route / activation-default",
+        "usd": 4.0672
+      },
+      {
+        "unit": "control / retention-default",
+        "usd": 4.0254
+      },
+      {
+        "unit": "control / activation-default",
+        "usd": 3.9137
+      }
+    ]
+  },
+  "per_pairing_spread": {
+    "activation-default": {
+      "min": 0.1155,
+      "max": 0.218
+    },
+    "retention-default": {
+      "min": 0.2111,
+      "max": 0.2368
+    }
+  },
+  "completion_check": {
+    "rule": "step 1b: confirms whether the frozen budget binds; 3 sessions per unit cannot resolve the 1 percent threshold",
+    "terminal_outcomes_all_units": {
+      "complete_verified": 1,
+      "budget_abandon": 35
+    }
+  },
+  "parallel_control_record": {
+    "what": "the first attempt ran the control arm's 2 pairings in parallel; load average 122 on 8 cores, about 14 s per step against 3 to 4 s sequentially. Kept as a finding: step rate depends on machine load, so module 7 runs pairings one at a time",
+    "activation-default": {
+      "engine_usd": 0.3403,
+      "per_session_usd": 0.1134,
+      "cache_hit_rate": 0.4691358024691358,
+      "tier_counts": {
+        "L0": 3,
+        "L1": 114,
+        "L2": 129,
+        "L3": 0
+      },
+      "ms_per_step": [
+        13646,
+        13712,
+        13843
+      ]
+    },
+    "retention-default": {
+      "engine_usd": 0.6598,
+      "per_session_usd": 0.2199,
+      "cache_hit_rate": 0.0,
+      "tier_counts": {
+        "L0": 3,
+        "L1": 0,
+        "L2": 243,
+        "L3": 0
+      },
+      "ms_per_step": [
+        14199,
+        14079,
+        14408
+      ]
+    }
+  },
+  "halt_decision": "proceed",
+  "halt_reason": "module 7 44.12 <= 55.00 and module 8 65.05 <= 86.00"
+}

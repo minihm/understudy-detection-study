@@ -1,0 +1,23 @@
+population,arm_id,pairing_id,defect_id,frozen_verdict,signal_types,signal_resolution,same_finding_fired_without_defect,f1_status
+control,dead_control_home_chip_05,activation-default,dead_control_home_chip_05,hit,rage_click,element (rage_click evidence),,stands: element-level signal
+control,dead_control_home_chip_05,retention-default,dead_control_home_chip_05,miss,,,,miss
+control,dead_control_home_chip_10,activation-default,dead_control_home_chip_10,hit,rage_click,element (rage_click evidence),,stands: element-level signal
+control,dead_control_home_chip_10,retention-default,dead_control_home_chip_10,miss,,,,miss
+control,entry_removal_saved_partial,activation-default,entry_removal_saved_partial,near_miss_wrong_type,findability_gap,page (url locus),false positive in dead_control_home_chip_10@retention-default (control),"not scoreable: its only expected type is unlocalized, so it cannot be a hit by construction"
+control,entry_removal_saved_partial,retention-default,entry_removal_saved_partial,near_miss_wrong_type,findability_gap,page (url locus),false positive in dead_control_home_chip_10@retention-default (control),"not scoreable: its only expected type is unlocalized, so it cannot be a hit by construction"
+control,entry_removal_saved_total,activation-default,entry_removal_saved_total,hit,findability_gap,page (url locus),false positive in dead_control_home_chip_10@retention-default (control),qualified: the same finding fired without its defect
+control,entry_removal_saved_total,retention-default,entry_removal_saved_total,hit,findability_gap,page (url locus),false positive in dead_control_home_chip_10@retention-default (control),qualified: the same finding fired without its defect
+control,server_error_saved_route,activation-default,server_error_saved_route,miss,,,,miss
+control,server_error_saved_route,retention-default,server_error_saved_route,miss,,,,miss
+rs_mix,dead_control_home_chip_05__rs_mix,activation-default,dead_control_home_chip_05,miss,,,,miss
+rs_mix,dead_control_home_chip_10__rs_mix,activation-default,dead_control_home_chip_10,hit,rage_click,element (rage_click evidence),,stands: element-level signal
+rs_mix,entry_removal_saved_total__rs_mix,activation-default,entry_removal_saved_total,hit,findability_gap,page (url locus),false positive in dead_control_home_chip_10@retention-default (control),qualified: the same finding fired without its defect
+rs_mix,server_error_saved_route__rs_mix,activation-default,server_error_saved_route,hit,confusion_topology,page (url locus),false positive in dead_control_home_chip_05@retention-default (control),qualified: the same finding fired without its defect
+rs_reseed_1,dead_control_home_chip_05__rs_reseed_1,activation-default,dead_control_home_chip_05,miss,,,,miss
+rs_reseed_1,dead_control_home_chip_10__rs_reseed_1,activation-default,dead_control_home_chip_10,hit,rage_click,element (rage_click evidence),,stands: element-level signal
+rs_reseed_1,entry_removal_saved_total__rs_reseed_1,activation-default,entry_removal_saved_total,hit,findability_gap,page (url locus),false positive in dead_control_home_chip_10@retention-default (control),qualified: the same finding fired without its defect
+rs_reseed_1,server_error_saved_route__rs_reseed_1,activation-default,server_error_saved_route,miss,,,,miss
+rs_reseed_2,dead_control_home_chip_05__rs_reseed_2,activation-default,dead_control_home_chip_05,miss,,,,miss
+rs_reseed_2,dead_control_home_chip_10__rs_reseed_2,activation-default,dead_control_home_chip_10,hit,rage_click,element (rage_click evidence),,stands: element-level signal
+rs_reseed_2,entry_removal_saved_total__rs_reseed_2,activation-default,entry_removal_saved_total,hit,findability_gap,page (url locus),false positive in dead_control_home_chip_10@retention-default (control),qualified: the same finding fired without its defect
+rs_reseed_2,server_error_saved_route__rs_reseed_2,activation-default,server_error_saved_route,miss,,,,miss

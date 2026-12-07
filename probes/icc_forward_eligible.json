@@ -1,0 +1,83 @@
+{
+ "_written": "2026-09-28",
+ "_module": "04, found while building clustered.py",
+ "_found_by": "RECONCILIATION. Module 4's estimator was checked against module 0's recorded value, the two disagreed, and the disagreement was the finding. This is the first real instance of the reconciliation class earning its place, and it happened before module 5 ran and before any arm was paid for.",
+ "finding": "The frozen ICC of 0.618915 INCLUDES the ab-pair pairing, which was dropped from the forward design on 2026-09-19. ab-pair contributes 50 of the 150 clusters, a third of the estimate.",
+ "mechanism": "All 150 ab-pair sessions have rage_click_present 0, so all 50 of its clusters are CONSTANT and carry zero within-persona variance. Zero within-variance inflates the ICC. The inflation runs in the direction that made the population look MORE clustered than the study's forward-eligible population actually is.",
+ "verification": "Module 4's estimator reproduces module 0's recorded value EXACTLY when ab-pair is included with per-variant clustering: icc 0.618915001847168, k0 3.00, 150 clusters, 450 observations. The estimator is not in question; the inclusion rule is.",
+ "outcomes": {
+  "rage_click_present": {
+   "primary": true,
+   "as_measured_incl_ab_pair": {
+    "icc": 0.618915001847168,
+    "k0": 3.0,
+    "design_effect": 2.237830003694336,
+    "n_clusters": 150
+   },
+   "forward_eligible": {
+    "icc": 0.555367,
+    "k0": 3.0,
+    "design_effect": 2.110734,
+    "n_clusters": 100
+   },
+   "reproduces_module_0_exactly": true
+  },
+  "completion_family_outcome": {
+   "primary": false,
+   "as_measured_incl_ab_pair": {
+    "icc": 0.4601612270160924,
+    "k0": 3.0,
+    "n_clusters": 150
+   },
+   "forward_eligible": {
+    "icc": 0.3803,
+    "k0": 3.0,
+    "n_clusters": 100
+   },
+   "reproduces_module_0_exactly": true
+  },
+  "session_mean_l2l3_confidence": {
+   "primary": false,
+   "as_measured_incl_ab_pair": {
+    "icc": 0.339165,
+    "n_clusters": 147,
+    "n_observations": 406
+   },
+   "module_0_recorded": {
+    "icc": 0.33916547988147644
+   },
+   "forward_eligible": {
+    "icc": 0.731411,
+    "k0": 2.8493,
+    "n_clusters": 100,
+    "n_observations": 285
+   },
+   "reproduces_module_0_exactly": true,
+   "RESOLVED_2026_10_03": "The discrepancy was a session-filtering difference, as REC-4's estimator agreement implied. Module 4's earlier figures (0.3098 on 122 clusters as measured; 0.7416 on 88 forward-eligible) admitted ONLY COMPLETE clusters of 3 sessions. That drops every persona with a replicate session that made no L2/L3 decision, whose confidence is null. Module 0 (probes/queries/probe23_coverage_and_icc.py) admitted every session with a non-null value, so clusters hold 1, 2 or 3 sessions, and that unbalanced design is what the pre-registered estimator (Donner-Koval correction, Fisher's k0) exists for. Under module 0's rule, module 4's clustered.icc_oneway reproduces module 0's recorded 0.33916547988 exactly (k 147, n 406), and the forward-eligible value is 0.731411 (k 100, n 285, k0 2.8493). The complete-clusters restriction was recorded nowhere, and it is not neutral: a session with no L2/L3 call ran wholly on cached or rule-level decisions, so the dropped sessions differ systematically from the kept ones. The other 3 outcomes have no nulls, which is why they always reproduced. Verifiable: python3 tools/reproduce_icc.py, which exits 0 only when all 3 outcomes reproduce probes/icc.json to 1e-6.",
+   "superseded_values": {
+    "as_measured_incl_ab_pair": {
+     "icc": 0.3098,
+     "n_clusters": 122
+    },
+    "forward_eligible": {
+     "icc": 0.7416,
+     "n_clusters": 88
+    },
+    "why": "computed on complete clusters only, an unrecorded restriction"
+   }
+  }
+ },
+ "operative_values": {
+  "rule": "The power analysis consumes the FORWARD-ELIGIBLE ICC, because the arms run only forward-eligible pairings and an ICC that includes a mode the study will not run describes a population the study will not sample.",
+  "primary_outcome_icc": 0.555367,
+  "as_measured_value_is_kept": "probes/icc.json is module 0's record of what was measured and is NOT overwritten. It remains correct about what it computed.",
+  "effect_on_the_study": "Small in magnitude and real in kind. Design effect for an m=3 structure moves 2.238 to 2.111. Under the k0 rule this affects the coverage-run estimates and any pooled cross-arm rate; it does NOT affect within-arm rates, whose design effect is 1.00 at m=1, and it does not affect the paired contrast, which takes no design effect at all.",
+  "session_mean_l2l3_confidence_icc": 0.731411,
+  "_session_mean_l2l3_note": "Resolved 2026-10-03 (see the outcome's RESOLVED entry); usable before module 6. It remains a non-primary outcome and feeds no frozen quantity unless module 6 chooses it."
+ },
+ "a_second_error_this_exposed": {
+  "what": "The write-up stated that a design effect of 2.238 puts effective sample size at roughly 45 percent of session count, phrased as a general property of the study.",
+  "why_wrong": "Under the k0 rule that figure belongs to the COVERAGE RUN's own m=3 estimates. Within an arm at sessions_per_persona 1 the design effect is 1.00 and there is no reduction in effective sample size at all. The 45 percent claim was a coverage-run property presented as a study-wide one.",
+  "corrected_where": "docs/PIECE_ONE_STATE.md and specs/10. The power curve remains the headline for the reason the design anticipated, which is that the population is strongly clustered, but the specific 45 percent figure does not describe the arms."
+ }
+}

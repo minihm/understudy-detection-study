@@ -1,0 +1,49 @@
+[
+  {
+    "_comment": "Module 1 example record, failure_probability class. Validate every element of this file against defect_record.schema.json with: .venv/bin/python design/validate_examples.py (the script prints the exact jsonschema call it makes). Validated 2026-09-19 with jsonschema 4.26.0 against draft 2020-12. These are EXAMPLES that exercise the schema, not selected defects; module 2 selects the real ones and fills location and coverage_evidence from the module 0 files.",
+    "defect_id": "example_dead_control_home_coffee_and_work",
+    "class_id": "dead_control",
+    "location": {
+      "url_path": "/",
+      "element": "77f79eb5",
+      "source_file": "web/app/page.tsx",
+      "source_anchor": "the 'Coffee & work' intent chip handler, rendered via components/IntentChip.tsx"
+    },
+    "dose": {
+      "dose_type": "failure_probability",
+      "value": 0.5
+    },
+    "seed_slot": 0,
+    "expected_taxonomy_types": ["rage_click", "confusion_topology", "funnel_segment_deviation"],
+    "coverage_evidence": [
+      {"pairing_id": "activation-default", "n_personas": 25, "n_archetypes": 3, "n_visits": 5049, "median_step_depth": 36, "p90_step_depth": 70},
+      {"pairing_id": "retention-default", "n_personas": 25, "n_archetypes": 3, "n_visits": 1513, "median_step_depth": 33, "p90_step_depth": 68},
+      {"pairing_id": "activation-full-day-plan", "n_personas": 25, "n_archetypes": 3, "n_visits": 856, "median_step_depth": 19, "p90_step_depth": 47}
+    ],
+    "pairings": ["activation-default", "retention-default", "activation-full-day-plan"]
+  },
+  {
+    "_comment": "Module 1 example record, scope class, and a single-pairing record so the reachable_only_via biconditional in the schema is exercised in the positive direction. The record above exercises it in the negative direction.",
+    "defect_id": "example_entry_point_removal_saved_nav",
+    "class_id": "entry_point_removal",
+    "location": {
+      "url_path": "/saved",
+      "element": "e0272bb3",
+      "source_file": "web/components/NavBar.tsx",
+      "source_anchor": "the 'Saved' nav entry"
+    },
+    "dose": {
+      "dose_type": "scope",
+      "level_id": "single_surface",
+      "k": 1,
+      "n": 2
+    },
+    "seed_slot": 1,
+    "expected_taxonomy_types": ["findability_gap", "funnel_segment_deviation"],
+    "coverage_evidence": [
+      {"pairing_id": "retention-default", "n_personas": 23, "n_archetypes": 3, "n_visits": 85, "median_step_depth": 36, "p90_step_depth": 69}
+    ],
+    "pairings": ["retention-default"],
+    "reachable_only_via": "retention-default"
+  }
+]

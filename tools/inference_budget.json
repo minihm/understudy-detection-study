@@ -1,0 +1,96 @@
+{
+  "_written": "2026-09-29",
+  "_unit": "weighted megatokens, as measured by tools/inference_cost.py. Dollar figures are calibrated, not prices.",
+  "_usd_per_weighted_mtok": 1.287,
+  "_rate_recalibration": {
+    "why": "The original budgets were written against module 0's observed rate. They are now rescaled from the rate actually observed over modules 1 through 4, because the same work costs more as the session's context grows.",
+    "module_0_cache_read_per_message": 340203,
+    "modules_1_to_4_cache_read_per_message": 444283,
+    "factor": 1.306,
+    "caveat": "This factor describes work done INSIDE a long session. A module executed in a fresh session starts from a small context and should come in well under these budgets. Module 5 is the first test of that, and its cost is reported separately."
+  },
+  "actuals": {
+    "module_0": {
+      "inference_mtok": 57.88,
+      "inference_usd": 74.51,
+      "engine_usd": 40.49,
+      "budgeted_mtok": null,
+      "note": "Reconstructed after the fact. No budget existed."
+    },
+    "modules_1_to_4": {
+      "inference_mtok": 41.97,
+      "inference_usd": 54.02,
+      "engine_usd": 0.0,
+      "budgeted_mtok": 35.0,
+      "overrun_factor": 1.199,
+      "note": "Budgets existed for modules 3 and 4 (15M and 20M) and NONE existed for modules 1 and 2. Actual 41.97M against 35.0M budgeted is a 20 percent overrun, and nothing halted because the check was never wired. Engine spend was exactly 0.00: no persona sessions were run in any of the 4 modules."
+    }
+  },
+  "budgets_mtok": {
+    "5": 15.7,
+    "6": 12.0,
+    "7": 13.1,
+    "8": 7.8,
+    "9_10": 19.6
+  },
+  "engine_budgets_usd": {
+    "5": 8.0,
+    "6": 12.0,
+    "7": 55.0,
+    "8": 86.0,
+    "9_10": 0.0,
+    "_note": "2026-10-04, founder rulings on docs/escalations/005 (A8) and 006: sized at the 0.25-per-session ceiling over the frozen session counts. 5 defects on activation-default (n 19) and retention-default (n 17). Module 7: 6 units per pairing (5 seeded + 1 control), 114 + 102 = 216 sessions, 54.00 at 0.25, budget 55.00. Module 8: 5 defects x 3 resampling arms plus 3 resampled controls, all at activation-default's n 19, = 342 sessions, 85.50 at 0.25, budget 86.00 (was 75.00 for 285 sessions before escalation 006 added the controls). [Before: Sized to the n=15 planning value, both at the same per-session allowance of roughly 0.098 dollars: module 7 is 17 (arm, pairing) units and module 8 is 24, so at n=15 that is 255 and 360 sessions.]",
+    "_derivation": {
+      "module_5": "8.00, RAISED from 5.00 on 2026-10-03 by founder ruling, before the run it governs. Spent 3.9408 through the first assertion pass. The rerun after the DIFF-1, CAL-1, REC-2 and A8 fixes repeats both probes, about 2.21, landing near 6.15, over 5.00 and under 8.00. 5.00, RAISED from 3.00 on 2026-10-01 by founder ruling, before the run it governs. Spent so far: 1.7302 (probe A 1.0677, probe B 0.6625, both measured from run_summary). The remaining run repeats both probes so the assertion pass has both datasets at once, about 1.73 more, landing near 3.46. Against 3.00 that would warn without halting (the halt is 1.5x, 4.50), and a check that warns without anything acting on it produces nothing actionable, which is the pattern this study keeps finding. At 5.00 the expected 3.46 is within budget and the 1.5x halt sits at 7.50. 3.00, RAISED from 2.00. The 2.00 was sized for the pilot AND the rehearsal together; the rehearsal has since moved to module 6, so the obvious move was to lower it. Raising it instead, because the 2.00 was wrong in the other direction: it was set before the pilot's step cap was known. The pilot clones a historical source config, and those carry max_steps 80 with max_cost_usd 0.50 per session. At 2 probes and n up to 10 that is up to 20 sessions, and module 0 measured 0.2074 per session at a full 80-step cap under the LATCHED cache. The pilot sets unlatch_cache_guards true, which the arm projection put at roughly a quarter of that, so about 0.05 per session and 1.00 for 20. 3.00 is 3x that, which covers the 24x per-session spread module 0 measured across pairings without being so loose the gate never fires.",
+      "module_6": "12.00, RAISED from 6.00 on 2026-10-03 by founder ruling on docs/escalations/004, before the rehearsal it governs. Option B leaves 15 (arm, pairing) units (activation-default 7, retention-default 6, activation-full-day-plan 2), so the rehearsal at n 3 is 45 sessions. Module 5's pilot measured 0.135 per session engine spend (5.3833 over 40) with most sessions cut off by a 180 s wall clock; the frozen max_wall_ms of 1,200,000 lets sessions run toward their step caps, so 0.135 is a floor. 45 sessions at 0.135 to 0.25 is 6.08 to 11.25. [Was: 6.00, set from the rehearsal's own arithmetic rather than left at 0.00. The rehearsal runs 1 run per (arm, pairing) at n 3: the defect set gives 10 seeded units plus 3 control units, so 13 units and 39 sessions. At 0.05 per session that is 1.95, and at 0.10 it is 3.90. 6.00 is roughly 3x the central estimate, on the same reasoning as module 5. REVISE THIS once module 6's own power analysis fixes n and the per-defect caps, because both feed per-session cost directly and neither is known until that step runs. It is a ceiling to halt against, not a prediction.]",
+      "_ceiling_rule": "Both figures are committed BEFORE the first rehearsal session, so the halt threshold cannot be chosen once its number is known. That rule came from the module 5 rerun and it applies to these too.",
+      "module_7_and_8": "55.00 and 75.00, RAISED 2026-10-04 by founder ruling on escalation 005, before the rehearsal and before any arm: the defect set is not shrunk further to fit budgets that were set before reach was measured. [Before: 25.00 and 35.00, set 2026-10-01 against a planning n of 15. The previous 68.00 for module 7 covered 6 defects and no figure existed for module 8 at all, which would have halted on its first dollar. At n=15: module 7 is 255 sessions, 12.75 at the central 0.05 per session and 25.50 at a pessimistic 0.10; module 8 is 360 sessions, 18.00 central and 36.00 pessimistic. Central lands at about half of budget and the pessimistic case lands just over budget and under the 1.5x halt, so it warns without stopping; module 7 halts above 0.147 per session. Both figures are committed before the first arm session.]",
+      "module_8_2026_10_04_controls": "86.00, RAISED from 75.00 on 2026-10-04 by founder ruling on escalation 006, before the rehearsal: 3 resampled control units (1 per resampling population at activation-default, n 19) add 57 sessions, so 285 + 57 = 342 sessions, 85.50 at the 0.25 ceiling."
+    },
+    "_ceiling": {
+      "value": 141.0,
+      "is": "module 7 + module 8 engine budgets (55.00 + 86.00)",
+      "history": [
+        "130.00, set 2026-10-04 by the ruling on escalation 005 (55.00 + 75.00)",
+        "141.00, MOVED 2026-10-04 by the ruling on escalation 006, before the rehearsal: the 3 resampled controls add 57 module 8 sessions. Recorded as a move, not a silent update."
+      ]
+    }
+  },
+  "halt_rule": "A module whose measured inference spend exceeds its budget by 1.5x HALTS and reports, exactly as the engine checkpoint does. Both halves are checked independently and either can halt.",
+  "reporting_rule": "Reported at EVERY module boundary, both halves, without being asked. Module 0 through 4 were reported only on request, which is how a 20 percent overrun went unnoticed.",
+  "planning_n": {
+    "value": 15,
+    "status": "PLANNING VALUE, not frozen. n per arm is frozen item (d) and module 6's power analysis sets it.",
+    "why_not_25": "25 was inherited from the historical run configs rather than derived from anything this study measured. The achievable detection ceiling at dose 0.25 is 0.374 at the 40-click budget and roughly 0.10 in retention-default, so sessions bought to resolve differences the signal's own threshold forbids cannot change the answer however many of them there are.",
+    "only_direction_n_moves": "UP, and only if module 6's power analysis finds n=15 underpowered across the MEASURABLE range, meaning the range the ceiling actually permits rather than the range up to 1.0. If n rises, both engine budgets rise with it in the same commit. n never falls after results are visible, which is the whole reason it is a frozen item."
+  },
+  "_ceiling": {
+    "value_usd": 141.0,
+    "definition": "the module 7 plus module 8 engine budgets (55.00 + 86.00), spec 06 2026-10-04 amendment block",
+    "committed": "2026-10-04, module 6 session d95b9b28, BEFORE the first cost rehearsal session, so the halt threshold is fixed before the number it is compared against exists",
+    "rehearsal_halts_if": "its per-(arm, pairing) extrapolation at the frozen n and budgets exceeds the module 7 budget (55.00) or the module 8 budget (86.00)",
+    "history": [
+      {
+        "value_usd": 130.0,
+        "date": "2026-10-04",
+        "by": "founder ruling on escalation 005 (A8): module 7 55.00 + module 8 75.00"
+      },
+      {
+        "value_usd": 141.0,
+        "date": "2026-10-04",
+        "by": "founder ruling on escalation 006: module 8 raised to 86.00 when 3 resampled controls (57 sessions) were added; recorded as a move, not a silent update"
+      }
+    ]
+  },
+  "budgets_mtok_revisions": [
+    {
+      "module": "6",
+      "from_mtok": 10.4,
+      "to_mtok": 12.0,
+      "date": "2026-10-05",
+      "by": "founder",
+      "reason": "Module 6 carried 3 escalations (004, 005, 006), 3 cold dry reads (specs 06, 07, 08), a cost rehearsal and 6 rounds of rulings, more than the budget assumed when it was scaled from module 0's rate. Raised so the freeze commit and its hash commit land in the session that applied the last ruling: a halt partway would leave the ruling applied and the assertions rerun with no freeze commit, a worse handoff state than continuing.",
+      "spent_at_raise_mtok": "about 9.7, sessions 93000621 and d95b9b28 with subagents"
+    }
+  ]
+}

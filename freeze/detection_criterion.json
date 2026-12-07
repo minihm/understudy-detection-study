@@ -1,0 +1,198 @@
+{
+  "_module": "06, freeze output 2, the detection criterion (the frozen item named 'detection criterion')",
+  "_governing": "spec 06, 2026-10-04 amendment block (rulings on escalations 005 and 006)",
+  "matching_table": {
+    "path": "analysis/matching_table.json",
+    "sha256": "9770e95318e85e42201b3be9cb0b3b3ef064b8455aad4a1383cdcdce36b17c23"
+  },
+  "normalization_rule_in_full": {
+    "implemented_by": "analysis/normalize.py::normalize_locus, the SINGLE function applied to both sides of every comparison, and to reach.py. Nothing re-implements it.",
+    "rules_in_order": [
+      "strip scheme and host if present",
+      "strip query string and fragment",
+      "lowercase",
+      "collapse repeated slashes",
+      "strip trailing slash except for the root path",
+      "template the one declared dynamic family: exactly 2 segments beginning with 'venues' becomes /venues/<id>"
+    ],
+    "explicitly_absent": [
+      "stemming",
+      "plural folding",
+      "prefix or substring matching",
+      "edit-distance or similarity of any kind"
+    ],
+    "element_normalization": "analysis/normalize.py::normalize_element, lowercase and whitespace-collapse only. A separate function on purpose: an element name is not a path, and path rules would corrupt a label like '/ Home'.",
+    "collision_pairs_pinned_in_the_fixture": [
+      {
+        "pair": [
+          "/Plans/",
+          "/plans"
+        ],
+        "must": "UNIFY",
+        "reason": "differ only in case and trailing slash"
+      },
+      {
+        "pair": [
+          "/plans",
+          "/plan"
+        ],
+        "must": "STAY DISTINCT",
+        "reason": "the rule contains no plural folding; merging these is the opposite failure and looks less like a bug"
+      },
+      {
+        "pair": [
+          "/venues/<concrete id>",
+          "/venues/<id>"
+        ],
+        "must": "UNIFY",
+        "reason": "the one declared dynamic family"
+      },
+      {
+        "pair": [
+          "/venues",
+          "/venues/<id>"
+        ],
+        "must": "STAY DISTINCT",
+        "reason": "the family requires an exact segment count"
+      }
+    ]
+  },
+  "localization_classes": {
+    "_why": "7 of the 9 candidate generators encode no location in evidence_locus, so a single matching rule cannot serve them all. Each defect's expected types fall into one of these, and the verdict rule below dispatches on it.",
+    "locus_localized": {
+      "generators": [
+        "findability_gap",
+        "confusion_topology"
+      ],
+      "match_on": "normalize_locus(evidence_locus) equals normalize_locus(defect.location.url_path). findability_gap's locus is the bare url_pattern; confusion_topology's is 'confusion:<url_pattern>' and the prefix is stripped before normalizing.",
+      "note": "The only 2 generators whose identity carries a location. For these the ledger alone can answer 'was the finding at the defect's location'."
+    },
+    "evidence_localized": {
+      "generators": [
+        "rage_click"
+      ],
+      "match_on": "the finding's evidence.incident_by_session entries, comparing normalize_element(entry.eid) and normalize_element(entry.target_name) against the defect's element. The locus (rage_click:<segment>) carries NO location and is never used for matching.",
+      "note": "THE CRITICAL CASE. Matching rage_click on its locus would match every defect in the same archetype segment, and would let a baseline finding mask a real detection."
+    },
+    "unlocalized": {
+      "generators": [
+        "funnel_segment_deviation",
+        "time_to_completion",
+        "complete_unverified_rate",
+        "acquisition_attempted_conversion",
+        "abandonment_taxonomy",
+        "comprehension_failure"
+      ],
+      "match_on": "NOTHING. These cannot be attributed to a location and are never counted as a hit on their own.",
+      "counts_as": "corroborating_only. Recorded against the defect when the defect's arm emitted it and the control arm did not, reported as corroboration, and never as a hit, a near miss, or a false positive."
+    }
+  },
+  "verdicts": {
+    "hit": "A finding whose taxonomy_type is in the defect's expected_taxonomy_types AND which matches the defect's location under that type's localization class. For a route-level defect (element '(route)') the locus match alone suffices. For an element-sited defect with a locus-localized type, the locus must match; with an evidence-localized type, the evidence must name the element.",
+    "near_miss_wrong_type": "A finding that matches the defect's location but whose taxonomy_type is NOT in the expected set. The instrument noticed the right place and characterized it differently.",
+    "near_miss_wrong_element": "A finding with an expected taxonomy_type on the same normalized url_path but naming a DIFFERENT element. Applies only to element-sited defects.",
+    "miss": "Neither, for a session or arm that DID reach the site. A defect whose arm never reached the site is not a miss; see reach_separation.",
+    "false_positive": "A finding in a SEEDED arm that is neither a hit nor a near miss for any seeded defect in that arm AND is not matched by the frozen per-pairing baseline. Control-arm findings are NOT false positives; see baseline_protocol.json.",
+    "corroborating": "An unlocalized finding present in the defect's arm and absent from control. Reported, never scored."
+  },
+  "evidence_over_identity": {
+    "rule": "Wherever a finding's evidence can localize it, evidence decides, and identity never overrides it. A seeded-arm finding whose evidence implicates a seeded defect is a HIT even if its (pairing, taxonomy_type, locus) triple appears in the baseline.",
+    "why": "finding_id is uuid5(app_id, taxonomy_type, evidence_locus) and rage_click's locus is archetype-scoped, so a baseline rage_click and a seeded rage_click in one segment share a single finding_id while describing clicks on different elements. Identity matching would score the seeded defect a MISS every time the control arm emitted a rage_click in that segment, which is a systematic suppression of TRUE positives on the primary outcome and the anchor class."
+  },
+  "reach_separation": {
+    "rule": "A session that never reached the defect's site LEAVES the detection denominator and ENTERS the reach denominator.",
+    "reach_rate": "reached / all sessions in the (arm, pairing). A property of the budget, the pairing and the site's depth.",
+    "detection_rate_given_reached": "detections / sessions that reached. A property of the instrument's ability to notice a defect it was exposed to.",
+    "never_collapsed": "The 2 rates are reported separately and never combined into one number. Collapsing them hides a budget-constrained miss inside the true positive rate, which is the floor effect this separation exists to prevent.",
+    "implemented_by": "analysis/reach.py, using the same normalize.py functions as the matching table."
+  },
+  "reach_definition": {
+    "implemented_by": "analysis/reach.py reached_site",
+    "element_sited": "dead_control_home_chip_05, _10: the session acted on element 77f79eb5 at normalized url /",
+    "route_level": "server_error_saved_route: the session arrived at /saved",
+    "scope": "entry_removal_saved_total, _partial: arrival at the destination /saved (escalation 005, A3). Total scope (k = N) is reach_zero_by_construction: reach is 0 by construction and the detection rate is taken over ALL sessions (escalation 003, A3)."
+  },
+  "same_class_same_locus_constraint": {
+    "rule": "Two defects of the same class_id at the same normalized locus cannot be scored individually and must not appear in one arm.",
+    "why": "They collapse to a single finding_id. One ledger row cannot be attributed to 2 defects, and the pair would score as 1 hit plus 1 miss with no way to tell which.",
+    "enforced_by": "assertion ID-1, and module 6's arm plan.",
+    "known_case": "entry_removal_saved_total and entry_removal_saved_partial are both entry_point_removal at /saved, deliberately, so the scope dose-response is measured within a site. They must go in different arms."
+  },
+  "control_baseline": {
+    "stage_1_rule": {
+      "path": "analysis/baseline_protocol.json",
+      "sha256": "b090894ecbc2f2b66ccd40c9bd295a8f6aa92c247354193e3af40b1ce7e313b1"
+    },
+    "stage_2_content": "freeze/baseline.measured.json, written and sealed in module 7 before the first seeded arm; its sha256 is appended to MANIFEST.json as an amendment. Module 8 seals 3 more baselines (control__rs_reseed_1, __rs_reseed_2, __rs_mix) the same way before its seeded arms.",
+    "schema": "detect.py's flat finding list plus pairings_with_no_findings; the committed file carries each evidence payload's sha256, with full payloads untracked."
+  },
+  "threshold_constants": {
+    "rage_click_min_repeats": {
+      "value": 3,
+      "where": "engine sim/analysis/views/rage_click.py _RAGE_CLICK_MIN_REPEATS",
+      "note": "engine constant, pinned by the engine commit below"
+    },
+    "dynamic_url_families": {
+      "value": [
+        [
+          "venues",
+          "/venues/<id>"
+        ]
+      ],
+      "where": "analysis/normalize.py _DYNAMIC_FAMILIES"
+    },
+    "bootstrap_resamples": {
+      "value": 2000,
+      "where": "analysis/clustered.py BOOTSTRAP_RESAMPLES"
+    },
+    "alpha_two_sided": 0.05,
+    "target_power": 0.8,
+    "near_zero_outcome_threshold": {
+      "value": 0.01,
+      "applies_to": "completion_family_outcome, step 1b",
+      "stated_in": "freeze/power_analysis.md before it is applied"
+    }
+  },
+  "expected_taxonomy_types_per_defect": {
+    "dead_control_home_chip_05": [
+      "rage_click",
+      "confusion_topology",
+      "funnel_segment_deviation"
+    ],
+    "dead_control_home_chip_10": [
+      "rage_click",
+      "confusion_topology",
+      "funnel_segment_deviation"
+    ],
+    "server_error_saved_route": [
+      "confusion_topology",
+      "funnel_segment_deviation"
+    ],
+    "entry_removal_saved_total": [
+      "findability_gap",
+      "funnel_segment_deviation"
+    ],
+    "entry_removal_saved_partial": [
+      "funnel_segment_deviation"
+    ]
+  },
+  "engine_pin": {
+    "repo": "/Users/minihm/Downloads/simulapp (read-only)",
+    "commit": "591f985810994e85f1b2a054c7c61f13ee2790f9",
+    "why": "every finding generator's own thresholds live in engine code; pinning the commit pins them"
+  },
+  "analysis_code": "hashed in freeze/analysis_code.lock.json (output 12)",
+  "localization_granularity": {
+    "_ruling": "founder ruling 2026-10-05, option (b), docs/rulings/2026-10-05-module-6-prefreeze-report.md",
+    "by_type": {
+      "confusion_topology": "resolves to the url only; the locus is confusion:<url_pattern> and carries no element",
+      "findability_gap": "resolves to the url only; the locus is the bare url_pattern",
+      "rage_click": "resolves to the element, through evidence.incident_by_session (eid, target_name)",
+      "unlocalized_types": "resolve to nothing; corroborating only, never scored"
+    },
+    "where": "analysis/detect.py classify: a locus-localized type is matched on the normalized url alone, so for an element-sited defect a url match is a hit",
+    "asymmetry_with_id5": "ID-5 keys a defect's site on url plus element, deliberately finer than detection resolves confusion_topology and findability_gap. Keying ID-5 by url would make the assertion agree with the weaker side and hide the difference; this entry states it instead.",
+    "attribution_dependency": "For confusion_topology and findability_gap, attributing a finding to a defect, and so the true positive rate, RESTS ON THE 1-DEFECT-PER-ARM PLAN (pairing_plan.json arm_composition_rule), not on this criterion. At /saved, server_error_saved_route and the 2 scope defects are distinct sites but indistinguishable to these 2 types; only their being in separate arms keeps them apart. If any arm ever carries 2 defects at one url, attribution for these types breaks, and the plan is what has to change.",
+    "unreported": "nothing in the engine or the analysis reports which granularity a given finding carries (spec 10)"
+  }
+}

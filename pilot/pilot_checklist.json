@@ -1,0 +1,167 @@
+{
+  "_module": "05, smoke pilot (assertion stage)",
+  "_attempt": "2026-10-03, post-fix attempt: build checks (DIFF-1/2/3, ID-8 behavioral), then probe A and probe B in one sequence, BOTH datasets kept, the assertion pass over both, then discarded. Supersedes the 2026-10-01 entries. Booleans and counts only.",
+  "module_5_green": true,
+  "_why_not_green": null,
+  "precondition_id7_patches_match_records": true,
+  "precondition_id8_effective_seed": {
+    "static": true,
+    "behavioral": true
+  },
+  "probes": {
+    "probe_a": {
+      "defect_id": "entry_removal_saved_total",
+      "run": true,
+      "harness_apply_verified": true,
+      "effective_seed_verified_id8": true,
+      "diff4_gate_passed": true,
+      "run_all_sessions_terminated": true,
+      "ledger_emitted_machine_readable_finding_at_location": true,
+      "export_table_shape_matches_schema": true,
+      "harness_revert_verified": true,
+      "engine_repo_untouched": true,
+      "intent_library_sha256_unchanged": true,
+      "arms_loaded_by_load_engine": true,
+      "classified_with_explicit_empty_baseline": true,
+      "taxonomy_types_emitted": [
+        "findability_gap"
+      ],
+      "counts": {
+        "sessions_configured": 10,
+        "sessions_terminal": 10,
+        "sessions_budget_limited": 10,
+        "sessions_budget_limited_max_wall_ms": 9,
+        "sessions_budget_limited_max_steps": 1,
+        "findings_loaded": 4,
+        "findings_excluded_not_target": 0,
+        "findings_unlocalized": 0,
+        "files_produced_in_storage": 276,
+        "target_rows_added": {
+          "data/analytics.duckdb": {
+            "event_log": 55,
+            "query_log": 97,
+            "query_traces": 49
+          },
+          "data/user_data.duckdb": {}
+        }
+      },
+      "findability_gap_fired": true,
+      "probe_a_scope_level": "total",
+      "probe_a_reached_site": true,
+      "_reached_site_note": "read on the affected surfaces (spec 05); reach.py reports 0 by construction at total scope (spec 06)",
+      "scope_axis_stop_condition_fired": false
+    },
+    "probe_b": {
+      "defect_id": "dead_control_home_chip_10",
+      "run": true,
+      "harness_apply_verified": true,
+      "effective_seed_verified_id8": true,
+      "diff4_gate_passed": true,
+      "run_all_sessions_terminated": true,
+      "ledger_emitted_machine_readable_finding_at_location": true,
+      "export_table_shape_matches_schema": true,
+      "harness_revert_verified": true,
+      "engine_repo_untouched": true,
+      "intent_library_sha256_unchanged": true,
+      "arms_loaded_by_load_engine": true,
+      "classified_with_explicit_empty_baseline": true,
+      "taxonomy_types_emitted": [
+        "findability_gap",
+        "rage_click"
+      ],
+      "counts": {
+        "sessions_configured": 10,
+        "sessions_terminal": 10,
+        "sessions_budget_limited": 10,
+        "sessions_budget_limited_max_wall_ms": 6,
+        "sessions_budget_limited_max_steps": 4,
+        "findings_loaded": 5,
+        "findings_excluded_not_target": 1,
+        "findings_unlocalized": 0,
+        "files_produced_in_storage": 427,
+        "target_rows_added": {
+          "data/analytics.duckdb": {
+            "event_log": 7,
+            "query_log": 12,
+            "query_traces": 6
+          },
+          "data/user_data.duckdb": {}
+        }
+      },
+      "max_steps_equals_series_lock": true
+    }
+  },
+  "assertions_module_5": {
+    "ID-2": {
+      "pass": true
+    },
+    "ID-3": {
+      "pass": true
+    },
+    "ID-4": {
+      "pass": true
+    },
+    "ID-6": {
+      "pass": true
+    },
+    "DIFF-1": {
+      "pass": true
+    },
+    "DIFF-2": {
+      "pass": true
+    },
+    "DIFF-3": {
+      "pass": true
+    },
+    "DIFF-4": {
+      "pass": true
+    },
+    "CAL-1": {
+      "pass": true
+    },
+    "CAL-2": {
+      "pass": true
+    },
+    "CAL-3": {
+      "pass": true
+    },
+    "CAL-4": {
+      "pass": true
+    },
+    "REC-1": {
+      "pass": true
+    },
+    "REC-2": {
+      "pass": true
+    },
+    "REC-3": {
+      "pass": true
+    },
+    "REC-4a": {
+      "pass": true,
+      "_source": "Evaluated from the 2026-10-03 post-fix pass's recorded per-outcome results, made before the split and unchanged by it. The 2 computations agreed within 1e-6 on both estimable outcomes, rage_click_present and session_mean_l2l3_confidence (2 of 2)."
+    },
+    "REC-4b": {
+      "pass": true,
+      "_source": "Same recorded results. completion_family_outcome was constant (0 completions in 20 sessions), and clustered.icc_oneway and the independent computation refused it identically (1 of 1 non-estimable outcome). Power shown against the pre-fix code, where it fails."
+    },
+    "REC-5": {
+      "pass": true
+    }
+  },
+  "_counts_note": "Target data volume starts AFTER the DIFF-4 gate (A9). With that order, neither probe added a user_venue_state row, confirming that the previous attempt's +1 per probe was the gate's own Save.",
+  "_not_evaluated_here_by_design": [
+    "CAL-6",
+    "CAL-7",
+    "ID-1",
+    "ID-5",
+    "DIFF-6 (module 6 pre-freeze)",
+    "CAL-5",
+    "REC-7",
+    "DIFF-5 (module 7)",
+    "REC-6 (module 8)",
+    "ID-7 and ID-8 (preconditions; recorded above)"
+  ],
+  "_rec4_split": "REC-4 was split into REC-4a and REC-4b by founder ruling on 2026-10-03, after the pass. Both lines are evaluated from that pass's recorded per-outcome statuses, which are determinate facts about data already measured: agree, agree, both refuse. No pilot run was repeated for the split, and none would change those statuses. The pass's detailed values were discarded under the discard rule; the statuses survive in this file's prior REC-4 note and in escalation 003.",
+  "_green_note": "18 of 18 module 5 assertions pass and every per-probe check is true for both probes. Module 6 may proceed on this checklist once its separate review gate is passed."
+}

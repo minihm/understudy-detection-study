@@ -1,0 +1,275 @@
+{
+  "_module": "05, assertion stage",
+  "_status": "APPROVED 2026-09-28 by the founder, with 4 changes applied below. Evaluated in module 5, except the 3 assertions whose evaluated_in is 'module 6 pre-freeze' (CAL-6, CAL-7, ID-1), moved there on 2026-09-29 by founder decision because they read frozen inputs that do not exist before module 6 (docs/escalations/002). Moved, not removed: each is evaluated exactly once, under the same FAIL-if-unevaluable rule. AMENDED 2026-10-01, founder decision on docs/escalations/003: ID-5 moved to module 6 pre-freeze, CAL-5, REC-7 and DIFF-5 to module 7, REC-6 to module 8, each because its input does not exist in module 5. ID-7 ADDED, evaluated as a precondition of every module that applies patches. Module 5 now evaluates 17 assertions. AMENDED 2026-10-01 again: DIFF-6 ADDED (scope N and k counted from the crawl), evaluated in module 6 pre-freeze. AMENDED 2026-10-03: ID-8 ADDED (effective build seed matches config), a precondition of every apply. AMENDED 2026-10-03 again: REC-4 SPLIT into REC-4a (agreement where estimable) and REC-4b (identical refusal where not), founder ruling; module 5 now evaluates 18. AMENDED 2026-10-04, founder ruling 2026-10-04 on docs/escalations/005: REC-6 moved to module 9; DIFF-5 restated per pairing; ID-5's declaration read from same_site_group.",
+  "_rule": "An assertion that cannot be evaluated is a FAIL, never a skip. Assertions may be ADDED after a run; none may be weakened or removed to make a pilot pass. A failing assertion halts and returns to the module that owns the thing it asserts about.",
+  "identity": [
+    {
+      "id": "ID-1",
+      "evaluated_in": "module 6 pre-freeze",
+      "assert": "Every seeded defect in the arm maps to a DISTINCT finding_id. For each pair of defects in one arm, uuid5(app_id, taxonomy_type, evidence_locus) differs.",
+      "catches": "Two same-class defects collapsing into one ledger row, which makes both individually unscorable: 1 row cannot be attributed to 2 defects and the pair would score as 1 hit plus 1 miss with no way to tell which.",
+      "why_this_study": "7 of 9 generators encode no location in the locus. entry_removal_saved_total and entry_removal_saved_partial are the same class at the same site by design.",
+      "owner_on_fail": "module 6, arm plan"
+    },
+    {
+      "id": "ID-2",
+      "evaluated_in": "module 5",
+      "assert": "Every eid appearing in a finding's evidence resolves to exactly 1 element on the page at that step: locator count == 1, never 0 and never more.",
+      "catches": "A finding naming an element that does not exist, or names that match several elements.",
+      "why_this_study": "Escalation 001's investigation turned on exactly this count, and the engine's own history carries 2 separate eid-resolution bugs.",
+      "owner_on_fail": "module 4"
+    },
+    {
+      "id": "ID-3",
+      "evaluated_in": "module 5",
+      "assert": "No identifier is stored or exported truncated. For every venue id, persona_id, run_id and state_id crossing a boundary (events db, warehouse, export table), the value round-trips byte-identical to its source.",
+      "catches": "Truncated identifiers, which then collide and silently merge distinct things.",
+      "why_this_study": "Piece two found exactly this on a different system, and this study's only venue site carries a 70-plus character composite id (conf_ovt_ovt_...osm_osm_node_...) that is a natural truncation victim.",
+      "owner_on_fail": "module 4, export schema"
+    },
+    {
+      "id": "ID-4",
+      "evaluated_in": "module 5",
+      "assert": "The clustering key is the composite {run_seed}:{persona_id} everywhere it is used, and bare persona_id appears as a cluster unit nowhere in any cross-seed aggregation.",
+      "catches": "Treating the same persona_id string under 2 run seeds as 1 individual, which understates variance in exactly the arms that deliberately change seeds.",
+      "why_this_study": "The resampling arms change seeds on purpose. This is the axis-2 headline's variance.",
+      "owner_on_fail": "module 4, clustered.py"
+    },
+    {
+      "id": "ID-5",
+      "evaluated_in": "module 6 pre-freeze",
+      "assert": "No 2 distinct url_patterns in the frozen StateGraph share a state_id, and no 2 defect loci normalize to the same string unless the defect set declares them the same site.",
+      "catches": "Normalization merging distinct sites, or failing to merge equivalent ones.",
+      "why_this_study": "The 3 SPA fixture states share a dom_hash while differing in state_id; the same shape is possible on the real target.",
+      "owner_on_fail": "module 4, matching_table",
+      "moved_2026_10_01": "MOVED from module 5, founder decision on docs/escalations/003, where it was a guaranteed FAIL because its input does not exist yet, so module 5 could never go green. Moved, not removed or weakened: text and owner_on_fail unchanged. It reads the FROZEN StateGraph, which module 6 produces; CAL-7 moved there for the same input on 2026-09-29.",
+      "check": "The second half reads same_site_group on each record in the defect set (field added founder ruling 2026-10-04 on docs/escalations/005, A7): 2 defect loci may normalize to one string only when both records carry the same same_site_group value. Declared groups: home_chip_series (dead_control_home_chip_05, _10) and saved_nav_entry_scope (entry_removal_saved_total, _partial). Any other collision FAILS."
+    },
+    {
+      "id": "ID-6",
+      "evaluated_in": "module 5",
+      "assert": "Two parts, both required. (a) n_sessions_terminal from run_summary equals COUNT(DISTINCT session_id) of session_terminal events in the arm's own events db, for every (arm, pairing). (b) The count of sessions with step_count > 0 clears a stated per-arm floor of 80 percent of that (arm, pairing)'s configured session total.",
+      "catches": "Part (a) catches a lost or duplicated session. Part (b) catches an arm that is alive on paper and dead in substance.",
+      "why_this_study": "Spec-change 106: 25 of 25 dead sessions produced run status partial, the same status a healthy run gets.",
+      "owner_on_fail": "module 7",
+      "why_part_b": "ADDED 2026-09-28, founder correction. A session that dies at step 0 still WRITES a session_terminal event, so part (a) alone would have passed on the exact failure this study already found: 25 of 25 sessions dead at step_count 0, reported as run status partial, the same status a run with 24 healthy sessions gets (engine spec-change 106). An arm of zero-step sessions produces no rage clicks, no abandon decision, no completion and no confidence value, so it is invisible to every outcome in the substrate and would read as an absence of defects rather than an absence of data.",
+      "floor_basis": "80 percent, taken from spec 00's own coverage-run criterion rather than invented here, so the study uses one floor for 'this run actually ran' throughout."
+    },
+    {
+      "id": "ID-7",
+      "evaluated_in": "precondition",
+      "precondition_of": "every module that applies a patch: 5, 7 and 8. Run before the first harness apply of the module, and again after any change to design/defect_set.candidate.json or harness/patches/. Evaluable at any time; it reads only the defect set and the patch files.",
+      "assert": "Every defect in the defect set resolves to exactly 1 patch, harness/patches/<defect_id>.patch, whose SEEDED DEFECT header names that defect_id and whose dose matches the record: for failure_probability, every __simShouldFail(p) call the patch adds passes p equal to the record's dose value, and there is at least 1; for scope, the header declares the record's level_id, k and N. No patch exists for a defect not in the set.",
+      "check": "python3 tools/check_patches.py, exit 0. The scope half checks the declaration only; whether k of N surfaces actually lose the entry is DIFF-2's behavioral job.",
+      "catches": "A defect set and the patches that implement it drifting apart: a defect with no patch, a patch at a stale dose, a patch for a defect that no longer exists.",
+      "why_this_study": "ADDED 2026-10-01, founder decision on docs/escalations/003. The 2026-09-29 dose restructure changed the defect set and left 3 defects with no patch, 1 patch at the old dose (server_error 0.5 against 1.0) and 1 orphan. Nothing asserted the correspondence, so it drifted silently and was found only when a cold module 5 session tried to apply probe B. Run against that pre-fix state, tools/check_patches.py reports all 5 drifts and exits 1.",
+      "owner_on_fail": "module 3"
+    },
+    {
+      "id": "ID-8",
+      "evaluated_in": "precondition",
+      "precondition_of": "every harness apply in modules 5, 7 and 8 (static half, enforced by harness/inject.py apply itself); the behavioral half runs in module 5 and again before the freeze.",
+      "assert": "The build's EFFECTIVE seed matches its config. Static: every defect oracle compiled into the served bundle carries the seed the apply was given, inlined as a literal, at the defect record's dose, and a clean build serves no oracle. Behavioral: at 2 distinct seeds, the 0.50 dead control's observed failure sequence over 40 scripted trials matches the oracle emulated at THAT seed draw by draw, and the 2 predicted sequences differ.",
+      "check": "Static: harness/inject.py apply prints 'ok served oracle(s): seed N (inlined=True) dose p' and exits 0. Behavioral: <engine>/.venv/bin/python -B tools/build_checks.py seedcheck --out <json>, exit 0.",
+      "catches": "A seed that is logged but never reaches the build, so arms meant to differ in failure pattern share one.",
+      "why_this_study": "ADDED 2026-10-03, founder ruling on escalation 003, A8. inject.py logged --seed and never passed it to the build, and harness_config named SIM_STUDY_DEFECT_SEED while the patches read NEXT_PUBLIC_SIM_STUDY_DEFECT_SEED, the only form Next.js inlines into the browser. Every build ran at seed 0, so the dose draws were identical across arms and the dose-response series' 3 arms would have shared 1 failure pattern. First evaluated 2026-10-03: static PASS (seed 111 at dose 0.25 read from the served bundle; refused without --seed; clean build serves none), behavioral PASS (seeds 111 and 222 matched their emulated sequences, which differ).",
+      "owner_on_fail": "module 3",
+      "reference_update_2026_10_04": "REFERENCE UPDATE, not an assertion change (founder ruling 2026-10-04). The assertion named 'the 0.25 dead control', dead_control_home_chip_025, which was dropped on 2026-10-03 (docs/escalations/004), so the check could not run. It now names the 0.50 level, the same patch code at a different dose. What it asserts is unchanged, and so is its power to fail: at seeds 111 and 222, the oracle's predicted 40-draw sequences differ in 21 of 40 positions at 0.50 (18 at 0.25). tools/build_checks.py seedcheck and tools/determinism_check.py were updated the same way. The first evaluation, recorded in why_this_study, was at 0.25 and stands as recorded."
+    }
+  ],
+  "differential": [
+    {
+      "id": "DIFF-1",
+      "evaluated_in": "module 5",
+      "assert": "For every defect, serializing the PATCHED page at the defect's location and the CLEAN page at the same location yields PText that differs, and differs in a way attributable to the defect (the named element absent for scope defects, present-but-inert for dead_control).",
+      "catches": "A patch that applies, verifies, and reverts byte-identically while changing nothing the personas can see.",
+      "why_this_study": "This is module 3's measured failure. The first entry-point patches modified the mobile nav while the simulation browses at desktop: applied, verified, byte-identical, complete no-op.",
+      "owner_on_fail": "module 3"
+    },
+    {
+      "id": "DIFF-2",
+      "evaluated_in": "module 5",
+      "assert": "For each scope defect, the count of visible entry points to its destination differs between control and seeded by exactly k, and the destination remains reachable by direct URL in every case.",
+      "catches": "A scope dose that is not the dose it claims, and a patch that removed the route rather than the entry point.",
+      "why_this_study": "k and n were already wrong once: module 2 counted where personas actuated a control rather than where it exists, giving N=3 for a globally-rendered nav whose real N is 5.",
+      "owner_on_fail": "module 2 or 3"
+    },
+    {
+      "id": "DIFF-3",
+      "evaluated_in": "module 5",
+      "assert": "Over 200 scripted qualifying interactions at one seed, using a signal that ISOLATES the defect from the handler's own semantics, the observed failure count is monotone non-decreasing across dose levels 0.25, 0.5, 1.0, and the 1.0 defect fires on 100 percent.",
+      "catches": "A dose that is not ordered, or a probabilistic oracle that is not actually reading the dose. And, now, a dose measurement confounded by the target's own UI semantics.",
+      "why_this_study": "Asserted at 200 scripted trials rather than on pilot sessions on purpose: at pilot n, 0.25 and 0.5 can invert by chance, so a session-level check here would be a coin flip dressed as an assertion.",
+      "owner_on_fail": "module 3",
+      "signal_requirement": "ADDED 2026-09-28 after module 3's determinism check produced a plausible wrong number. Counting API requests per click CANNOT measure dose for this defect: the chip handler toggles, so clicking an already-active chip produces no request with no defect present. Measured at a nominal 0.25 the naive signal read 15 of 24, over 4 standard deviations high, entirely from the toggle. The signal must be evaluated on a fresh, not-currently-active chip each trial, so no trial is ever a toggle-off.",
+      "restructured_2026_09_29": "The axis this assertion tests was rebuilt. It now asserts monotonicity across the 3 levels of a real dose-response series, identical in class, site, element and signal, which is what makes monotonicity meaningful. Previously the 3 doses sat on 3 different classes at 3 different sites, so a monotone result would have been uninterpretable and a non-monotone one unattributable. It additionally asserts that all 3 levels ran at the SAME max_steps, since step cap is a lever on the measured rate.",
+      "also_assert": "all 3 levels of the series used max_steps 80, and the observed rate at each level is reported alongside the predicted ceiling for that level rather than against 1.0."
+    },
+    {
+      "id": "DIFF-4",
+      "evaluated_in": "module 5",
+      "assert": "RUNTIME GATE, not a pilot-only assertion. At the start of EVERY arm, before any session runs, the target tree is verified clean at the recorded commit and every defect's DIFF-1 differential is run against the build about to be used, confirming that exactly the defects this arm intends are present and no others. A failure halts the arm before a single session is paid for.",
+      "catches": "A defect left applied, which would make the control arm a seeded arm and destroy every contrast at once.",
+      "why_this_study": "During module 3's own cycle an apply was correctly refused because I had left a patch applied from a manual test. The harness caught it; nothing else would have.",
+      "owner_on_fail": "module 7, and it is a gate there rather than a check here",
+      "promoted": "PROMOTED 2026-09-28, founder decision. A defect left applied destroys every contrast at once rather than degrading one measurement, and it nearly happened in module 3 from an operational error: a patch left applied from a manual test made the next apply refuse a dirty tree. The harness caught that one because apply refuses a dirty tree, but nothing would catch a defect left applied before a CONTROL arm, which is the case that silently turns the control into a seeded arm.",
+      "also_asserted_in_module_5": true
+    },
+    {
+      "id": "DIFF-5",
+      "evaluated_in": "module 7",
+      "assert": "For the scope axis, PER PAIRING (activation-default and retention-default, each separately): reached_site rate falls monotonically from the control arm to partial (k 2 of N 4) to total (k 4 of N 4), and findability_gap fires at total scope and does NOT fire at partial or in the control arm.",
+      "catches": "Reading a step function as a curve, or a scope defect whose localized signal fires when it should not.",
+      "why_this_study": "findability_gap is binary and fires only at k equals N, so this assertion encodes the step-function finding instead of leaving it as prose.",
+      "owner_on_fail": "module 4",
+      "moved_2026_10_01": "MOVED from module 5, founder decision on docs/escalations/003, where it was a guaranteed FAIL because its input does not exist yet, so module 5 could never go green. Moved, not removed or weakened: text and owner_on_fail unchanged. It needs reached_site at every scope level (k of 1, 3 and 5) and findability_gap below total scope, which only module 7's scope arms produce. Adding scope sessions to the pilot was rejected, because changing what the pilot runs changes what the pilot is. Evaluated after the LAST module 7 arm completes, so no session can be added once its result is visible.",
+      "restated_2026_10_04": "RESTATED, founder ruling 2026-10-04 on docs/escalations/005 (A10). Was: 'For the scope axis, reached_site rate falls monotonically as k rises, and findability_gap fires at total scope and does NOT fire below it.' With entry_removal_plan_single dropped, every scope level sits at /saved in the same 2 pairings, so the comparison no longer crosses sites or pairings (dry read docs/dry_reads/07.md, finding 6). The control arm is the k 0 point; reach is arrival at /saved (reach.py, A3); total's reach is 0 by construction. Not weakened: the monotone and fires-only-at-total conditions are unchanged, now required in each pairing rather than across an unstated pooling."
+    },
+    {
+      "id": "DIFF-6",
+      "evaluated_in": "module 6 pre-freeze",
+      "assert": "Every scope defect's N and k are COUNTED FROM THE CRAWL, never from a reading of the app or of persona behavior. N is the number of distinct nodes in the clean crawl carrying a click edge with the entry's action, where the entry's action is derived from the clean crawl's edges into the destination from another node. k is N minus the same count on a crawl of the patched build. Both equal the defect record's n and k, and k satisfies design/dose_scale.json's rule for its level at that N.",
+      "check": "Run .venv/bin/python tools/count_scope_surfaces.py check --baseline <the clean crawl that becomes the frozen StateGraph> and expect exit 0. After a record-only change, run `evaluate` against the saved patched crawls.",
+      "catches": "A scope dose that is not the dose it claims because N was counted where personas went or where someone believes a shared component renders, rather than where the control exists.",
+      "why_this_study": "ADDED 2026-10-01, founder ruling. The scope count was wrong twice, and both times it was wrong about where the control EXISTS. Module 2 counted N=3 from where personas clicked. Module 3 corrected it to N=5 by reading the app (a root-layout nav 'appears on every page'). As served to a guest, /session renders no nav, so N is 4, and the crawl had recorded exactly that all along. Run on 2026-10-01 for the recount: total 4 of 4, partial 2 of 4, single_surface 1 of 4. With the records corrected, PASS.",
+      "owner_on_fail": "module 2 (records) or 3 (patches)"
+    }
+  ],
+  "calibration": [
+    {
+      "id": "CAL-1",
+      "evaluated_in": "module 5",
+      "assert": "Every estimator path multiplies the SAME measured ICC by the k0 belonging to ITS OWN sampling structure, and prints both factors alongside its result. The assertion is NOT that one k0 is used throughout; it is that no path uses another path's k0, and that no single global design effect exists anywhere in the code.",
+      "catches": "A design effect computed from one sampling structure and applied to another. At the measured ICC of 0.619 that is not a rounding error: within one arm the design effect is 1.00, while pooling 4 arms is 1 + 3(0.619) = 2.857.",
+      "why_this_study": "The measured ICC 0.619 came from an m=3 coverage run whose own design effect is 2.238. The ARMS run at sessions_per_persona 1, where each persona contributes exactly 1 session to an arm, so within-arm rate estimates have k0 = 1 and design effect 1.00. The ICC's relevance here is to the PAIRED CONTRAST across arms, where the same personas recur under a shared run seed, and where a high ICC makes the pairing more efficient rather than less. Carrying 2.238 into a within-arm rate, or 1.00 into a pooled cross-arm rate, both produce plausible wrong numbers.",
+      "owner_on_fail": "module 6 power_analysis and module 4 clustered.py",
+      "rule": "REFRAMED 2026-09-28, founder correction. The ICC is a property of the POPULATION and the outcome. What changes with m is the DESIGN EFFECT. Stating it as 'which k0 applies' invited picking one and using it everywhere, which is the error itself rather than a guard against it. The governing text now lives in spec 06 so it is written down rather than re-derived correctly each time."
+    },
+    {
+      "id": "CAL-2",
+      "evaluated_in": "module 5",
+      "assert": "confusion_topology's gap threshold is applied only to url_patterns that have a real p10 stat, meaning at least 5 observed judgment calls, and the stdev margin is computed against THIS run's own population mean.",
+      "catches": "Applying a within-run relative threshold across runs, or to states with too few samples for the deriver to have emitted the stat at all.",
+      "why_this_study": "confusion_topology is the primary expected signal for the server_error defect and its threshold is relative by design.",
+      "owner_on_fail": "module 4"
+    },
+    {
+      "id": "CAL-3",
+      "evaluated_in": "module 5",
+      "assert": "funnel_segment_deviation's 0.20 margin is evaluated against the _all population rate from the SAME run, never a pooled or historical rate.",
+      "catches": "A cross-run comparison masquerading as a within-run one.",
+      "why_this_study": "Module 0 measured run-level spread at 0.3194 against persona-level 0.0899, so between-run heterogeneity dominates and any pooled baseline is wrong by more than the threshold itself.",
+      "owner_on_fail": "module 4"
+    },
+    {
+      "id": "CAL-4",
+      "evaluated_in": "module 5",
+      "assert": "The rage_click definition used in analysis is the engine's own function, called directly, not a reimplementation: a maximal run of 3 or more consecutive clicks on one eid producing the same state_hash each time.",
+      "catches": "An intuitive definition substituted for the mechanical one.",
+      "why_this_study": "Measured: 187 of 245 clicks on a single element read as a rage signature and was not one. The real rate was 20 percent, on different elements, and the heavily clicked element changed state every time.",
+      "owner_on_fail": "module 4"
+    },
+    {
+      "id": "CAL-5",
+      "evaluated_in": "module 7",
+      "assert": "The baseline is matched per (pairing_id, taxonomy_type, evidence_locus), never globally, and the sealed baseline file's sha256 matches the sealing record before any seeded arm is classified.",
+      "catches": "A global baseline excusing a finding in a pairing where it never occurs, and classification against an unsealed or altered baseline.",
+      "why_this_study": "rage_click_present is 90.7 percent on one pairing and 0.0 on another. A global list would excuse a real detection.",
+      "owner_on_fail": "module 4 and 7",
+      "moved_2026_10_01": "MOVED from module 5, founder decision on docs/escalations/003, where it was a guaranteed FAIL because its input does not exist yet, so module 5 could never go green. Moved, not removed or weakened: text and owner_on_fail unchanged. It reads the sealed freeze/baseline.measured.json and its sealing record, which exist only after module 7's control arm and baseline seal. Evaluated after the seal, before the first seeded arm is configured."
+    },
+    {
+      "id": "CAL-6",
+      "evaluated_in": "module 6 pre-freeze",
+      "assert": "Each defect's frozen max_steps is at least that defect's own p90 step depth plus the stated margin, and every arm exercising one defect uses byte-identical budgets.",
+      "catches": "A defect sited deeper than its arm can reach, which depresses the true positive rate for reasons unrelated to detection.",
+      "why_this_study": "Depths in the pool run 30 to 72, and a budget difference between control and seeded would present as a detection difference.",
+      "owner_on_fail": "module 6"
+    },
+    {
+      "id": "CAL-7",
+      "evaluated_in": "module 6 pre-freeze",
+      "assert": "The frozen StateGraph's graph_version and sha256 match the manifest, its crawl reported unvisited_frontier 0, and 2 independent crawls of the same build agree on node set and control surface.",
+      "catches": "Freezing a truncated or non-reproducible map, which would make detection verdicts depend on machine speed.",
+      "why_this_study": "A 30-action crawl ran 135 s against a 120 s cap and silently dropped 3 destinations; and 3 of 6 revert checks initially differed on 1 timeout-boundary edge.",
+      "owner_on_fail": "module 6"
+    }
+  ],
+  "reconciliation": [
+    {
+      "id": "REC-1",
+      "evaluated_in": "module 5",
+      "assert": "True positive rate by dose computed 2 ways: from detection_outcomes.csv verdict counts, and recomputed independently by joining the raw findings ledger to defect loci. The 2 agree exactly.",
+      "catches": "A classifier bug that produces a plausible table.",
+      "owner_on_fail": "module 4"
+    },
+    {
+      "id": "REC-2",
+      "evaluated_in": "module 5",
+      "assert": "False positive rate computed 2 ways: from false_positives.csv, and as (seeded-arm findings) minus (hits) minus (near misses) minus (baseline matches) minus (unlocalized findings). The 2 agree exactly. The unlocalized count per arm is also reported as its own figure (detect.py, unlocalized_by_arm.csv) and must equal the count taken from the raw ledger.",
+      "catches": "Double-counting or silently dropping a finding, and the circularity that would drive FPR to 0.",
+      "owner_on_fail": "module 4",
+      "assert_before_2026_10_03": "False positive rate computed 2 ways: from false_positives.csv, and as (seeded-arm findings) minus (hits) minus (near misses) minus (baseline matches). The 2 agree exactly.",
+      "amended_2026_10_03": "FOUNDER RULING on module 5's REC-2 failure: change the formula, not the classifier. detect.py excludes unlocalized findings from false positives, correctly, because a finding with no location cannot be attributed to a defect or to its absence. The original formula had no term for them, so the 2 paths counted different populations and disagreed by exactly the unlocalized count (probe A: 3 against 4). The term makes both paths count the same population. This is a founder-ruled amendment that adds a term the classifier already applies; it is not a weakening, and the check is still exact equality. The unlocalized count is now reported per arm because a control-versus-seeded difference in it is informative and was invisible."
+    },
+    {
+      "id": "REC-3",
+      "evaluated_in": "module 5",
+      "assert": "reached_site rate computed 2 ways: from reach.py, and as the count of sessions whose ptext events include the defect's url_pattern. The 2 agree exactly.",
+      "catches": "A reach instrument that measures something other than reach, which would blend budget limits into the detection denominator.",
+      "owner_on_fail": "module 4"
+    },
+    {
+      "id": "REC-4a",
+      "evaluated_in": "module 5",
+      "assert": "Realized ICC computed 2 ways, clustered.py's one-way ANOVA with the Donner-Koval correction and a direct MSB/MSW computation written independently, agrees within 1e-6 absolute on the ICC and 1e-6 on k0 for EVERY outcome where an ICC is estimable, and there is at least 1 such outcome.",
+      "catches": "An estimator error in the quantity the entire power analysis rests on.",
+      "why_this_study": "A first attempt at this ICC returned a NEGATIVE value, which was a pooling artifact rather than a result.",
+      "why_tolerance": "CHANGED 2026-09-28, founder correction. The 2 computations accumulate the same sums in different orders, so they differ in the last floating-point bits by construction. Asserting equality would make this a flaky check that gets weakened the first time it fires, which is the one thing the assertion rules forbid. 1e-6 is far below any difference that could change a power conclusion and far above float noise.",
+      "owner_on_fail": "module 4",
+      "split_2026_10_03": "SPLIT 2026-10-03 from REC-4 by founder ruling, after module 5's post-fix pass found completion_family_outcome constant (0 completions in 20 sessions), so its ICC does not exist and both paths refused it identically. Passing that under the agreement assertion would encode 2 refusals of a non-existent quantity as agreement, which tests nothing: the encoding error the unevaluable-is-FAIL rule exists to prevent. Failing it would misread a determinate fact about the data, where both paths correctly say the quantity does not exist, as 'could not check'. Neither half is a weakening: REC-4a keeps REC-4's tolerance and its exact test, and REC-4b has power against the pre-fix code.",
+      "original_REC-4_assert": "Realized ICC computed 2 ways: clustered.py's one-way ANOVA with the Donner-Koval correction, and a direct MSB/MSW computation written independently. Agreement within a stated TOLERANCE of 1e-6 absolute on the ICC and 1e-6 on k0, never exact equality."
+    },
+    {
+      "id": "REC-4b",
+      "evaluated_in": "module 5",
+      "assert": "For every outcome where an ICC is NOT estimable (fewer than 2 clusters, no within-cluster degrees of freedom, or 0/0), both computations REFUSE it identically: clustered.icc_oneway raises IccNotEstimable and the independent computation returns no value. A value from either path where the other refuses is a FAIL.",
+      "catches": "An estimator that reports a value for a quantity that does not exist, the study's unmeasured-as-measured failure shape inside the estimator.",
+      "power": "Shown before acceptance (2026-10-03). Against the pre-fix clustered.py (the parent of commit e91c230), REC-4b FAILS on both cases: for a constant outcome, clustered.py returned icc 0.0 'computed' while the independent path refused, and for 1-member clusters it returned 1.0. Against the current code both paths refuse identically, and REC-4b passes.",
+      "owner_on_fail": "module 4",
+      "split_2026_10_03": "SPLIT 2026-10-03 from REC-4 by founder ruling, after module 5's post-fix pass found completion_family_outcome constant (0 completions in 20 sessions), so its ICC does not exist and both paths refused it identically. Passing that under the agreement assertion would encode 2 refusals of a non-existent quantity as agreement, which tests nothing: the encoding error the unevaluable-is-FAIL rule exists to prevent. Failing it would misread a determinate fact about the data, where both paths correctly say the quantity does not exist, as 'could not check'. Neither half is a weakening: REC-4a keeps REC-4's tolerance and its exact test, and REC-4b has power against the pre-fix code.",
+      "original_REC-4_assert": "Realized ICC computed 2 ways: clustered.py's one-way ANOVA with the Donner-Koval correction, and a direct MSB/MSW computation written independently. Agreement within a stated TOLERANCE of 1e-6 absolute on the ICC and 1e-6 on k0, never exact equality."
+    },
+    {
+      "id": "REC-5",
+      "evaluated_in": "module 5",
+      "assert": "Arm spend computed 2 ways: the engine's reported run cost, and the sum over decision events of tokens times the tier's configured price. The 2 agree, or the gap is reported as the engine's known exclusions (ladder retries, cache-write tokens) and quantified.",
+      "catches": "Treating the engine's self-estimate as a total.",
+      "why_this_study": "Module 0's real cost was 115 dollars against an engine-reported 40.49.",
+      "owner_on_fail": "module 7"
+    },
+    {
+      "id": "REC-6",
+      "evaluated_in": "module 9",
+      "assert": "Resampling survival share computed 2 ways: from the arm-level comparison, and recomputed per finding from its presence across resampling arms. The 2 agree exactly.",
+      "catches": "An error in the study's headline number.",
+      "why_this_study": "This is axis 2, the novel contribution and the number the piece is built on.",
+      "owner_on_fail": "module 4",
+      "moved_2026_10_01": "MOVED from module 5, founder decision on docs/escalations/003, where it was a guaranteed FAIL because its input does not exist yet, so module 5 could never go green. Moved, not removed or weakened: text and owner_on_fail unchanged. It reads the resampling arms, which module 8 runs to the plan module 6 freezes. Evaluated after the LAST module 8 arm completes, for the same no-peeking reason as DIFF-5.",
+      "moved_2026_10_04": "MOVED from module 8 to module 9, founder ruling 2026-10-04 on docs/escalations/005 (A9). Moved, not removed or weakened: text and owner_on_fail unchanged. Survival needs the frozen criterion applied to the resampling arms (detect.py), which spec 08 forbids in module 8 and spec 09 computes; in module 8 it was a guaranteed FAIL (dry read docs/dry_reads/08.md, finding 12). Evaluated in module 9 once survival is computed, under the same FAIL-if-unevaluable rule."
+    },
+    {
+      "id": "REC-7",
+      "evaluated_in": "module 7",
+      "assert": "Baseline size per pairing computed 2 ways: from the sealed baseline.measured.json, and recounted from the control arm's ledger rows. The 2 agree exactly.",
+      "catches": "A baseline that drifted from what the control arm actually emitted.",
+      "owner_on_fail": "module 7",
+      "moved_2026_10_01": "MOVED from module 5, founder decision on docs/escalations/003, where it was a guaranteed FAIL because its input does not exist yet, so module 5 could never go green. Moved, not removed or weakened: text and owner_on_fail unchanged. It reads the sealed baseline and the control arm's ledger rows, both produced in module 7. Evaluated immediately after the seal, beside CAL-5."
+    }
+  ],
+  "_tolerances": {
+    "icc_abs": 1e-06,
+    "k0_abs": 1e-06,
+    "_note": "Only REC-4 carries a tolerance. Every other reconciliation assertion compares counts or exact rates derived from counts, where equality is the correct test and a tolerance would hide a real defect."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "_module": "06, freeze output 7, the stopping rule (frozen item, stopping rule)",
+  "_governing": "spec 06, 2026-10-04 amendment block (rulings on escalations 005 and 006)",
+  "per_arm_abort": {
+    "rule": "an (arm, pairing) halts if more than 10 percent of its sessions end engine_error, setup_error or error",
+    "at_n_19": "more than 1.9, so a 2nd such session halts",
+    "at_n_17": "more than 1.7, so a 2nd such session halts",
+    "on_halt": "the sequence stops and returns to design; the halted arm is not rerun or topped up"
+  },
+  "liveness_floor": "assertion ID-6 part (b): sessions with step_count > 0 at least 80 percent of the configured total per (arm, pairing)",
+  "spend_halt": {
+    "rule": "halt at 1.5x either module's engine budget, checked by tools/check_budget.py, exit 1",
+    "module_7_halt_usd": 82.5,
+    "module_8_halt_usd": 129.0
+  },
+  "pre_arm_gate": "DIFF-4 (tools/build_checks.py gate --expect ... --seed <build_seed>) before every arm; a mismatch halts that arm before any session",
+  "baseline_seal_gate": "no seeded arm starts until its population's control baseline is sealed (module 7: control; module 8: control__rs_*)",
+  "infrastructure_failure": "a crashed or interrupted (arm, pairing) is not resumed with added sessions; it counts against the per-arm abort rule",
+  "no_sessions_added_after_any_findings_output_is_read": true,
+  "analysis_runs_exactly_once": "per the frozen code in freeze/analysis_code.lock.json, hashes verified first"
+}

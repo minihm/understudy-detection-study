@@ -1,0 +1,8 @@
+{
+  "probe_icc": 0.555,
+  "probe_source": "probes/icc_forward_eligible.json (n_per_arm.json operative_icc)",
+  "design_effect_within_arm": 1.0,
+  "k0_within_arm": 1.0,
+  "realized_icc": null,
+  "why_not_estimated": "sessions_per_persona is 1 in every arm, so each persona is 1 observation per arm and clustered.icc_oneway raises IccNotEstimable; pooling across arms would confound the ICC with the treatment. Not estimated, as ruled (amendment 1 item 8)."
+}

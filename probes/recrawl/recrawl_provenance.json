@@ -1,0 +1,117 @@
+{
+  "_module": "02-injection-site-selection, scope-axis unblock attempt",
+  "_spec_change": "engine note 108",
+  "_written": "2026-09-23",
+  "recrawl": {
+    "graph_version": "travel-intel-v2",
+    "engine_commit": "b7bc7e8",
+    "target_commit": "24926fd",
+    "build_mode": "production build (npm exec next start -p 3000); hot-reload endpoint returns 404, confirmed before the crawl",
+    "config": "probes/recrawl/crawl-v2.json, a copy of the engine's targets/travel-intel/crawl.json differing in exactly 2 fields: graph_version and state_graph_db_path. egress_allowlist, max_actions 300, saturation_window 50, roles and target_base_url are verbatim.",
+    "started_utc": "2026-09-23T05:05:52Z",
+    "finished_utc": "2026-09-23T05:06:42Z",
+    "stategraph_sha256": "b42633b44d714aa03e1309718de5c3b99d8143788870c6d8524446d07eb59a54",
+    "states_discovered": 1,
+    "edges_recorded": 22,
+    "actions_taken": 22,
+    "guarded_actions_skipped": 0,
+    "url_patterns_known": [
+      "/"
+    ],
+    "v1_untouched": true,
+    "v1_sha256_before_and_after": "e5faed8e8428e190b908240f08cdc2ab2d66d417b7e415b18e324235439b4c89"
+  },
+  "result": "HYPOTHESIS REFUTED. The recrawl on the fixed engine produced the same 1-node graph. Spec-change 106's navigation-tolerant serialize did not change the outcome, so the 2026-07-28 graph was not caused by the serializer defect.",
+  "root_cause_found": {
+    "where": "sim/cartographer/crawler.py, the click-then-capture sequence (the `dst_url = page.url` line immediately following `await locator.click()`)",
+    "mechanism": "The crawler clicks a link and reads page.url SYNCHRONOUSLY, with no wait for the navigation to commit. On a client-side-routed application the route transition is asynchronous, so the read returns the OLD url. The destination pattern therefore equals the source pattern, state_id_for(role, pattern) returns the source's own id, and the edge is recorded as a self-loop. The destination is never enqueued on the frontier, so it is never visited and never becomes a node.",
+    "why_the_code_looks_correct": "The line carries a long comment explaining that page.url must be captured BEFORE the session-integrity check, because that check itself navigates. That reasoning is right and the comment records a real bug it fixed. Guarding against reading too LATE is what locked in reading too EARLY, and the comment makes the early read look deliberate to anyone reviewing it.",
+    "verified_empirically": "Playwright probe against the live production build at the designated commit, both with and without a hydration wait, rather than inferred from the code."
+  },
+  "measured_race": [
+    {
+      "control": "Plan",
+      "immediate_read": "/",
+      "settled": "/itinerary",
+      "races": true,
+      "at_hydration_ms": [
+        0,
+        1500
+      ]
+    },
+    {
+      "control": "Import",
+      "immediate_read": "/",
+      "settled": "/import",
+      "races": true,
+      "at_hydration_ms": [
+        0,
+        1500
+      ]
+    },
+    {
+      "control": "Trip",
+      "immediate_read": "/",
+      "settled": "/session",
+      "races": true,
+      "at_hydration_ms": [
+        0,
+        1500
+      ]
+    },
+    {
+      "control": "Saved",
+      "immediate_read": "/saved",
+      "settled": "/saved",
+      "races": false,
+      "note": "resolves synchronously at 1500ms hydration and is not locatable at 0ms, yet the crawl still recorded click:Saved as a self-loop, so the crawl's own timing differs from the probe's. Recorded as measured rather than explained."
+    },
+    {
+      "control": "Discover",
+      "immediate_read": "/",
+      "settled": "/",
+      "races": false,
+      "note": "genuinely stays on /, it is the home tab. Correctly a self-loop."
+    }
+  ],
+  "consequence": "At least 3 real destinations (/itinerary, /import, /session) are missed deterministically on every crawl of this target. The generalization is the finding: the cartographer cannot map ANY client-side-routed application, which is the dominant way web apps are now built. A second target, bytetrain_app, previously produced a 1-node graph as well, which is consistent with the same cause though it was not re-measured here.",
+  "study_consequence": "The scope dose axis stays blocked, but it is NOT unrecoverable and option (b) is NOT forced. The cause is a fixable engine defect rather than an inability to map the target. Engine spec-change 109 is written as a design candidate and NOT implemented; the founder decides whether to take it.",
+  "not_done": "No engine code was changed. No fix was applied. The v1 graph was not modified, and its sha256 is identical before and after.",
+  "post_109_recrawl": {
+    "_written": "2026-09-25",
+    "engine_spec_change": "109, approved by the founder and implemented",
+    "versions_are_a_record_each": {
+      "travel-intel-v1": "2026-07-28, dev server, pre-109 crawler. 1 node, 56 self-loop edges.",
+      "travel-intel-v2": "2026-09-23, production build, pre-109 crawler. 1 node, 22 self-loop edges. Proved the serializer was not the cause.",
+      "travel-intel-v3": "2026-09-25, production build, POST-109 crawler, default 120s wall clock. 2 nodes, 30 edges. TRUNCATED.",
+      "travel-intel-v4": "identical rerun of v3. 2 nodes, 30 edges, 135s wall clock. Confirmed the cap was binding, and confirmed the truncated result reproduces.",
+      "travel-intel-v5": "2026-09-25, production build, POST-109 crawler, max_wall_ms 1200000, max_actions 400. 5 nodes, 49 edges, 234s, NOT truncated."
+    },
+    "result": "THE FIX WORKS ON THE REAL TARGET. 1 node to 5 nodes, with 16 real transitions rather than 0.",
+    "nodes_v5": [
+      "/",
+      "/import",
+      "/itinerary",
+      "/saved",
+      "/session"
+    ],
+    "stategraph_v5_sha256": "fabe94c5ff387f3487b1d8ac7ca52b8acb254cbbc7785b63e3cb0880ac85223c",
+    "edges_v5": {
+      "total": 49,
+      "real_transitions": 16,
+      "self_loops": 32
+    },
+    "wall_clock_s": 234,
+    "a_second_defect_found_by_the_fix": {
+      "what": "The navigation-commit wait added latency to a crawl that was already near its wall clock, so the fix's own cost truncated the coverage the fix exists to produce. v3 and v4 both stopped at 2 nodes after 135s against the 120s CrawlBudget default, with 3 already-discovered destinations still on the frontier and NOTHING said so.",
+      "why_it_mattered_more_than_the_latency": "A wall-clock-truncated graph is TIMING-DEPENDENT. Its contents depend on how fast the machine is, and this graph is a freeze-manifest input that decides what counts as a hit. Freezing a truncated graph would have made the study's own detection verdicts machine-dependent.",
+      "fixed_by": "CrawlConfig.max_wall_ms is now configurable (it was hardcoded to the CrawlBudget default and could not be raised), and StateGraphDelta carries unvisited_frontier so a truncated crawl is loud and a caller can refuse to freeze it.",
+      "recorded_as": "an amendment to note 109 rather than a silent scope addition."
+    },
+    "study_consequence": {
+      "scope_axis": "UNBLOCKED. /saved and /itinerary are now known states, so an entry_point_removal at total scope makes its destination unvisited and findability_gap fires at that destination's url_pattern, which is the well-localized hit the axis needs.",
+      "venues_not_mapped": "/venues/<id> is NOT a known state, and this is a real limitation rather than a bug: reaching a venue requires clicking a data-dependent search result, not a nav link, so the crawler's traversal does not reach it. It does not block the scope axis, which needs entry-point destinations. It DOES mean a findability_gap defect cannot be sited at /venues/<id>, and module 2's selection must respect that.",
+      "freeze_requirement": "travel-intel-v5's graph_version, sha256, node count and url_pattern set go into the module 6 freeze manifest, and the manifest must assert unvisited_frontier was 0."
+    }
+  }
+}

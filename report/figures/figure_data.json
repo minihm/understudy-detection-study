@@ -1,0 +1,221 @@
+{
+  "source": "results/sessions.csv, results/f1_qualified_verdicts.csv, freeze/defect_set.json, results/fig_timeline.csv",
+  "detection": [
+    {
+      "dose": "0.50",
+      "mode": "activation",
+      "sessions": 19,
+      "reached": 19,
+      "caught": 1,
+      "qualifying": 1,
+      "observed": 0.0526,
+      "ceiling": 0.629
+    },
+    {
+      "dose": "0.50",
+      "mode": "retention",
+      "sessions": 17,
+      "reached": 17,
+      "caught": 0,
+      "qualifying": 0,
+      "observed": 0.0,
+      "ceiling": 0.512
+    },
+    {
+      "dose": "1.00",
+      "mode": "activation",
+      "sessions": 19,
+      "reached": 19,
+      "caught": 9,
+      "qualifying": 9,
+      "observed": 0.4737,
+      "ceiling": 1.0
+    },
+    {
+      "dose": "1.00",
+      "mode": "retention",
+      "sessions": 17,
+      "reached": 10,
+      "caught": 0,
+      "qualifying": 0,
+      "observed": 0.0,
+      "ceiling": 1.0
+    }
+  ],
+  "survival": [
+    {
+      "defect": "dead_control_home_chip_05",
+      "label": "dead chip 0.50",
+      "cells": [
+        {
+          "population": "control",
+          "status": "element"
+        },
+        {
+          "population": "rs_reseed_1",
+          "status": "miss"
+        },
+        {
+          "population": "rs_reseed_2",
+          "status": "miss"
+        },
+        {
+          "population": "rs_mix",
+          "status": "miss"
+        }
+      ]
+    },
+    {
+      "defect": "dead_control_home_chip_10",
+      "label": "dead chip 1.00",
+      "cells": [
+        {
+          "population": "control",
+          "status": "element"
+        },
+        {
+          "population": "rs_reseed_1",
+          "status": "element"
+        },
+        {
+          "population": "rs_reseed_2",
+          "status": "element"
+        },
+        {
+          "population": "rs_mix",
+          "status": "element"
+        }
+      ]
+    },
+    {
+      "defect": "server_error_saved_route",
+      "label": "server error /saved",
+      "cells": [
+        {
+          "population": "control",
+          "status": "miss"
+        },
+        {
+          "population": "rs_reseed_1",
+          "status": "miss"
+        },
+        {
+          "population": "rs_reseed_2",
+          "status": "miss"
+        },
+        {
+          "population": "rs_mix",
+          "status": "page"
+        }
+      ]
+    },
+    {
+      "defect": "entry_removal_saved_total",
+      "label": "entry removal, total",
+      "cells": [
+        {
+          "population": "control",
+          "status": "page"
+        },
+        {
+          "population": "rs_reseed_1",
+          "status": "page"
+        },
+        {
+          "population": "rs_reseed_2",
+          "status": "page"
+        },
+        {
+          "population": "rs_mix",
+          "status": "page"
+        }
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "piece": 1,
+      "id": "p1-e1",
+      "layer": "engine",
+      "days": -21.74
+    },
+    {
+      "piece": 1,
+      "id": "p1-e2",
+      "layer": "engine",
+      "days": -16.69
+    },
+    {
+      "piece": 1,
+      "id": "p1-e3",
+      "layer": "engine",
+      "days": -13.86
+    },
+    {
+      "piece": 1,
+      "id": "p1-s1",
+      "layer": "study",
+      "days": -7.65
+    },
+    {
+      "piece": 1,
+      "id": "p1-s2",
+      "layer": "study",
+      "days": -7.59
+    },
+    {
+      "piece": 1,
+      "id": "p1-a1",
+      "layer": "analysis",
+      "days": 0.34
+    },
+    {
+      "piece": 1,
+      "id": "p1-a2",
+      "layer": "analysis",
+      "days": 0.34
+    },
+    {
+      "piece": 1,
+      "id": "p1-a3",
+      "layer": "analysis",
+      "days": 0.34
+    },
+    {
+      "piece": 1,
+      "id": "p1-a4",
+      "layer": "analysis",
+      "days": -0.53
+    },
+    {
+      "piece": 2,
+      "id": "p2-e1",
+      "layer": "engine",
+      "days": -4.51
+    },
+    {
+      "piece": 2,
+      "id": "p2-e2",
+      "layer": "engine",
+      "days": -4.51
+    },
+    {
+      "piece": 2,
+      "id": "p2-s1",
+      "layer": "study",
+      "days": -2.42
+    },
+    {
+      "piece": 2,
+      "id": "p2-s2",
+      "layer": "study",
+      "days": -0.56
+    },
+    {
+      "piece": 2,
+      "id": "p2-s3",
+      "layer": "study",
+      "days": 0.0
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "_what": "public sealing record for population control (amendment 1 item 3); pass as detect.py --sealing-record",
+  "population": "control",
+  "baseline_path": "freeze/baseline.measured.json",
+  "baseline_sealed_sha256": "561be1d87e382424dd8fe6497853077f8000382fc09e24655b6629457ed68371",
+  "sealed_utc": "2026-10-08T23:48:51+00:00",
+  "control_arm_id": "control",
+  "control_run_ids": {
+    "activation-default": "50d86de7-8e76-4348-a999-ce161ab30e99",
+    "retention-default": "afcdf5c0-6684-4380-9279-c923b8873ad9"
+  }
+}

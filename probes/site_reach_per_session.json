@@ -1,0 +1,100 @@
+{
+ "_written_by": "tools/measure_site_reach.py",
+ "_instrument": "analysis/reach.py reached_site",
+ "pairings": {
+  "activation-default": {
+   "run_id": "5972d863-0e9b-44fd-b66c-ea90ece1cbbd",
+   "n_sessions": 75,
+   "n_terminal": 75,
+   "defects": {
+    "dead_control_home_chip_05": {
+     "url_path": "/",
+     "element": "77f79eb5",
+     "reached": 75,
+     "sessions": 75,
+     "rate": 1.0,
+     "reach_zero_by_construction_in_arms": false
+    },
+    "dead_control_home_chip_10": {
+     "url_path": "/",
+     "element": "77f79eb5",
+     "reached": 75,
+     "sessions": 75,
+     "rate": 1.0,
+     "reach_zero_by_construction_in_arms": false
+    },
+    "server_error_saved_route": {
+     "url_path": "/saved",
+     "element": "(route)",
+     "reached": 64,
+     "sessions": 75,
+     "rate": 0.8533,
+     "reach_zero_by_construction_in_arms": false
+    },
+    "entry_removal_saved_total": {
+     "url_path": "/saved",
+     "element": "e0272bb3",
+     "reached": 64,
+     "sessions": 75,
+     "rate": 0.8533,
+     "reach_zero_by_construction_in_arms": true
+    },
+    "entry_removal_saved_partial": {
+     "url_path": "/saved",
+     "element": "e0272bb3",
+     "reached": 64,
+     "sessions": 75,
+     "rate": 0.8533,
+     "reach_zero_by_construction_in_arms": false
+    }
+   }
+  },
+  "retention-default": {
+   "run_id": "2c29643c-5287-4959-99a9-33f63d66b63c",
+   "n_sessions": 25,
+   "n_terminal": 25,
+   "defects": {
+    "dead_control_home_chip_05": {
+     "url_path": "/",
+     "element": "77f79eb5",
+     "reached": 25,
+     "sessions": 25,
+     "rate": 1.0,
+     "reach_zero_by_construction_in_arms": false
+    },
+    "dead_control_home_chip_10": {
+     "url_path": "/",
+     "element": "77f79eb5",
+     "reached": 25,
+     "sessions": 25,
+     "rate": 1.0,
+     "reach_zero_by_construction_in_arms": false
+    },
+    "server_error_saved_route": {
+     "url_path": "/saved",
+     "element": "(route)",
+     "reached": 23,
+     "sessions": 25,
+     "rate": 0.92,
+     "reach_zero_by_construction_in_arms": false
+    },
+    "entry_removal_saved_total": {
+     "url_path": "/saved",
+     "element": "e0272bb3",
+     "reached": 23,
+     "sessions": 25,
+     "rate": 0.92,
+     "reach_zero_by_construction_in_arms": true
+    },
+    "entry_removal_saved_partial": {
+     "url_path": "/saved",
+     "element": "e0272bb3",
+     "reached": 23,
+     "sessions": 25,
+     "rate": 0.92,
+     "reach_zero_by_construction_in_arms": false
+    }
+   }
+  }
+ }
+}

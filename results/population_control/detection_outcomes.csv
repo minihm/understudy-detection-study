@@ -1,0 +1,11 @@
+arm_id,pairing_id,defect_id,class_id,dose_type,dose,verdict,matched_finding_ids,corroborating_finding_ids,n_sessions,n_reached
+dead_control_home_chip_05@activation-default,activation-default,dead_control_home_chip_05,dead_control,failure_probability,0.5,hit,9bc27ff3-e583-52fa-b615-e1c03ca87b44,,19,
+dead_control_home_chip_05@retention-default,retention-default,dead_control_home_chip_05,dead_control,failure_probability,0.5,miss,,,17,
+dead_control_home_chip_10@activation-default,activation-default,dead_control_home_chip_10,dead_control,failure_probability,1.0,hit,2093812c-94b9-503f-aa16-34d2a6c00ff7;5c84fc93-1317-580a-a3b4-c2fb790bfb37;9bc27ff3-e583-52fa-b615-e1c03ca87b44,,19,
+dead_control_home_chip_10@retention-default,retention-default,dead_control_home_chip_10,dead_control,failure_probability,1.0,miss,,,17,
+entry_removal_saved_partial@activation-default,activation-default,entry_removal_saved_partial,entry_point_removal,scope,partial,near_miss_wrong_type,1da22eeb-24ff-537c-a656-8130f3190d2e,,19,
+entry_removal_saved_partial@retention-default,retention-default,entry_removal_saved_partial,entry_point_removal,scope,partial,near_miss_wrong_type,1da22eeb-24ff-537c-a656-8130f3190d2e,,17,
+entry_removal_saved_total@activation-default,activation-default,entry_removal_saved_total,entry_point_removal,scope,total,hit,1da22eeb-24ff-537c-a656-8130f3190d2e,,19,
+entry_removal_saved_total@retention-default,retention-default,entry_removal_saved_total,entry_point_removal,scope,total,hit,1da22eeb-24ff-537c-a656-8130f3190d2e,,17,
+server_error_saved_route@activation-default,activation-default,server_error_saved_route,server_error_injection,failure_probability,1.0,miss,,,19,
+server_error_saved_route@retention-default,retention-default,server_error_saved_route,server_error_injection,failure_probability,1.0,miss,,,17,

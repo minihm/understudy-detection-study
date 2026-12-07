@@ -1,0 +1,21 @@
+{
+  "_written": "2026-10-03",
+  "_asked_by": "Founder, after module 5's post-fix pilot produced 0 completions in 20 sessions: determine before module 6 whether completion_family_outcome is structurally near-zero in the arms too, and if so drop it from the substrate the way abandon_decision_present was dropped (2 of 475).",
+  "source": "probes/coverage_session_substrate.csv (module 0 coverage run), completion_family_outcome by pairing, under module 0's RAISED wall clocks (probes/coverage_run_provenance.json: max_wall_ms up to 2,400,000, raised from 180,000)",
+  "module_0_completion_by_pairing": {
+    "acquisition": {"completions": 53, "sessions": 75, "rate": 0.707},
+    "activation-default": {"completions": 21, "sessions": 75, "rate": 0.28},
+    "activation-search-stress": {"completions": 19, "sessions": 75, "rate": 0.253},
+    "retention-default": {"completions": 9, "sessions": 25, "rate": 0.36},
+    "activation-full-day-plan": {"completions": 0, "sessions": 75, "rate": 0.0},
+    "_ab-pair_not_forward_eligible": {"completions": 0, "sessions": 150, "rate": 0.0}
+  },
+  "pilot": {"pairing": "activation-default", "completions": 0, "sessions": 20, "max_wall_ms": 180000,
+            "why": "9 to 10 of 10 sessions per probe were cut off by the source config's 180 s wall clock, the truncation module 0 documented: personas run out of clock, not patience."},
+  "determination": {
+    "not_structurally_near_zero_in_general": "At module 0's raised budgets, completion is 25 to 71 percent in 4 of the 5 forward-eligible pairings. The pilot's 0 of 20 is a BUDGET effect of its 180 s wall clock, not a property of the outcome.",
+    "structurally_zero_in_one_pairing": "activation-full-day-plan: 0 of 75 even at a 40-minute wall clock. The outcome never varies there, at any budget measured. DROPPED for that pairing, per the founder's rule. It is the only pairing entry_removal_plan_single runs on, so that defect's arms carry no completion outcome.",
+    "conditional_everywhere_else": "Whether completion varies in an arm depends on that arm's frozen max_wall_ms and max_steps, which module 6 has not set. The pilot shows that at 180 s it does not. Module 6's pre-freeze step therefore checks it against the frozen budgets (spec 06, Pre-freeze step), and drops the outcome for any pairing where it is near-zero under them, rather than carrying into the freeze an outcome that will never vary."
+  },
+  "near_zero_threshold": "The abandon_decision_present precedent dropped an outcome at 2 of 475 (0.4 percent). Stated here as the reference; module 6 records the threshold it applies in power_analysis.md before applying it."
+}

@@ -1,0 +1,502 @@
+{
+  "_module": "06, freeze output 9, the freeze manifest (DRAFT until the freeze commit; hash and timestamp follow in a second commit)",
+  "_written": "2026-10-04",
+  "frozen_items": {
+    "a_defect_set": {
+      "path": "freeze/defect_set.json",
+      "sha256": "a01282aef977470f759b2143167f6dc72cd60da7803597472bfa2f29fd127a24",
+      "with": "doses and locations"
+    },
+    "b_pairing_plan": {
+      "path": "freeze/pairing_plan.json",
+      "sha256": "408b36172909c9ddef0535f52bdd9c5c11572cb2c123b8e2938b3c69a051fb2d"
+    },
+    "c_detection_criterion": {
+      "path": "freeze/detection_criterion.json",
+      "sha256": "8cf1bcad6b8da83d026c5e0f5b5ba26965735e07396f6f1659aef4b0ad4fb52b",
+      "stage_1_baseline_rule": {
+        "path": "analysis/baseline_protocol.json",
+        "sha256": "b090894ecbc2f2b66ccd40c9bd295a8f6aa92c247354193e3af40b1ce7e313b1"
+      },
+      "stage_2_baseline_content": "freeze/baseline.measured.json, sealed in module 7; appended here as an amendment"
+    },
+    "d_n_per_arm": {
+      "path": "freeze/n_per_arm.json",
+      "sha256": "7d0d5b579b93bf146e659de128f038b4256ce6b5ab8f09bd25d5ba6f7dc16da1",
+      "session_budgets": {
+        "path": "freeze/session_budgets.json",
+        "sha256": "f582abff90780ba9e7d64cd0d6bc8392c04b1ea591d48f53d56a631fab11dd4b"
+      },
+      "power_analysis": {
+        "path": "freeze/power_analysis.md",
+        "sha256": "818f4783df988c40067bda236c4661dde88f627a799a1de6446ef4a1933eb0ce"
+      }
+    },
+    "e_analysis_code": {
+      "path": "freeze/analysis_code.lock.json",
+      "sha256": "29083e660f7664995d36123699b293ed49fe94c7d365d231ee5917256035865d"
+    },
+    "f_stopping_rule": {
+      "path": "freeze/stopping_rule.json",
+      "sha256": "1f3c6839169cc773a16395af8e9ea68bbd8661778c55c59a4b372473a9627504"
+    }
+  },
+  "_item_letters": "lettered as spec 06 output 9 lists them; the outputs section letters them differently, the content is the same 6 items",
+  "resampling_plan": {
+    "path": "freeze/resampling_plan.json",
+    "sha256": "a33b5f3a22456dfb3f74cd9386bb2024d37bf50c0ecfb4d4724088fa3e758bf8"
+  },
+  "prefreeze": {
+    "cost_rehearsal": {
+      "path": "freeze/cost_rehearsal.json",
+      "sha256": "ddff64074e334ad41eceb6dea6c508f65b47f635453b0b380c26adcfaad55962"
+    },
+    "prefreeze_assertions": {
+      "path": "freeze/prefreeze_assertions.json",
+      "sha256": "8693a31c9484b6ad3e8690c2f81d2eac3392cb7fd4628f07249146ed865ec28a"
+    }
+  },
+  "intent_library_sha256": {
+    "intents.json": {
+      "recorded_module_2": "78ea6585811c883164caaa75fab914c9fa332c5f6c506e9cd5287579887d7682",
+      "now": "78ea6585811c883164caaa75fab914c9fa332c5f6c506e9cd5287579887d7682",
+      "unchanged": true
+    },
+    "intents-full-day-plan.json": {
+      "recorded_module_2": "4bddfdde6708678dce818aa947a89cea8133ec872bcbb4786f2cceb4029ff92f",
+      "now": "4bddfdde6708678dce818aa947a89cea8133ec872bcbb4786f2cceb4029ff92f",
+      "unchanged": true
+    },
+    "intents-ab-pair.json": {
+      "recorded_module_2": "c85eedcd8024e0d38a98d2cc89e1542213b20ea7a7b8afe3bdae8b6e4659bd1c",
+      "now": "c85eedcd8024e0d38a98d2cc89e1542213b20ea7a7b8afe3bdae8b6e4659bd1c",
+      "unchanged": true
+    },
+    "intents-search-stress-test.json": {
+      "recorded_module_2": "1178e64213b789836d7962db8188f4b58ec2c33692ac83b477551c423bdfff85",
+      "now": "1178e64213b789836d7962db8188f4b58ec2c33692ac83b477551c423bdfff85",
+      "unchanged": true
+    }
+  },
+  "target_app_clean_commit": "24926fda87cc4f41c995a0fabad8a9e4de68e2fc",
+  "engine_commit": "591f985810994e85f1b2a054c7c61f13ee2790f9",
+  "stategraph": {
+    "path": "probes/recrawl/stategraph-v5.duckdb",
+    "tracked": false,
+    "sha256": "fabe94c5ff387f3487b1d8ac7ca52b8acb254cbbc7785b63e3cb0880ac85223c",
+    "graph_version": "travel-intel-v5",
+    "node_count": 5,
+    "edge_count": 48,
+    "url_patterns": [
+      "/",
+      "/import",
+      "/itinerary",
+      "/saved",
+      "/session"
+    ],
+    "nodes": [
+      [
+        "43f1fccf4a32",
+        "/import",
+        "guest"
+      ],
+      [
+        "64026141159e",
+        "/saved",
+        "guest"
+      ],
+      [
+        "967824c67d8a",
+        "/session",
+        "guest"
+      ],
+      [
+        "a7c57a53d68c",
+        "/itinerary",
+        "guest"
+      ],
+      [
+        "dc979c968f5f",
+        "/",
+        "guest"
+      ]
+    ],
+    "edges": [
+      [
+        "43f1fccf4a32",
+        "43f1fccf4a32",
+        "click:Import"
+      ],
+      [
+        "43f1fccf4a32",
+        "43f1fccf4a32",
+        "submit:Choose file"
+      ],
+      [
+        "43f1fccf4a32",
+        "64026141159e",
+        "click:Saved"
+      ],
+      [
+        "43f1fccf4a32",
+        "967824c67d8a",
+        "click:Trip"
+      ],
+      [
+        "43f1fccf4a32",
+        "a7c57a53d68c",
+        "click:Plan"
+      ],
+      [
+        "43f1fccf4a32",
+        "dc979c968f5f",
+        "click:Discover"
+      ],
+      [
+        "64026141159e",
+        "43f1fccf4a32",
+        "click:Import"
+      ],
+      [
+        "64026141159e",
+        "64026141159e",
+        "click:Saved"
+      ],
+      [
+        "64026141159e",
+        "64026141159e",
+        "submit:Been"
+      ],
+      [
+        "64026141159e",
+        "64026141159e",
+        "submit:Liked"
+      ],
+      [
+        "64026141159e",
+        "64026141159e",
+        "submit:Saved (0)"
+      ],
+      [
+        "64026141159e",
+        "967824c67d8a",
+        "click:Trip"
+      ],
+      [
+        "64026141159e",
+        "a7c57a53d68c",
+        "click:Plan"
+      ],
+      [
+        "64026141159e",
+        "dc979c968f5f",
+        "click:Discover"
+      ],
+      [
+        "967824c67d8a",
+        "967824c67d8a",
+        "submit:Back"
+      ],
+      [
+        "967824c67d8a",
+        "967824c67d8a",
+        "submit:Reload"
+      ],
+      [
+        "a7c57a53d68c",
+        "43f1fccf4a32",
+        "click:Import"
+      ],
+      [
+        "a7c57a53d68c",
+        "64026141159e",
+        "click:Saved"
+      ],
+      [
+        "a7c57a53d68c",
+        "967824c67d8a",
+        "click:Trip"
+      ],
+      [
+        "a7c57a53d68c",
+        "a7c57a53d68c",
+        "click:Plan"
+      ],
+      [
+        "a7c57a53d68c",
+        "a7c57a53d68c",
+        "submit:☔ Rainy Day"
+      ],
+      [
+        "a7c57a53d68c",
+        "a7c57a53d68c",
+        "submit:🌙 Date Night"
+      ],
+      [
+        "a7c57a53d68c",
+        "a7c57a53d68c",
+        "submit:👨‍👩‍👧 Family Day"
+      ],
+      [
+        "a7c57a53d68c",
+        "a7c57a53d68c",
+        "submit:💻 Solo Day"
+      ],
+      [
+        "a7c57a53d68c",
+        "a7c57a53d68c",
+        "submit:🗺️ Tourist Day"
+      ],
+      [
+        "a7c57a53d68c",
+        "a7c57a53d68c",
+        "submit:🤝 Coworker Hang"
+      ],
+      [
+        "a7c57a53d68c",
+        "dc979c968f5f",
+        "click:Discover"
+      ],
+      [
+        "dc979c968f5f",
+        "43f1fccf4a32",
+        "click:Import"
+      ],
+      [
+        "dc979c968f5f",
+        "64026141159e",
+        "click:Saved"
+      ],
+      [
+        "dc979c968f5f",
+        "967824c67d8a",
+        "click:Trip"
+      ],
+      [
+        "dc979c968f5f",
+        "a7c57a53d68c",
+        "click:Plan"
+      ],
+      [
+        "dc979c968f5f",
+        "dc979c968f5f",
+        "click:Discover"
+      ],
+      [
+        "dc979c968f5f",
+        "dc979c968f5f",
+        "submit:"
+      ],
+      [
+        "dc979c968f5f",
+        "dc979c968f5f",
+        "submit:Activities"
+      ],
+      [
+        "dc979c968f5f",
+        "dc979c968f5f",
+        "submit:Activities today"
+      ],
+      [
+        "dc979c968f5f",
+        "dc979c968f5f",
+        "submit:After-work drinks"
+      ],
+      [
+        "dc979c968f5f",
+        "dc979c968f5f",
+        "submit:All"
+      ],
+      [
+        "dc979c968f5f",
+        "dc979c968f5f",
+        "submit:Coffee & work"
+      ],
+      [
+        "dc979c968f5f",
+        "dc979c968f5f",
+        "submit:Date tonight"
+      ],
+      [
+        "dc979c968f5f",
+        "dc979c968f5f",
+        "submit:Dinner out"
+      ],
+      [
+        "dc979c968f5f",
+        "dc979c968f5f",
+        "submit:Discover"
+      ],
+      [
+        "dc979c968f5f",
+        "dc979c968f5f",
+        "submit:Family outing"
+      ],
+      [
+        "dc979c968f5f",
+        "dc979c968f5f",
+        "submit:For You"
+      ],
+      [
+        "dc979c968f5f",
+        "dc979c968f5f",
+        "submit:Outdoor & parks"
+      ],
+      [
+        "dc979c968f5f",
+        "dc979c968f5f",
+        "submit:Places"
+      ],
+      [
+        "dc979c968f5f",
+        "dc979c968f5f",
+        "submit:Rainy day"
+      ],
+      [
+        "dc979c968f5f",
+        "dc979c968f5f",
+        "submit:Solo afternoon"
+      ],
+      [
+        "dc979c968f5f",
+        "dc979c968f5f",
+        "submit:Tourist day"
+      ]
+    ],
+    "unvisited_frontier": 0,
+    "edges_48_vs_49": "49 was the crawler's in-memory list; 48 distinct rows after the store's primary key. See prefreeze_assertions.json CAL-7."
+  },
+  "dose_scale_revisions": [
+    {
+      "date": "2026-09-25",
+      "change": "partial relaxed from N >= 4 to N >= 3",
+      "reason": "measured entry-point controls had N of 2, 2, 2, 3 and 5, and the only N >= 4 site was the entry page, where findability_gap can never fire, so partial was unreachable by construction",
+      "status": "WITHDRAWN 2026-09-27 (design/dose_scale.json _revision_made_then_withdrawn): module 3 corrected N, and N is now 4 by crawl (DIFF-6, 2026-10-01), where the original N >= 4 rule already admits partial at k 2"
+    },
+    {
+      "date": "2026-09-29",
+      "change": "failure-probability axis restructured: 1 class (dead_control), 1 site and element, doses 0.25, 0.50, 1.00",
+      "reason": "3 doses on 3 classes at 3 sites confounded dose with class, site and signal"
+    },
+    {
+      "date": "2026-10-01",
+      "change": "scope k/N recounted from the crawl: total 5/5 to 4/4, partial 3/5 to 2/4",
+      "reason": "/session renders no nav to a guest; the crawl is the only instrument that observes where the control exists (DIFF-6)"
+    },
+    {
+      "date": "2026-10-03",
+      "change": "0.25 level dropped (dead_control_home_chip_025); the series is 0.50 and 1.00",
+      "reason": "at 1 session per persona its per-session ceiling is 0.133 and 0.097, needing n 54 and 76 (escalation 004)"
+    }
+  ],
+  "public_repo": {
+    "local_path": "/Users/minihm/Downloads/simulapp-detection-study",
+    "remote": "https://github.com/minihm/simulapp-detection-study",
+    "visibility": "private",
+    "pushed_utc": "2026-10-06T02:46:33Z",
+    "freeze_commit_on_remote": true,
+    "push_pending": false,
+    "_note": "PRESCRIBED POST-FREEZE FIELD, the second of exactly 2 (spec 06 output 11: 'if a remote exists, push and record the remote URL in the manifest'). Written after the push, with visibility read from GitHub after the push. The freeze commit's value is that it exists and is timestamped ahead of the arms; the remote fixes it beyond local history, and private suffices for that (founder ruling 2026-10-06). Whether the repo later sits alone or under an umbrella, and what a cold arrival sees, is a separate decision that does not block module 7. Integrity rule: exactly 2 fields of this file are written after the freeze commit, both prescribed by spec 06 output 11, freeze_commit (commit 033b926) and public_repo; nothing else under freeze/ changes. Check: git diff 0cc3924 HEAD -- freeze/."
+  },
+  "freeze_commit": {
+    "hash": "0cc392433bb471d577b6feaa5fa79d0200091eaa",
+    "timestamp_utc": "2026-10-06T02:40:44+00:00",
+    "_note": "written in the follow-up commit, since a commit cannot contain its own hash; this field is the only change to a freeze/ file after the freeze commit, as spec 06 output 11 prescribes"
+  },
+  "amendments": [
+    {
+      "id": 1,
+      "date": "2026-10-06",
+      "path": "freeze/amendments/2026-10-06-amendment-1.json",
+      "sha256": "d5dfefcf3a1fff890a66e1c3f9e6ea1645b2455dcf9b8b8f6d0f1c71dd2a8ac9",
+      "ruling": "docs/rulings/2026-10-06-dry-reads-09-10.md",
+      "supersedes_summary": "detection_criterion.json control_baseline.schema; the analysis_code.lock entries for analysis/detect.py and analysis/check_done_criteria.py; this file's stage_2_baseline_content and public_repo._note integrity rule; specs 07 to 10 as listed",
+      "public_release_blocker": {
+        "what": "design/site_selection_log.csv lines 42 and 43 name a real venue, and the tree, including the freeze commit 0cc3924's tree, holds 19 run configs cloned from the engine's real target config (rehearsal/run-*.json, probes/coverage-run/run-coverage-*.json, pilot/run-pilot.json).",
+        "history_rewritten": false,
+        "preferred_at_release": "(b) release as is after a redaction review of all reachable history",
+        "available_if_needed": "(a) rewrite history and re-anchor the pre-registration claim, if the review finds something that cannot be redacted"
+      },
+      "_note": "appended record; the frozen hashes above are untouched and superseded by name in the amendment"
+    },
+    {
+      "id": 2,
+      "date": "2026-10-09",
+      "path": "freeze/amendments/2026-10-09-amendment-2.json",
+      "sha256": "9bb63a80def7582ab7a3210c0908079f3f7f2bf3188e8978eeccca6b20804217",
+      "supersedes_summary": "module 8 drops entry_removal_saved_partial's 3 resampling arms (285 sessions, not 342); see the file",
+      "_note": "appended record; frozen hashes untouched"
+    }
+  ],
+  "baseline_seals": [
+    {
+      "population": "control",
+      "baseline": {
+        "path": "freeze/baseline.measured.json",
+        "sha256": "561be1d87e382424dd8fe6497853077f8000382fc09e24655b6629457ed68371"
+      },
+      "seal_record": {
+        "path": "freeze/baseline_seal.control.json",
+        "sha256": "c338482d85ec6d49d18877c5ce75dbe703a4d355e67568c7290f31ff5108b68d"
+      },
+      "sealed_utc": "2026-10-08T23:48:51+00:00",
+      "_note": "spec 06 stage 2 record, appended by tools/seal_baseline.py"
+    },
+    {
+      "population": "rs_reseed_1",
+      "baseline": {
+        "path": "freeze/baseline.measured.rs_reseed_1.json",
+        "sha256": "5276d401f4835aed6a932f5cabc382e885a75cf5f4e171ab5e0fa50fb6077171"
+      },
+      "seal_record": {
+        "path": "freeze/baseline_seal.rs_reseed_1.json",
+        "sha256": "c9d969ccd395c076381dcf9303e7a0891a47c66d0655aa5e31efe76882b77f6c"
+      },
+      "sealed_utc": "2026-10-09T06:17:00+00:00",
+      "_note": "spec 06 stage 2 record, appended by tools/seal_baseline.py"
+    },
+    {
+      "population": "rs_reseed_2",
+      "baseline": {
+        "path": "freeze/baseline.measured.rs_reseed_2.json",
+        "sha256": "10fe601f0c565128a19991f43e9b373037cacff064db519ac3c6fa56f141ee61"
+      },
+      "seal_record": {
+        "path": "freeze/baseline_seal.rs_reseed_2.json",
+        "sha256": "596422de16b81edce8e9ec3009a528df829d5f2028c07244da90034bc8b457ea"
+      },
+      "sealed_utc": "2026-10-09T07:57:11+00:00",
+      "_note": "spec 06 stage 2 record, appended by tools/seal_baseline.py"
+    },
+    {
+      "population": "rs_mix",
+      "baseline": {
+        "path": "freeze/baseline.measured.rs_mix.json",
+        "sha256": "a5d68aa838cee9e890f83d5bfb0773d9dfed12f13576b36b6d1cf0e084703f59"
+      },
+      "seal_record": {
+        "path": "freeze/baseline_seal.rs_mix.json",
+        "sha256": "1d516e6aceef9c3cb89c041de272fe1fe8373998bcf0c37316ed1981021021d4"
+      },
+      "sealed_utc": "2026-10-09T09:48:07+00:00",
+      "_note": "spec 06 stage 2 record, appended by tools/seal_baseline.py"
+    }
+  ],
+  "public_repo_renames": [
+    {
+      "date": "2026-10-11",
+      "from": "https://github.com/minihm/simulapp-detection-study",
+      "to": "https://github.com/minihm/understudy-detection-study",
+      "visibility": "private",
+      "redirect": "GitHub redirects the old URL to the new one",
+      "_note": "appended record under the post-freeze rule; public_repo.remote is unchanged and records the URL at the time of the freeze push. Renamed on adoption of the public names (Understudy, Sidestreet), founder instruction 2026-10-11."
+    },
+    {
+      "date": "2026-10-11",
+      "scope": "engine-side paths this repository cites under the public names; the engine repository itself is not renamed or edited",
+      "from": "understudy:docs/spec-changes/108-recrawl-the-travel-intel-stategraph.md",
+      "to": "understudy:docs/spec-changes/108-recrawl-the-sidestreet-stategraph.md",
+      "_note": "appended record under the post-freeze rule. Engine-side paths predate the rename: the engine file at b112399 is the 'from' path, and a citation of the 'to' path (results/instances.json, the header of docs/engine-notes/108-recrawl-the-sidestreet-stategraph.md) resolves to it through this entry. The engine's notes 106 and 109 carry no codename in their paths and need no entry."
+    }
+  ]
+}

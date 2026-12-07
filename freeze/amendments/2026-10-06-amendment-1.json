@@ -1,0 +1,237 @@
+{
+  "_what": "Freeze amendment 1. A DATED AMENDMENT to the freeze at commit 0cc392433bb4, never a silent edit: every frozen file keeps its recorded hash in freeze/MANIFEST.json and freeze/analysis_code.lock.json, and this file supersedes the entries it names. Its own sha256 is recorded in freeze/MANIFEST.json amendments and in the sidecar 2026-10-06-amendment-1.json.sha256.",
+  "date": "2026-10-06",
+  "ruling": "docs/rulings/2026-10-06-dry-reads-09-10.md (the founder, on docs/dry_reads/09.md and 10.md)",
+  "applied_before": "module 7's first arm; no arm data of modules 7 or 8 existed when it was written",
+  "freeze_commit": "0cc392433bb471d577b6feaa5fa79d0200091eaa",
+  "principle": "A freeze that cannot be amended when execution reveals a defect becomes a reason to run a broken study (ruling, The principle). Nothing here changes what counts as a hit: the matching rule, the verdicts, the defect set, n, budgets, seeds and the stopping rule are unchanged.",
+  "items": [
+    {
+      "item": 1,
+      "title": "Baseline shape pinned; a wrong shape raises",
+      "findings": [
+        "09 #1",
+        "10 #2"
+      ],
+      "change": "analysis/detect.py load_baseline RAISES BaselineShapeError unless the file is an object with a 'baseline' list whose rows carry pairing_id, taxonomy_type and evidence_locus_sha256 (non-empty strings), plus a 'pairings_with_no_findings' list. Before this, any other shape loaded as an empty baseline with no error, scoring every recurring control finding as a false positive. The committed file is structure and hashes only: per row the key triple (locus as sha256), finding_id, evidence_sha256 (sha256 of the evidence's canonical JSON, sort_keys, no whitespace), run_id, and a reading-only locus_display. Full payloads stay untracked under runs/<arm_id>/baseline_evidence.json. The baseline is built only through analysis/load_engine.py by tools/seal_baseline.py, so each locus is the exact string the engine hashed into its finding_id.",
+      "evidence_locus_carries_venue_id": {
+        "applies": true,
+        "why": "a url-localized locus is the engine's raw url_pattern (findability_gap: '<url>'; confusion_topology: 'confusion:<url>'), and at a venue page that is a third-party venue id, for example /venues/conf_ovt_ovt_<uuid>_osm_osm_node_<osm id> (normalize.py docstring; dry read 10 #2)",
+        "so": "the committed row carries evidence_locus_sha256 = sha256(utf-8 evidence_locus) in place of the raw locus, and detect.baseline_key hashes the finding's side the same way (detect.locus_sha256). locus_display passes url loci through normalize_locus, which templates /venues/<id>, and is never matched on.",
+        "limit": "an unsalted hash of a venue id can be confirmed by anyone who holds the venue list; a secret salt would make the seal unverifiable in public, so none is used. The hash keeps the identifier out of the committed text, which is what the ruling asks."
+      },
+      "checked": "python3 analysis/detect.py --fixture reproduces the committed fixture outputs byte-identically (detection_outcomes, false_positives, unlocalized_by_arm .actual.csv unchanged in git); analysis/check_done_criteria.py prints MODULE 4 COMPLETE with 3 new cases, each refusing a wrong shape by name; tools/seal_baseline.py tested end to end on engine-DDL databases in a scratch copy: no venue id in either committed file, a baseline finding repeated in a seeded arm is excused through the hash, a new one is counted, and a second seal is refused.",
+      "supersedes": [
+        "freeze/detection_criterion.json control_baseline.schema",
+        "analysis/baseline_protocol.json key, in REPRESENTATION only: the key is still (pairing_id, taxonomy_type, evidence_locus), committed with the locus as its sha256",
+        "freeze/analysis_code.lock.json files['analysis/detect.py'] and files['analysis/check_done_criteria.py'], by the new_sha256 under files below",
+        "spec 07's baseline paragraph ('the full evidence payload retained for each')"
+      ],
+      "superseding_schema": "{\"baseline\": [{pairing_id, taxonomy_type, evidence_locus_sha256, locus_display, finding_id, evidence_sha256, run_id}], \"pairings_with_no_findings\": [...], \"per_pairing\": {pairing: {run_id, n_ledger_rows, n_rows, n_excluded_not_target}}}"
+    },
+    {
+      "item": 2,
+      "title": "Module 8 seals 1 baseline per resampling population",
+      "findings": [
+        "09 #3",
+        "10 #1"
+      ],
+      "change": "Spec 08 gains the step: for each population (rs_reseed_1, rs_reseed_2, rs_mix), run control__<population> first, seal it to freeze/baseline.measured.<population>.json with its own sealing record, commit and push, then run that population's seeded arms. detect.py is invoked per population with that population's baseline and sealing record. This executes what freeze/resampling_plan.json resampled_controls and freeze/stopping_rule.json baseline_seal_gate already required; spec 08 never said it.",
+      "supersedes": [
+        "spec 08 arm order ('the order the frozen plan lists')"
+      ]
+    },
+    {
+      "item": 3,
+      "title": "Public sealing record; run_log.json shape pinned",
+      "findings": [
+        "10 #5 (in part)",
+        "09 #2"
+      ],
+      "change": "runs/run_log.json is ONE JSON object with top-level baseline_sealed_sha256 (what detect.py reads) and an 'entries' list; existing entries are never modified. A public freeze/baseline_seal.<control|population>.json holding baseline_sealed_sha256, the UTC timestamp and the control run ids is committed before the first seeded arm of that population, and is itself a valid detect.py --sealing-record. Each seal appends 1 entry to freeze/MANIFEST.json baseline_seals.",
+      "supersedes": [
+        "freeze/MANIFEST.json frozen_items.c_detection_criterion.stage_2_baseline_content, extended to the seal record, the 3 module 8 baselines and the baseline_seals list",
+        "freeze/MANIFEST.json public_repo._note's integrity rule ('exactly 2 fields of this file are written after the freeze commit'): the appended amendments and baseline_seals lists are the third and fourth, both prescribed here",
+        "spec 07 Done criterion 'No file under freeze/ or analysis/ changed during this module'"
+      ]
+    },
+    {
+      "item": 4,
+      "title": "Rerun rule",
+      "findings": [
+        "09 #4"
+      ],
+      "change": "Specs 07 and 08: a rerun uses the same config and the SAME seed, a FRESH storage directory and warehouse, and records the first run's directory in run_log.json reruns, excluded from analysis.",
+      "effects": {
+        "fresh_seed": "breaks the shared run seed within the pairing, so clustered.paired_contrast refuses the pairing with ClusterKeyMismatch (key {run_seed}:{persona_id})",
+        "reused_storage_path": "the engine writes into the failed run's events.duckdb and warehouse, merging 2 runs into 1 store, and load_engine.py refuses the warehouse (SharedWarehouse)"
+      },
+      "supersedes": [
+        "spec 07 Permitted downstream changes, rerun bullet ('same config and a fresh seed')",
+        "spec 08 Permitted downstream changes, rerun bullet"
+      ]
+    },
+    {
+      "item": 5,
+      "title": "Bootstrap seed",
+      "findings": [
+        "09 #6",
+        "10 #6"
+      ],
+      "change": "Frozen now, before any arm data exists. Specs 09 and 10 cite this amendment for it.",
+      "value_reasoning": "20261006 is this amendment's date, so it is visibly not tuned."
+    },
+    {
+      "item": 6,
+      "title": "Records per (arm, pairing), and the spend gate",
+      "findings": [
+        "10 #3",
+        "10 #4",
+        "10 #7",
+        "10 #8"
+      ],
+      "change": "Specs 07 and 08 record per (arm, pairing) in run_log.json: engine_commit (git -C /Users/minihm/Downloads/simulapp rev-parse HEAD; a value other than MANIFEST engine_commit refuses the arm); target_assets (python3 tools/check_target_assets.py --json against probes/coverage_run_provenance.json target_assets_manifest_sha256; a mismatch refuses the arm); n_sessions_zero_step with liveness_floor_passed (ID-6(b), 80 percent floor); engine_cost_usd. Module 7's and 8's check_budget.py gate is in their done criteria.",
+      "checked": "tools/check_target_assets.py reproduces module 0's manifest_sha256 03ad344a... from the live target on 2026-10-06 (63 entries, MATCH). Its first version took symlink sizes unfollowed and mismatched; module 0 recorded size_bytes with symlinks followed, verified entry by entry.",
+      "supersedes": [
+        "spec 07 output 1 field list",
+        "spec 08 output 1 field list"
+      ]
+    },
+    {
+      "item": 7,
+      "title": "REC-6 removed from spec 08",
+      "findings": [
+        "09 #5",
+        "10 #9"
+      ],
+      "change": "REC-6 is module 9's (design/assertions.json, moved 2026-10-04). Spec 08 no longer evaluates it or requires it in its done criteria; spec 09 evaluates it into results/assertions_module9.json."
+    },
+    {
+      "item": 8,
+      "title": "Module 9 (spec 09 amendments, not freeze changes)",
+      "findings": [
+        "09 #7",
+        "09 #9",
+        "09 #10",
+        "09 #13",
+        "10 #11",
+        "10 #15"
+      ],
+      "change": "Spec 09 permits writing the session table, the reach join, the export aggregates and the survival result. It reports per-session TPR for rage_click and per-run verdicts for confusion_topology and findability_gap as 2 distinct quantities, never averaged, and says that 3 of 5 defects lack per-session resolution. It states the control arm's FPR is 0 by construction with no denominator, and that the FPR is measured on the seeded arms against the sealed baseline. It does not estimate realized ICC. The probe citation is corrected to probes/icc_forward_eligible.json (0.555), from probes/icc.json (0.619, includes ab-pair)."
+    },
+    {
+      "item": 9,
+      "title": "Known blocker on public release",
+      "findings": [
+        "10 #21 (c), (d)"
+      ],
+      "blocker": "design/site_selection_log.csv lines 42 and 43 name a real venue, and the tree, including the freeze commit 0cc3924's tree, holds 19 run configs cloned from the engine's real target config (rehearsal/run-*.json, probes/coverage-run/run-coverage-*.json, pilot/run-pilot.json).",
+      "now": "History is NOT rewritten. The remote is private and nothing is exposed; 0cc3924 is the pre-registration the report cites.",
+      "options_at_release": {
+        "b_PREFERRED": "Release as is, after a redaction review of everything reachable in history, publishing the subset the review clears. Preferred: rewriting history re-anchors the pre-registration hash, the artifact the study's credibility rests on, while a redaction review costs only a published subset.",
+        "a_AVAILABLE_IF_NEEDED": "Rewrite history before release and re-anchor the pre-registration claim, stated in the report. Available if the redaction review finds something that cannot be redacted."
+      },
+      "preference_provenance": "The ruling (History) named (a) and (b) without ranking them and left the release decision for later. The founder stated the preference for (b) on 2026-10-06, in the instruction that opened module 7's session; recorded here as stated.",
+      "also_recorded_in": "specs/10-write-up-and-release.md, amendment block"
+    }
+  ],
+  "bootstrap_seed": 20261006,
+  "files": {
+    "analysis/detect.py": {
+      "old_sha256_at_freeze_commit": "5bef7132928f3cb4a6680b573b6c35a3531f8ea464b236b832d250ae89aed760",
+      "locked_sha256": "5bef7132928f3cb4a6680b573b6c35a3531f8ea464b236b832d250ae89aed760",
+      "new_sha256": "12a62381ccf0b1637d0e6188b14577a22da8fe5c7b91187a17748c041dca2e5d",
+      "supersedes": "freeze/analysis_code.lock.json files[\"analysis/detect.py\"]",
+      "for": "items 1",
+      "frozen": true
+    },
+    "analysis/check_done_criteria.py": {
+      "old_sha256_at_freeze_commit": "90cf93b8615a6214ea31fc04c9bbf4eab571aec89fe48b678c0b053755f187c7",
+      "locked_sha256": "90cf93b8615a6214ea31fc04c9bbf4eab571aec89fe48b678c0b053755f187c7",
+      "new_sha256": "d1270658b009001b84f0e315eabfe2db5be3c280a7c5a1b590621dff7b577c13",
+      "supersedes": "freeze/analysis_code.lock.json files[\"analysis/check_done_criteria.py\"]",
+      "for": "item 1",
+      "frozen": true
+    },
+    "analysis/fixture/baseline.json": {
+      "old_sha256_at_freeze_commit": "588c40de831ffd8ae7beee498e0b67a17b0590da0a1a7e23efa8681df834801f",
+      "new_sha256": "d6516b7c91aa9267bbbcbb2d32ee44839c3311ef565a8907d456186bce14e29e",
+      "supersedes": null,
+      "for": "item 1",
+      "frozen": false
+    },
+    "specs/07-detection-run.md": {
+      "old_sha256_at_freeze_commit": "1ab56e748113021e6b6cb7df7f6dd40885e67842b662f622318f1c859748e6e8",
+      "new_sha256": "76e2ae01b37116b47ebd3434bf3845cc7d768bebc74a11254608314f681a9e95",
+      "supersedes": null,
+      "for": "items 1, 3, 4, 6",
+      "frozen": false
+    },
+    "specs/08-resampling-run.md": {
+      "old_sha256_at_freeze_commit": "15d46c76089796ae2b752fa70edd72c0bcfaebbaaa8a7a249b0a418040332b39",
+      "new_sha256": "b612a4f0a4bb093ce5eb04d9cce233abe61e80bc823d3c8fd2b6883b0f537565",
+      "supersedes": null,
+      "for": "items 2, 3, 4, 6, 7",
+      "frozen": false
+    },
+    "specs/09-analysis-and-charts.md": {
+      "old_sha256_at_freeze_commit": "825ace4a1907ce31c66489de4121a3d992109d669146caac2c8fdc56b42cdc83",
+      "new_sha256": "a70b92994ce3c75c5166047516782f266db42eff45e90d6746fa5d6883b8b78b",
+      "supersedes": null,
+      "for": "items 2, 5, 8",
+      "frozen": false
+    },
+    "specs/10-write-up-and-release.md": {
+      "old_sha256_at_freeze_commit": "276a6405d7088c7616aac66ca595d952439bcfa48e8849e8213c6c43269e7d75",
+      "new_sha256": "2dffe168b1c5f0dbbf6a734c0f89729f301b61c888b838748337505f02df3a70",
+      "supersedes": null,
+      "for": "items 5, 8, 9",
+      "frozen": false
+    },
+    "tools/seal_baseline.py": {
+      "old_sha256_at_freeze_commit": null,
+      "new_sha256": "2c268b149761d559466c4eb673d53fe2b6054c023f4a4accb2aad53eeafc872c",
+      "new_file": true,
+      "frozen": false,
+      "for": "item 1 and 3, the only writer of every baseline seal"
+    },
+    "tools/check_target_assets.py": {
+      "old_sha256_at_freeze_commit": null,
+      "new_sha256": "7c23c2eb3c0d9c5900597f1cbe37133a613ab1c3739e0b9b13c2cfcdf09345bd",
+      "new_file": true,
+      "frozen": false,
+      "for": "item 6, the target-assets check at arm time"
+    }
+  },
+  "open_not_resolved_here": {
+    "_rule": "dry-read findings these items do not cover are module 9 and 10 matters, listed open, not resolved by this amendment (handoff step 10)",
+    "module_9": {
+      "09 #8": "entry_removal_saved_partial can never score a hit (its only expected type is unlocalized); the stop condition's 'unevaluable' has no detect.py verdict to fire on",
+      "09 #9 (rules)": "implementation is permitted (item 8), but the rules of each glue script (for example the rage definition, probe23's 3 consecutive clicks on one eid in one state_hash) are not yet stated",
+      "09 #10 (names)": "chart 3 and output 4 still carry 'control arm' names; the FPR statement is fixed (item 8)",
+      "09 #11": "metrics not in the frozen registry (paired-contrast mean difference, achieved power, budget_limited_share, target data volume change, per-locus FP distribution)",
+      "09 #12": "resampling survival definition: which hits are its denominator, what 'survives' means across 2 reseeds, REC-6's per-finding key, the rage_click segment removed by the mix",
+      "09 #14": "power curve parameters and TPR grouping across dose types",
+      "09 #15": "paired contrast outcome list; blank outcomes trip ClusterKeyMismatch",
+      "09 #16": "target_data_volume.jsonl not an input to spec 09",
+      "09 #17": "session clip frames and eligibility",
+      "09 #18": "cosmetic: frozen code list, load_engine --defect-set default, arms.json location, classification_provenance.json"
+    },
+    "module_10": {
+      "10 #5 (rest)": "per-arm provenance in gitignored runs/ (run_log.json entries, assertions_module7/8.json, gate.json, target_data_volume.jsonl, engine_repo_status.txt) has no committed contemporaneous copy; only the seal records are public",
+      "10 #10": "the traceability rule names results/ only",
+      "10 #12 (rest)": "rage_click_incidents keeps only each session's first incident; the undercount is not reported",
+      "10 #13": "reach and the scope axis missing from spec 10; detect.py n_reached blank",
+      "10 #14": "ceiling not in results/, per pairing against per-dose TPR",
+      "10 #15 (rest)": "rs_mix shares 12 of 19 personas with module 7's activation-default arms",
+      "10 #16": "what leads the report is stated 3 ways",
+      "10 #17": "the Solo Day sentence is conditional on the sealed baseline",
+      "10 #18": "figure policy",
+      "10 #19": "0.270, 0.329, 1.2x and 3.5x are in no file",
+      "10 #20": "coverage-run date and defect-set timestamp sources",
+      "10 #21 (a), (b), rest": "visibility, license, checklist scope beyond the blocker, results/false_positives.csv raw evidence_locus, /Users/minihm paths",
+      "10 #22": "covariates placed in no spec 09 output",
+      "10 #23": "cosmetic"
+    }
+  }
+}

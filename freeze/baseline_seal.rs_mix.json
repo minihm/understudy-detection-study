@@ -1,0 +1,11 @@
+{
+  "_what": "public sealing record for population rs_mix (amendment 1 item 3); pass as detect.py --sealing-record",
+  "population": "rs_mix",
+  "baseline_path": "freeze/baseline.measured.rs_mix.json",
+  "baseline_sealed_sha256": "a5d68aa838cee9e890f83d5bfb0773d9dfed12f13576b36b6d1cf0e084703f59",
+  "sealed_utc": "2026-10-09T09:48:07+00:00",
+  "control_arm_id": "control__rs_mix",
+  "control_run_ids": {
+    "activation-default": "0b972941-e908-4641-967b-42916fcd6494"
+  }
+}

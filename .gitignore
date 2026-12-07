@@ -1,0 +1,54 @@
+# Data, credentials, and screenshots must never enter this public repo.
+*.env
+.env*
+**/credentials/
+**/creds/
+*.key
+*.pem
+data/
+**/data/
+screenshots/
+**/screenshots/
+*.jpg
+*.jpeg
+*.gif
+*.db
+*.sqlite
+*.sqlite3
+*.duckdb
+*.parquet
+raw/
+**/raw/
+runs/
+# Pilot and rehearsal RUN DATA stays out. The files named below contain no run data
+# (a config, booleans and counts, a deletion record) and are what module 6 checks, so
+# they are tracked. Ignoring the whole of pilot/ made them uncommittable (escalation 002).
+pilot/*
+!pilot/run-pilot.json
+!pilot/pilot_checklist.json
+!pilot/DISCARD.log
+# Module 6's cost rehearsal: run data ignored, run configs tracked. Its output is
+# freeze/cost_rehearsal.json, which is not ignored.
+rehearsal/*
+!rehearsal/run-*.json
+!rehearsal/DISCARD.log
+**/storage/
+**/storage-*/
+.DS_Store
+
+# Coverage-run working artifacts: logs, runner scripts, progress files, probe scratch.
+# The module 0 OUTPUTS (the 9 named in spec 00) are committed; these are not.
+probes/**/_*.txt
+probes/**/_*.log
+probes/**/_*.sh
+probes/**/.memory-before.txt
+probes/concurrency-probe/
+
+# Study-local venv (jsonschema for the module 1 validator). Never published.
+.venv/
+
+# Python bytecode. Never part of the analysis code the freeze hashes (escalation 005, Part C).
+__pycache__/
+*.pyc
+results/population_*/arms.json
+results/population_*/*.sessions.json

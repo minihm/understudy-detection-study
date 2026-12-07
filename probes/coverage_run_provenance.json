@@ -1,0 +1,179 @@
+{
+  "designated_target_commit": "24926fda87cc4f41c995a0fabad8a9e4de68e2fc",
+  "target_branch": "feature/mobile-layout",
+  "target_tracked_clean": true,
+  "engine_commit": "9e47dcca836cba00a16e98751a9f5644fd0686a6",
+  "engine_at_or_past_af2756f": true,
+  "build_mode": "production build (npx next build, then next start); never next dev. Dev-mode React error overlays are clickable elements and hot-reload stalls are real reasons to abandon, so a dev artifact would be indistinguishable from the primary substrate signal and would land in the control arm's false positive rate.",
+  "target_assets_manifest_sha256": "03ad344a4f2fe0f09b1e0aa21e618acf244f06e067fde2b290f669f628ff0a96",
+  "target_assets_open_item": "Modules 5, 7 and 8 all depend on these assets being unchanged, and nothing currently guarantees that: git cannot see them. Close it by checking manifest_sha256 below at arm time and refusing to run on a mismatch, the same posture the retention-isolation and intent-library sha256 checks already use.",
+  "intent_library_sha256": {
+    "intents-search-stress-test.json": "1178e64213b789836d7962db8188f4b58ec2c33692ac83b477551c423bdfff85",
+    "intents-ab-pair.json": "c85eedcd8024e0d38a98d2cc89e1542213b20ea7a7b8afe3bdae8b6e4659bd1c",
+    "intents-full-day-plan.json": "4bddfdde6708678dce818aa947a89cea8133ec872bcbb4786f2cceb4029ff92f",
+    "intents.json": "78ea6585811c883164caaa75fab914c9fa332c5f6c506e9cd5287579887d7682"
+  },
+  "excluded_from_analysis": true,
+  "never_reported_to_study_warehouse": true,
+  "passes": [
+    {
+      "pairing_id": "ab-pair",
+      "source_config": "probes/coverage-run/run-coverage-ab-pair.json",
+      "mode": "ab_pair",
+      "intent_source": "targets/travel-intel/intents-ab-pair.json",
+      "n": 25,
+      "sessions_per_persona": 3,
+      "seed": 42,
+      "session_limits": {
+        "max_steps": 80,
+        "max_wall_ms": 2400000,
+        "max_cost_usd": 0.5
+      },
+      "ab": {
+        "variant_a": {
+          "target_base_url": "http://localhost:3000",
+          "entry_state_path": "/"
+        },
+        "variant_b": {
+          "target_base_url": "http://localhost:3000",
+          "entry_state_path": "/prototype/v11"
+        }
+      },
+      "persona_memory_db_path": null,
+      "run_id": "c9c7c0ba-6503-4c9f-9364-05bfc89f375f",
+      "run_summary_status": "partial",
+      "cost_usd_reported_by_engine": 15.774303000000005,
+      "sessions_observed": 150,
+      "infra_failures": 0,
+      "infra_failure_rate_pct": 0.0,
+      "max_wall_ms_raised_from": 180000,
+      "build_mode": "production (next build + next start), never next dev"
+    },
+    {
+      "pairing_id": "acquisition",
+      "source_config": "probes/coverage-run/run-coverage-acquisition.json",
+      "mode": "acquisition",
+      "intent_source": "sim/persona/archetypes.py:ACQUISITION_INTENTS",
+      "n": 25,
+      "sessions_per_persona": 3,
+      "seed": 42,
+      "session_limits": {
+        "max_steps": 40,
+        "max_wall_ms": 1200000,
+        "max_cost_usd": 0.3
+      },
+      "ab": null,
+      "persona_memory_db_path": null,
+      "run_id": "ebd6d826-8d76-466e-bd45-256faad0dc06",
+      "run_summary_status": "partial",
+      "cost_usd_reported_by_engine": 0.5651529999999999,
+      "sessions_observed": 75,
+      "infra_failures": 0,
+      "infra_failure_rate_pct": 0.0,
+      "max_wall_ms_raised_from": 60000,
+      "build_mode": "production (next build + next start), never next dev"
+    },
+    {
+      "pairing_id": "activation-default",
+      "source_config": "probes/coverage-run/run-coverage-activation-default.json",
+      "mode": "activation",
+      "intent_source": "targets/travel-intel/intents.json",
+      "n": 25,
+      "sessions_per_persona": 3,
+      "seed": 42,
+      "session_limits": {
+        "max_steps": 80,
+        "max_wall_ms": 2400000,
+        "max_cost_usd": 0.5
+      },
+      "ab": null,
+      "persona_memory_db_path": null,
+      "run_id": "5972d863-0e9b-44fd-b66c-ea90ece1cbbd",
+      "run_summary_status": "partial",
+      "cost_usd_reported_by_engine": 15.553986,
+      "sessions_observed": 75,
+      "infra_failures": 0,
+      "infra_failure_rate_pct": 0.0,
+      "max_wall_ms_raised_from": 180000,
+      "build_mode": "production (next build + next start), never next dev"
+    },
+    {
+      "pairing_id": "activation-full-day-plan",
+      "source_config": "probes/coverage-run/run-coverage-activation-full-day-plan.json",
+      "mode": "activation",
+      "intent_source": "targets/travel-intel/intents-full-day-plan.json",
+      "n": 25,
+      "sessions_per_persona": 3,
+      "seed": 42,
+      "session_limits": {
+        "max_steps": 55,
+        "max_wall_ms": 1650000,
+        "max_cost_usd": 0.6
+      },
+      "ab": null,
+      "persona_memory_db_path": null,
+      "run_id": "6271ab67-e350-4c32-b7a0-1dbc153bbce1",
+      "run_summary_status": "partial",
+      "cost_usd_reported_by_engine": 2.1325260000000004,
+      "sessions_observed": 75,
+      "infra_failures": 0,
+      "infra_failure_rate_pct": 0.0,
+      "max_wall_ms_raised_from": 120000,
+      "build_mode": "production (next build + next start), never next dev"
+    },
+    {
+      "pairing_id": "activation-search-stress",
+      "source_config": "probes/coverage-run/run-coverage-activation-search-stress.json",
+      "mode": "activation",
+      "intent_source": "targets/travel-intel/intents-search-stress-test.json",
+      "n": 25,
+      "sessions_per_persona": 3,
+      "seed": 42,
+      "session_limits": {
+        "max_steps": 40,
+        "max_wall_ms": 1200000,
+        "max_cost_usd": 0.3
+      },
+      "ab": null,
+      "persona_memory_db_path": null,
+      "run_id": "1d6a6bc1-68f5-452d-9dc3-ef38eae5b12a",
+      "run_summary_status": "partial",
+      "cost_usd_reported_by_engine": 1.5979010000000002,
+      "sessions_observed": 75,
+      "infra_failures": 0,
+      "infra_failure_rate_pct": 0.0,
+      "max_wall_ms_raised_from": 120000,
+      "build_mode": "production (next build + next start), never next dev"
+    },
+    {
+      "pairing_id": "retention-default",
+      "source_config": "probes/coverage-run/run-coverage-retention-default.json",
+      "mode": "retention",
+      "intent_source": "targets/travel-intel/intents.json",
+      "n": 25,
+      "sessions_per_persona": 1,
+      "seed": 42,
+      "session_limits": {
+        "max_steps": 80,
+        "max_wall_ms": 2400000,
+        "max_cost_usd": 0.5
+      },
+      "ab": null,
+      "persona_memory_db_path": "probes/coverage-run/persona_memory-coverage.duckdb",
+      "run_id": "2c29643c-5287-4959-99a9-33f63d66b63c",
+      "run_summary_status": "partial",
+      "cost_usd_reported_by_engine": 4.870483999999999,
+      "sessions_observed": 25,
+      "infra_failures": 0,
+      "infra_failure_rate_pct": 0.0,
+      "max_wall_ms_raised_from": 180000,
+      "build_mode": "production (next build + next start), never next dev"
+    }
+  ],
+  "totals": {
+    "sessions": 475,
+    "engine_reported_cost_usd": 40.4944,
+    "engine_cost_is_a_lower_bound": "counts logged decision tokens only; excludes ladder retries and cache-write tokens, so actual API spend is higher by an unmeasured amount",
+    "infra_failures_total": 0
+  }
+}
