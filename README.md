@@ -1,4 +1,4 @@
-# What a synthetic user population can be trusted to report
+# Can findings from synthetic user populations be trusted?
 
 Understudy sends synthetic personas through a web app and turns their sessions into findings. I seeded 5 known defects into Sidestreet's web app at controlled doses and reran every hit under 3 resampled populations, to decide which findings the product can act on.
 
@@ -13,7 +13,7 @@ The study was pre-registered at commit 0cc3924 on 2026-10-06 (UTC) in the privat
 - 2026-10-06, amendment 1: the fixes from the cold dry reads of specs 09 and 10, made before module 7, superseding the lock entries for analysis/detect.py and analysis/check_done_criteria.py.
 - 2026-10-09, amendment 2: module 8 drops the 3 resampling arms of entry_removal_saved_partial, whose survival is undefined because its only expected finding is unlocalized; no module 8 data existed.
 
-The files the freeze and its amendments fix by hash are published unedited, local paths included; elsewhere, local paths are written relative to this repository or as `<engine>`, and the venues in 2 probe and design files carry stable pseudonyms (Venue A, Venue B, and so on), which change no figure. Simulapp was Understudy's working name, and Travel Intel was Sidestreet's. Files here refer in places to internal planning and session files, which point at documents not included here.
+The files the freeze and its amendments fix by hash are published unedited, local paths included; elsewhere, local paths are written relative to this repository or as `<engine>`, and the venues in 2 probe and design files carry stable pseudonyms (Venue A, Venue B, and so on), which change no figure. Simulapp was Understudy's working name, and Travel Intel was Sidestreet's. Some files cite internal planning and session files that are not included here.
 
 ## Check it yourself
 
